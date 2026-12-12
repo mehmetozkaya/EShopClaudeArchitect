@@ -56,6 +56,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | Tag | What it holds |
 | --- | --- |
 | `s00-start` | The starting point: the data files, an empty package and one test file |
+| `s03-loop` | Section 3: the support loop on the Messages API, a wrong loop for comparison, and the model as a script |
 
 ## Folders
 
@@ -63,6 +64,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | --- | --- |
 | `data/` | The sample data of the shop: products, customers, orders and the refund policy |
 | `src/eshopclaude/` | The Python package of the examples. It grows with the sections of the course |
+| `src/eshopclaude/s03_agentic_loops/` | Section 3: the agentic loop. Its own README says how to run it |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |

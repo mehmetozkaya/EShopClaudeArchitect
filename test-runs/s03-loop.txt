@@ -1,0 +1,35 @@
+Date: 2026-12-14 11:04:48 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+..................                                                       [100%]
+18 passed in 0.03s
+exit code: 0
+
+> python -m eshopclaude.s03_agentic_loops.demo
+Model: scripted (prepared responses, no API call)
+== The correct loop ==
+User: Hi, I am Anna Keller, anna.keller@example.com. Where is my order 5001?
+Response 1: stop_reason=tool_use
+  text: I will verify your account first.
+  tool_use: get_customer {"email": "anna.keller@example.com"}
+  tool_result: {"found": true, "customer": {"buyerId": "buyer-1001", "name": "Anna Keller", "email": "anna.keller@example.com"}}
+Response 2: stop_reason=tool_use
+  tool_use: lookup_order {"order_id": 5001}
+  tool_result: {"found": true, "order": {"id": 5001, "buyerId": "buyer-1001", "createdAt": "2026-11-28T09:14:00Z", "total": 108.9, "status": "Shipped", "shippedAt": "2026-11-30T15:20:00Z", "deliveredAt": null, "lines": [{"id": 1, "orderId": 5001, "productId": 2, "productName": "Mechanical Keyboard", "unitPrice": 89.0, "quantity": 1}, {"id": 2, "orderId": 5001, "productId": 8, "productName": "Desk Mat", "unitPrice": 19.9, "quantity": 1}]}}
+Response 3: stop_reason=end_turn
+  text: Your order 5001 was shipped on 30 November 2026. It is not delivered yet. It holds a Mechanical Keyboard and a Desk Mat, 108.90 US dollars in total.
+Ended on end_turn after 2 tool turns. Completed: True
+
+== The wrong loop ==
+User: Hi, I am Anna Keller, anna.keller@example.com. Where is my order 5001?
+Response 1: stop_reason=tool_use
+  text: I will verify your account first.
+  tool_use: get_customer {"email": "anna.keller@example.com"}
+Ended after response 1, because it holds text. Tool turns: 0
+exit code: 0
