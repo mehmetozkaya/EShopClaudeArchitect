@@ -68,8 +68,9 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
+| `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
 
-More folders come with the later sections: `exercises/`, `labs/`, `live/`, `team-setup/` and `ci/`.
+More folders come with the later sections: `labs/`, `live/`, `team-setup/` and `ci/`.
 
 ## How this repository was built
 

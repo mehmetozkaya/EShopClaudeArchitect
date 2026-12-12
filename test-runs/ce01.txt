@@ -1,0 +1,142 @@
+Date: 2026-12-14 11:05:12 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import shutil,subprocess,sys,tempfile,pathlib; d=pathlib.Path(tempfile.mkdtemp()); s=pathlib.Path('exercises/ce01_run_the_support_loop'); shutil.copy(s/'solution.py', d/'exercise.py'); shutil.copy(s/'evaluate.py', d/'evaluate.py'); sys.exit(subprocess.call([sys.executable,'-m','unittest','-q','evaluate'], cwd=d))"
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+exit code: 0
+
+> python -c "import shutil,subprocess,sys,tempfile,pathlib; d=pathlib.Path(tempfile.mkdtemp()); s=pathlib.Path('exercises/ce01_run_the_support_loop'); shutil.copy(s/'exercise.py', d/'exercise.py'); shutil.copy(s/'evaluate.py', d/'evaluate.py'); sys.exit(subprocess.call([sys.executable,'-m','unittest','-q','evaluate'], cwd=d))"
+======================================================================
+FAIL: test_a_cut_off_tool_call_is_not_run (evaluate.Evaluate.test_a_cut_off_tool_call_is_not_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 180, in test_a_cut_off_tool_call_is_not_run
+    self.assertEqual(len(script.calls), 1, message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : When the stop reason is max_tokens, stop, also when the content holds a tool call: the call can be cut off.
+
+======================================================================
+FAIL: test_adds_one_tool_result_for_each_tool_use (evaluate.Evaluate.test_adds_one_tool_result_for_each_tool_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 117, in test_adds_one_tool_result_for_each_tool_use
+    self.assertGreaterEqual(len(history), 3, message)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than or equal to 3 : Add one tool_result block for each tool_use block, with its id, in one user message.
+
+======================================================================
+FAIL: test_adds_the_content_of_the_assistant_unchanged (evaluate.Evaluate.test_adds_the_content_of_the_assistant_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 93, in test_adds_the_content_of_the_assistant_unchanged
+    self.assertGreaterEqual(len(history), 2, message)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than or equal to 2 : Add the content of every response to the history, unchanged, as an assistant message.
+
+======================================================================
+FAIL: test_another_stop_reason_ends_the_loop (evaluate.Evaluate.test_another_stop_reason_ends_the_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 165, in test_another_stop_reason_ends_the_loop
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        len(script.calls),
+        ^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "Do not go on after max_tokens.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 0 != 1 : Any stop reason other than tool_use ends the loop. Do not go on after max_tokens.
+
+======================================================================
+FAIL: test_goes_on_while_the_stop_reason_is_tool_use (evaluate.Evaluate.test_goes_on_while_the_stop_reason_is_tool_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 64, in test_goes_on_while_the_stop_reason_is_tool_use
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        len(script.calls),
+        ^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "with the stop reason tool_use.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 0 != 3 : The loop must call the model again after every response with the stop reason tool_use.
+
+======================================================================
+FAIL: test_returns_the_full_history (evaluate.Evaluate.test_returns_the_full_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 154, in test_returns_the_full_history
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [message["role"] for message in history],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "message with tool results.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['user'] != ['user', 'assistant', 'user', 'assistant', 'user', 'assistant']
+
+Second list contains 5 additional elements.
+First extra element 1:
+'assistant'
+
+- ['user']
++ ['user', 'assistant', 'user', 'assistant', 'user', 'assistant'] : Return the full history: every assistant message and every message with tool results.
+
+======================================================================
+FAIL: test_stops_on_end_turn (evaluate.Evaluate.test_stops_on_end_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 74, in test_stops_on_end_turn
+    self.assertEqual(len(script.calls), 1, message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : The loop must stop when the stop reason is end_turn.
+
+======================================================================
+FAIL: test_text_does_not_end_the_loop (evaluate.Evaluate.test_text_does_not_end_the_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 79, in test_text_does_not_end_the_loop
+    self.assertGreater(
+    ~~~~~~~~~~~~~~~~~~^
+        len(history),
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        "Only the stop reason decides.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 1 not greater than 2 : A response can hold text and a tool call together. Only the stop reason decides.
+
+======================================================================
+FAIL: test_the_model_sees_the_tool_result (evaluate.Evaluate.test_the_model_sees_the_tool_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Temp\tmpzqnmvfje\evaluate.py", line 138, in test_the_model_sees_the_tool_result
+    self.assertGreaterEqual(len(script.calls), 2, message)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than or equal to 2 : Send the history with the tool results in the next call.
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+FAILED (failures=9)
+exit code: 1
+
+> python -m compileall -q src exercises
+exit code: 0
+
+> python -m pytest -q
+....................                                                     [100%]
+20 passed in 0.05s
+exit code: 0
