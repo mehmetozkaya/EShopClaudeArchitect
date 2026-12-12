@@ -26,3 +26,27 @@ python -m eshopclaude.s03_agentic_loops.demo
 - The wrong loop ends after response 1, with no tool result and no answer about the order.
 
 The responses in the demo are prepared responses. They show how the code works, not what a model answers.
+
+## The same task with the Claude Agent SDK
+
+- `sdk_tools.py`: the same two tools as SDK tools. Each has a name, a description, an input schema and a handler. One MCP server holds both, and it runs inside the program.
+- `sdk_agent.py`: the configuration of the agent, and one `query()` call. The loop is built in.
+- `live_run.py`: one live run with a real model. Its kept output is in `live/s03-sdk-agent/`.
+
+```text
+git checkout s03-sdk-agent
+python -m pip install -e ".[dev]"
+python -m pytest tests/s03_agentic_loops -q
+```
+
+You should see the tests pass. They need no API key: they check the tools, the options and the kept runs.
+
+Read the kept runs in `live/s03-sdk-agent/`: `order_question.txt` ends with a result of the subtype `success`, and `turn_limit.txt`, with a turn limit of 1, ends with `error_max_turns`. To make a live run yourself, see `live/README.md`.
+
+What the kept runs show, as they came on 12 Dec 2026:
+
+- The agent had only the two tools of our server: `tools=[]` removed every built-in tool.
+- The answer in `order_question.txt` gives the prices in euro. No tool result holds a currency, so the model guessed one. A tool result should carry its unit.
+- With a turn limit of 1, `turn_limit.txt` reports `num_turns=2` and the stop reason `tool_use`: the run ended at its limit, in the middle of the work, and `query()` raised an error after the result.
+- Both runs start with two messages of a `SessionStart` hook. They come from the set-up of the computer where the run was made, not from this code.
+- The field `model_usage` of each result names a second, small model beside the model of the run. The run does not say what it was used for.

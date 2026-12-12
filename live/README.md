@@ -1,0 +1,31 @@
+# Live runs
+
+A live run is one real call of a Claude model with the code of a lecture. Its output is kept here as it came, with its date, its model and its command. Nothing in this folder is typed by hand.
+
+Compare: the tests of this repository use prepared responses, in `tests/`. A prepared response proves the code. Only a live run shows what a model did.
+
+| Folder | Lecture | Command |
+| --- | --- | --- |
+| `s03-sdk-agent/` | Section 3: a first agent with the Agent SDK | `python -m eshopclaude.s03_agentic_loops.live_run` |
+
+## Make a live run yourself
+
+You do not need to: the kept runs are here. If you want to, you need an API key from the Claude Console. A live run is billed to that key.
+
+Set the key in your terminal, for this terminal only, and start the run.
+
+Windows (PowerShell):
+
+```text
+$env:ANTHROPIC_API_KEY = "your-api-key"
+python -m eshopclaude.s03_agentic_loops.live_run
+```
+
+macOS and Linux:
+
+```text
+export ANTHROPIC_API_KEY=your-api-key
+python -m eshopclaude.s03_agentic_loops.live_run
+```
+
+Never write the key into a file of the repository. A new run writes over the kept files of its folder: use `git diff` to compare, and `git checkout live/` to get the kept runs back.

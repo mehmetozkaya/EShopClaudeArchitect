@@ -57,6 +57,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | --- | --- |
 | `s00-start` | The starting point: the data files, an empty package and one test file |
 | `s03-loop` | Section 3: the support loop on the Messages API, a wrong loop for comparison, and the model as a script |
+| `s03-sdk-agent` | Section 3: the same support task as one agent of the Claude Agent SDK, with two custom tools and a kept live run |
 
 ## Folders
 
@@ -69,8 +70,9 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
+| `live/` | The kept output of every live run, with its date, its model and its command |
 
-More folders come with the later sections: `labs/`, `live/`, `team-setup/` and `ci/`.
+More folders come with the later sections: `labs/`, `team-setup/` and `ci/`.
 
 ## How this repository was built
 
