@@ -1,2 +1,74 @@
 # EShopClaudeArchitect
-EShopClaudeArchitect
+
+The code of the course **Claude Certified Architect Foundations (CCAR-F) in Practice** by Mehmet Ozkaya.
+
+Each example shows one design decision of the exam guide (version 1.2) as code, on one case: EShopClaude, an online shop built as microservices.
+
+## What is real, and what the course adds
+
+- **The shop is real.** It has three services (Catalog, Basket, Ordering) and a storefront. Its code is in the repository [EShopClaude](https://github.com/mehmetozkaya/EShopClaude).
+- **This repository does not run the shop.** It holds sample data in the shape of the shop's data, in `data/`.
+- `data/products.json` holds the same eight products as the Catalog service. `data/orders.json` has the shape of an order of the Ordering service.
+- **The course adds what the support case needs and the shop does not have:** `data/customers.json`, the fields `status`, `shippedAt` and `deliveredAt` of an order, and `data/refund_policy.md`.
+- **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
+
+## Set-up, once
+
+You need Python 3.10 or newer, and Git.
+
+```text
+git clone https://github.com/mehmetozkaya/EShopClaudeArchitect.git
+cd EShopClaudeArchitect
+```
+
+Create a virtual environment for the repository, and install the packages into it.
+
+Windows (PowerShell):
+
+```text
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+macOS and Linux:
+
+```text
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+```
+
+If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first. Activate the environment again in every new terminal, before you run a command of this repository.
+
+## Run the tests
+
+```text
+python -m pytest -q
+```
+
+Every test passes. The folder `test-runs/` holds the output of this command for every checkpoint.
+
+## Checkpoints
+
+A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` gives you the code of that lecture.
+
+| Tag | What it holds |
+| --- | --- |
+| `s00-start` | The starting point: the data files, an empty package and one test file |
+
+## Folders
+
+| Folder | What it holds |
+| --- | --- |
+| `data/` | The sample data of the shop: products, customers, orders and the refund policy |
+| `src/eshopclaude/` | The Python package of the examples. It grows with the sections of the course |
+| `tests/` | The tests. Every test runs without an API key |
+| `prompts/` | The prompts with which this repository was built with Claude Code |
+| `test-runs/` | The output of the build command and the test command, one file per checkpoint |
+
+More folders come with the later sections: `exercises/`, `labs/`, `live/`, `team-setup/` and `ci/`.
+
+## How this repository was built
+
+With Claude Code, one checkpoint at a time, from the prompt files in `prompts/`.
