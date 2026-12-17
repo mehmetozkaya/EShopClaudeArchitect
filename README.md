@@ -10,6 +10,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **This repository does not run the shop.** It holds sample data in the shape of the shop's data, in `data/`.
 - `data/products.json` holds the same eight products as the Catalog service. `data/orders.json` has the shape of an order of the Ordering service.
 - **The course adds what the support case needs and the shop does not have:** `data/customers.json`, the fields `status`, `shippedAt` and `deliveredAt` of an order, and `data/refund_policy.md`.
+- **The course also adds the research case:** three supplier documents in `data/suppliers/`. The suppliers are invented for this course.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -58,6 +59,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `s00-start` | The starting point: the data files, an empty package and one test file |
 | `s03-loop` | Section 3: the support loop on the Messages API, a wrong loop for comparison, and the model as a script |
 | `s03-sdk-agent` | Section 3: the same support task as one agent of the Claude Agent SDK, with two custom tools and a kept live run |
+| `s04-coordinator` | Section 4: a research coordinator with two subagents in the Claude Agent SDK, three research tools and a kept live run |
 
 ## Folders
 
@@ -66,6 +68,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `data/` | The sample data of the shop: products, customers, orders and the refund policy |
 | `src/eshopclaude/` | The Python package of the examples. It grows with the sections of the course |
 | `src/eshopclaude/s03_agentic_loops/` | Section 3: the agentic loop. Its own README says how to run it |
+| `src/eshopclaude/s04_coordinators/` | Section 4: a coordinator and its subagents. Its own README says how to run it |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |

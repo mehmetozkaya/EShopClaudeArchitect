@@ -7,6 +7,7 @@ Compare: the tests of this repository use prepared responses, in `tests/`. A pre
 | Folder | Lecture | Command |
 | --- | --- | --- |
 | `s03-sdk-agent/` | Section 3: a first agent with the Agent SDK | `python -m eshopclaude.s03_agentic_loops.live_run` |
+| `s04-coordinator/` | Section 4: a coordinator with two subagents | `python -m eshopclaude.s04_coordinators.live_run` |
 
 ## Make a live run yourself
 

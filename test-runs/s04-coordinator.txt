@@ -1,0 +1,15 @@
+Date: 2026-12-17 17:20:10 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.198
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+......................................................                   [100%]
+54 passed in 0.75s
+exit code: 0

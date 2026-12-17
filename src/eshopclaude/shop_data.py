@@ -25,3 +25,16 @@ def load_orders() -> list[dict[str, Any]]:
 def load_refund_policy() -> str:
     """Return the text of refund_policy.md."""
     return (DATA_DIR / "refund_policy.md").read_text(encoding="utf-8")
+
+
+SUPPLIER_DIR: Path = DATA_DIR / "suppliers"
+
+
+def supplier_document_names() -> list[str]:
+    """Return the file names of the supplier documents, sorted."""
+    return sorted(path.name for path in SUPPLIER_DIR.glob("*.md"))
+
+
+def load_supplier_document(name: str) -> str:
+    """Return the text of one supplier document, by its file name."""
+    return (SUPPLIER_DIR / name).read_text(encoding="utf-8")
