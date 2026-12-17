@@ -1,0 +1,48 @@
+Date: 2026-12-17 21:54:51 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.198
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+........................................................................ [ 53%]
+..............................................................           [100%]
+134 passed in 0.92s
+exit code: 0
+
+> python -m eshopclaude.s05_workflow_control.demo
+Prepared tool calls. No model is called.
+
+Case 1: a refund before the customer is verified
+  call: process_refund {"order_id": 5004, "amount": 78.9, "reason": "Arrived damaged."}
+  DENIED by a hook. The reason for the model:
+    No customer is verified in this session. Call get_customer
+    first, with the email of the customer. Then try the refund
+    again.
+
+Case 2: a refund of 677.99 USD, above the limit
+  call: get_customer {"email": "maria.rossi@example.com"}
+  result: {"found": true, "customer": {"buyerId": "buyer-1003", "name": "Maria Rossi", "email": "maria.rossi@example.com"}}
+  call: process_refund {"order_id": 5005, "amount": 677.99, "reason": "Arrived damaged."}
+  DENIED by a hook. The reason for the model:
+    A refund above 500.00 USD is decided by a person of the support
+    team. Do not try this refund again. Call escalate_to_human with
+    the handoff summary: the customer ID, the root cause, the refund
+    amount and the recommended action.
+
+Case 3: a refund of 78.90 USD, for a verified customer
+  call: get_customer {"email": "david.okafor@example.com"}
+  result: {"found": true, "customer": {"buyerId": "buyer-1002", "name": "David Okafor", "email": "david.okafor@example.com"}}
+  call: process_refund {"order_id": 5004, "amount": 78.9, "reason": "Arrived damaged."}
+  result: {"refundId": "rf-5004-1", "orderId": 5004, "amount": 78.9, "currency": "USD", "status": "Refunded", "processedAt": "2026-12-02T09:30:00Z"}
+    the tool returned: "status": 1, "processedAt": 1796203800
+    the model reads:   "status": "Refunded", "processedAt": "2026-12-02T09:30:00Z"
+
+Refunds that the tool recorded: [78.9]
+exit code: 0
+

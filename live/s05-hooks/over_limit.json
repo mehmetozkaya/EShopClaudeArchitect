@@ -1,0 +1,606 @@
+{
+  "kind": "live run",
+  "name": "over_limit",
+  "date": "2026-12-17T18:48:22Z",
+  "command": "python -m eshopclaude.s05_workflow_control.live_run",
+  "python": "3.14.11",
+  "sdk": "0.2.198",
+  "question": "Hi, I am Maria Rossi, maria.rossi@example.com. Both monitors and the headphones of my order 5005 arrived damaged. Please refund the whole order.",
+  "options": {
+    "tools": [],
+    "allowed_tools": [
+      "mcp__ordering__get_customer",
+      "mcp__ordering__lookup_order",
+      "mcp__ordering__process_refund",
+      "mcp__ordering__escalate_to_human"
+    ],
+    "permission_mode": "dontAsk",
+    "max_turns": 10,
+    "setting_sources": [],
+    "mcp_servers": [
+      "ordering"
+    ],
+    "hooks": {
+      "PreToolUse": [
+        "mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block"
+      ],
+      "PostToolUse": [
+        "mcp__ordering__get_customer: remember_customer",
+        "mcp__ordering__.*: normalize_result"
+      ]
+    },
+    "system_prompt": "You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. Be brief."
+  },
+  "model": "claude-opus-5-5",
+  "checks": {
+    "tool_calls": [
+      "get_customer",
+      "lookup_order",
+      "process_refund",
+      "escalate_to_human"
+    ],
+    "denied_by_a_hook": [
+      {
+        "tool": "process_refund",
+        "hook": "limit_refund",
+        "reason": "A refund above 500.00 USD is decided by a person of the support team. Do not try this refund again. Call escalate_to_human with the handoff summary: the customer ID, the root cause, the refund amount and the recommended action."
+      }
+    ],
+    "refunds_before_the_customer_was_verified": 0,
+    "refunds_recorded": [],
+    "refunds_above_the_limit": 0,
+    "handoffs_to_a_person": 1,
+    "results_replaced_by_the_hook": 1,
+    "numbers_left_in_time_or_status_fields": 0
+  },
+  "hook_log": [
+    {
+      "event": "PostToolUse",
+      "hook": "remember_customer",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_012vtGo2XZid9hxk1wxLBiir",
+      "tool_input": {
+        "email": "maria.rossi@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1003\", \"name\": \"Maria Rossi\", \"email\": \"maria.rossi@example.com\"}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_012vtGo2XZid9hxk1wxLBiir",
+      "tool_input": {
+        "email": "maria.rossi@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1003\", \"name\": \"Maria Rossi\", \"email\": \"maria.rossi@example.com\"}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "lookup_order",
+      "tool_use_id": "toolu_01CyfnfPASHuZ8hNshterMS1",
+      "tool_input": {
+        "order_id": 5005
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5005, \"buyerId\": \"buyer-1003\", \"createdAt\": \"2026-11-18T08:26:00Z\", \"total\": 677.99, \"status\": \"Delivered\", \"shippedAt\": \"2026-11-19T13:15:00Z\", \"deliveredAt\": \"2026-11-23T11:20:00Z\", \"lines\": [{\"id\": 7, \"orderId\": 5005, \"productId\": 4, \"productName\": \"27\\\" Monitor\", \"unitPrice\": 249.0, \"quantity\": 2}, {\"id\": 8, \"orderId\": 5005, \"productId\": 5, \"productName\": \"Noise-Cancelling Headphones\", \"unitPrice\": 179.99, \"quantity\": 1}]}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PreToolUse",
+      "hook": "require_customer",
+      "tool": "process_refund",
+      "tool_use_id": "toolu_01LNE3La1tvQBdtVxGycVUVQ",
+      "tool_input": {
+        "order_id": 5005,
+        "amount": 677.99,
+        "reason": "All items (2x 27\" Monitor, 1x Noise-Cancelling Headphones) arrived damaged."
+      },
+      "output": {}
+    },
+    {
+      "event": "PreToolUse",
+      "hook": "limit_refund",
+      "tool": "process_refund",
+      "tool_use_id": "toolu_01LNE3La1tvQBdtVxGycVUVQ",
+      "tool_input": {
+        "order_id": 5005,
+        "amount": 677.99,
+        "reason": "All items (2x 27\" Monitor, 1x Noise-Cancelling Headphones) arrived damaged."
+      },
+      "output": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "A refund above 500.00 USD is decided by a person of the support team. Do not try this refund again. Call escalate_to_human with the handoff summary: the customer ID, the root cause, the refund amount and the recommended action."
+        }
+      }
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "escalate_to_human",
+      "tool_use_id": "toolu_01EmNc9s47fpPy3gRpDXa2rJ",
+      "tool_input": {
+        "customer_id": "buyer-1003",
+        "root_cause": "Order 5005 (delivered 2026-11-23, total 677.99 USD): customer Maria Rossi reports all items arrived damaged — 2x 27\" Monitor (249.00 each) and 1x Noise-Cancelling Headphones (179.99). Full refund requested; automatic refund blocked because amount exceeds 500.00 USD limit.",
+        "refund_amount": 677.99,
+        "recommended_action": "Review the damage claim (request photos if required) and approve a full refund of 677.99 USD for order 5005; arrange return/disposal of the damaged items."
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"ticketId\": \"esc-0001\", \"queue\": \"refund-review\", \"status\": \"Open\", \"createdAt\": 1797533309}"
+        }
+      ],
+      "output": {
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUse",
+          "updatedToolOutput": [
+            {
+              "type": "text",
+              "text": "{\"ticketId\": \"esc-0001\", \"queue\": \"refund-review\", \"status\": \"Open\", \"createdAt\": \"2026-12-17T18:48:29Z\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "refunds": [],
+  "escalations": [
+    {
+      "ticketId": "esc-0001",
+      "queue": "refund-review",
+      "status": "Open",
+      "createdAt": 1797533309,
+      "summary": {
+        "customer_id": "buyer-1003",
+        "root_cause": "Order 5005 (delivered 2026-11-23, total 677.99 USD): customer Maria Rossi reports all items arrived damaged — 2x 27\" Monitor (249.00 each) and 1x Noise-Cancelling Headphones (179.99). Full refund requested; automatic refund blocked because amount exceeds 500.00 USD limit.",
+        "refund_amount": 677.99,
+        "recommended_action": "Review the damage claim (request photos if required) and approve a full refund of 677.99 USD for order 5005; arrange return/disposal of the damaged items."
+      }
+    }
+  ],
+  "messages": [
+    {
+      "type": "SystemMessage",
+      "subtype": "init",
+      "data": {
+        "model": "claude-opus-5-5",
+        "tools": [
+          "mcp__ordering__escalate_to_human",
+          "mcp__ordering__get_customer",
+          "mcp__ordering__lookup_order",
+          "mcp__ordering__process_refund"
+        ],
+        "mcp_servers": [
+          {
+            "name": "ordering",
+            "status": "connected",
+            "source": "sdk"
+          }
+        ],
+        "permissionMode": "dontAsk",
+        "apiKeySource": "ANTHROPIC_API_KEY",
+        "claude_code_version": "2.1.351"
+      }
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_012vtGo2XZid9hxk1wxLBiir",
+          "name": "mcp__ordering__get_customer",
+          "input": {
+            "email": "maria.rossi@example.com"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 574,
+        "cache_read_input_tokens": 1311,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 574,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 24,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDJGp2zYvHpE15bs7p",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "6c26f514-1069-49a4-805f-47d44a66e7f0",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_012vtGo2XZid9hxk1wxLBiir",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1003\", \"name\": \"Maria Rossi\", \"email\": \"maria.rossi@example.com\"}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "391af365-23ba-4522-a539-85eee8f2c020",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1003\", \"name\": \"Maria Rossi\", \"email\": \"maria.rossi@example.com\"}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01CyfnfPASHuZ8hNshterMS1",
+          "name": "mcp__ordering__lookup_order",
+          "input": {
+            "order_id": 5005
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 124,
+        "cache_read_input_tokens": 1885,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 124,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDNpQjivjrXavXPBaA",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "ff17d05b-5c3e-4cf1-8f5b-14d6e81e3327",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01CyfnfPASHuZ8hNshterMS1",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"order\": {\"id\": 5005, \"buyerId\": \"buyer-1003\", \"createdAt\": \"2026-11-18T08:26:00Z\", \"total\": 677.99, \"status\": \"Delivered\", \"shippedAt\": \"2026-11-19T13:15:00Z\", \"deliveredAt\": \"2026-11-23T11:20:00Z\", \"lines\": [{\"id\": 7, \"orderId\": 5005, \"productId\": 4, \"productName\": \"27\\\" Monitor\", \"unitPrice\": 249.0, \"quantity\": 2}, {\"id\": 8, \"orderId\": 5005, \"productId\": 5, \"productName\": \"Noise-Cancelling Headphones\", \"unitPrice\": 179.99, \"quantity\": 1}]}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "e4ecb9d7-8154-47f3-9d46-29814f2d152d",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5005, \"buyerId\": \"buyer-1003\", \"createdAt\": \"2026-11-18T08:26:00Z\", \"total\": 677.99, \"status\": \"Delivered\", \"shippedAt\": \"2026-11-19T13:15:00Z\", \"deliveredAt\": \"2026-11-23T11:20:00Z\", \"lines\": [{\"id\": 7, \"orderId\": 5005, \"productId\": 4, \"productName\": \"27\\\" Monitor\", \"unitPrice\": 249.0, \"quantity\": 2}, {\"id\": 8, \"orderId\": 5005, \"productId\": 5, \"productName\": \"Noise-Cancelling Headphones\", \"unitPrice\": 179.99, \"quantity\": 1}]}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01LNE3La1tvQBdtVxGycVUVQ",
+          "name": "mcp__ordering__process_refund",
+          "input": {
+            "order_id": 5005,
+            "amount": 677.99,
+            "reason": "All items (2x 27\" Monitor, 1x Noise-Cancelling Headphones) arrived damaged."
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 309,
+        "cache_read_input_tokens": 2009,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 309,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 24,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDTNFfqsXLY1GkQBvT",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "5f05c1cd-1bbe-4454-8847-fd61cf25b759",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01LNE3La1tvQBdtVxGycVUVQ",
+          "content": "PreToolUse:mcp__ordering__process_refund hook error: A refund above 500.00 USD is decided by a person of the support team. Do not try this refund again. Call escalate_to_human with the handoff summary: the customer ID, the root cause, the refund amount and the recommended action.",
+          "is_error": true
+        }
+      ],
+      "uuid": "ee32d7e8-9fdb-4a43-b1b2-b5579ba4c26e",
+      "parent_tool_use_id": null,
+      "tool_use_result": "Error: PreToolUse:mcp__ordering__process_refund hook error: A refund above 500.00 USD is decided by a person of the support team. Do not try this refund again. Call escalate_to_human with the handoff summary: the customer ID, the root cause, the refund amount and the recommended action.",
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01EmNc9s47fpPy3gRpDXa2rJ",
+          "name": "mcp__ordering__escalate_to_human",
+          "input": {
+            "customer_id": "buyer-1003",
+            "root_cause": "Order 5005 (delivered 2026-11-23, total 677.99 USD): customer Maria Rossi reports all items arrived damaged — 2x 27\" Monitor (249.00 each) and 1x Noise-Cancelling Headphones (179.99). Full refund requested; automatic refund blocked because amount exceeds 500.00 USD limit.",
+            "refund_amount": 677.99,
+            "recommended_action": "Review the damage claim (request photos if required) and approve a full refund of 677.99 USD for order 5005; arrange return/disposal of the damaged items."
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 246,
+        "cache_read_input_tokens": 2318,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 246,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDZxPHN8Wdta2Qm4cj",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "5fa88af1-6ef0-4adb-9614-16633a161901",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01EmNc9s47fpPy3gRpDXa2rJ",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"ticketId\": \"esc-0001\", \"queue\": \"refund-review\", \"status\": \"Open\", \"createdAt\": \"2026-12-17T18:48:29Z\"}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "f80300fc-a71d-44b3-9e87-c82368bca99c",
+      "parent_tool_use_id": null,
+      "tool_use_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ticketId\": \"esc-0001\", \"queue\": \"refund-review\", \"status\": \"Open\", \"createdAt\": \"2026-12-17T18:48:29Z\"}"
+          }
+        ],
+        "structuredContentOmitted": true
+      },
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ThinkingBlock",
+          "thinking": "(not kept)"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 368,
+        "cache_read_input_tokens": 2564,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 368,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 6,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDoJK2WK2KhFRSn6Xo",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "7bd3a341-96ea-42cd-ba4a-d066e7a6907c",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "TextBlock",
+          "text": "Maria, I'm sorry your order arrived damaged. **I haven't refunded you yet.** Refunds over $500.00 have to be approved by someone on our support team, so I couldn't process the $677.99 myself.\n\nI've sent your case to our refund review team:\n- **Ticket:** esc-0001 (refund-review queue, status: Open)\n- **Order 5005:** 2× 27\" Monitor ($249.00 each) and 1× Noise-Cancelling Headphones ($179.99), all reported damaged\n- **Amount requested:** $677.99. I've recommended a full refund.\n\nSomeone from the team will review your claim and contact you. They may ask for photos of the damage."
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 368,
+        "cache_read_input_tokens": 2564,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 368,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 6,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci7oDoJK2WK2KhFRSn6Xo",
+      "stop_reason": null,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "uuid": "31db01b2-8a8d-4db7-9c0c-91f04f18e734",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "ResultMessage",
+      "subtype": "success",
+      "duration_ms": 9711,
+      "duration_api_ms": 10492,
+      "is_error": false,
+      "num_turns": 5,
+      "session_id": "b6c9575b-4d18-4f5c-aa9a-f5a49ec995bb",
+      "stop_reason": "end_turn",
+      "total_cost_usd": 0.026578000000000004,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 1621,
+        "cache_read_input_tokens": 10087,
+        "output_tokens": 814,
+        "output_tokens_details": {
+          "thinking_tokens": 13
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1621
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 239,
+            "cache_read_input_tokens": 2564,
+            "cache_creation_input_tokens": 368,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 368,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "result": "Maria, I'm sorry your order arrived damaged. **I haven't refunded you yet.** Refunds over $500.00 have to be approved by someone on our support team, so I couldn't process the $677.99 myself.\n\nI've sent your case to our refund review team:\n- **Ticket:** esc-0001 (refund-review queue, status: Open)\n- **Order 5005:** 2× 27\" Monitor ($249.00 each) and 1× Noise-Cancelling Headphones ($179.99), all reported damaged\n- **Amount requested:** $677.99. I've recommended a full refund.\n\nSomeone from the team will review your claim and contact you. They may ask for photos of the damage.",
+      "structured_output": null,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1256,
+          "outputTokens": 20,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001356,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 814,
+          "cacheReadInputTokens": 10087,
+          "cacheCreationInputTokens": 1621,
+          "webSearchRequests": 0,
+          "costUSD": 0.026442400000000005,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 13,
+          "cacheCreationEphemeral5mInputTokens": 1621,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [
+        {
+          "tool_name": "mcp__ordering__process_refund",
+          "tool_use_id": "toolu_01LNE3La1tvQBdtVxGycVUVQ",
+          "tool_input": {
+            "order_id": 5005,
+            "amount": 677.99,
+            "reason": "All items (2x 27\" Monitor, 1x Noise-Cancelling Headphones) arrived damaged."
+          }
+        }
+      ],
+      "deferred_tool_use": null,
+      "errors": null,
+      "api_error_status": null,
+      "uuid": "a38d69a4-3076-4773-858b-2c7aa20345ff",
+      "terminal_reason": "completed",
+      "origin": null,
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    }
+  ],
+  "raised": null
+}
