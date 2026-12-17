@@ -39,3 +39,38 @@ Check: tool results with an error: 0
 - One sentence of the final answer is wrong. It says that all three suppliers cost less than our hub, except Harbor Dock under 50 units. The reports say 41.00 USD for Alder and 46.00 USD for Harbor Dock, or 43.70 USD with the discount: all more than the 39.50 USD of our hub. Both subagents were right. The coordinator made the mistake when it combined their reports, and the run is kept as it came.
 - The lines "Task event" are messages of the SDK about a subagent that runs. In the JSON file, the list `agents` of the first message also names the built-in agents of the SDK, such as `general-purpose`.
 - The field `model_usage` of the result names a second, small model beside the model of the run, as in the runs of Section 3.
+
+## The prompt of a subagent
+
+- `findings.py`: the findings of the research as data. A finding has its content (a claim and an excerpt) and its source (a document, a section and a date). The six findings are in `data/research_findings.json`. Each excerpt stands word for word in its supplier document.
+- `subagent_prompt.py`: `build_subagent_prompt` writes the task and every finding into one prompt, with the content apart from the source. `missing_from_prompt` names each finding that is not complete in a prompt.
+- `prompt_live_run.py`: two live runs of the report writer, one with a weak prompt and one with the full prompt. Their kept output is in `live/s04-context-passing/`.
+
+Each run starts the report writer with a new context, its own system prompt and one prompt string: what the call of a coordinator gives a subagent. No settings file and no CLAUDE.md file of the computer is loaded. The run does not go through a coordinator, so the only thing that differs between the two runs is the prompt.
+
+```text
+git checkout s04-context-passing
+python -m pytest tests/s04_coordinators -q
+```
+
+Read the two kept runs in `live/s04-context-passing/`: `weak_prompt.txt` and `full_prompt.txt`. The last lines of each run are checks that the code counted:
+
+```text
+weak_prompt.txt:
+Check: findings in the prompt: 0 of 6
+Check: documents that the answer names: []
+Check: findings that the answer names: []
+full_prompt.txt:
+Check: findings in the prompt: 6 of 6
+Check: documents that the answer names: ['alder_offer.md', 'harbor_dock_terms.md', 'lotus_port_price_list.md']
+Check: findings that the answer names: ['F1', 'F3', 'F5', 'F6']
+```
+
+## What the two kept runs show, as they came
+
+- With the weak prompt, the report writer made no recommendation. It said that the findings were not in what it received, that it had no supplier names and no prices, and that it would not invent any. Then it listed what it needs.
+- With the full prompt, it recommended Harbor Dock: the only supplier whose terms fit a first order of 100 units. The price of Alder holds only from 200 units, and Lotus Port needs at least 500 units.
+- Its list "Sources" names four findings, each with its document, its section and its date, as the task asks.
+- It also saw a gap in our own data. The claim of the finding F5 names a price of 46.00 USD, and the excerpt of F5 does not show that price. The answer says so, and asks to confirm the price in the document. This is what an excerpt is for: a reader can check a claim against the words of its source.
+- The price of 43.70 USD with the discount is the model's own calculation, and the answer says that too.
+- The system messages with the subtype `thinking_tokens` are messages of the SDK. Their content is not kept.

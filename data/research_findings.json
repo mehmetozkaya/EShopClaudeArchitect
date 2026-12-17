@@ -1,0 +1,50 @@
+[
+  {
+    "id": "F1",
+    "claim": "Alder sells the AP-Dock 8 at 41.00 USD per unit, for an order of 200 units or more.",
+    "excerpt": "AP-Dock 8: 41.00 USD per unit, for an order of 200 units or more.",
+    "document": "alder_offer.md",
+    "section": "2. Prices",
+    "date": "2026-10-02"
+  },
+  {
+    "id": "F2",
+    "claim": "Alder delivers 21 days after the order.",
+    "excerpt": "Lead time: 21 days after the order, from our warehouse in Hamburg.",
+    "document": "alder_offer.md",
+    "section": "3. Delivery",
+    "date": "2026-10-02"
+  },
+  {
+    "id": "F3",
+    "claim": "Lotus Port sells the LP-D10 at 33.50 USD per unit, with a minimum order of 500 units.",
+    "excerpt": "| LP-D10 | 10 | 33.50 USD | 500 units |",
+    "document": "lotus_port_price_list.md",
+    "section": "1. Docking stations",
+    "date": "2026-09-15"
+  },
+  {
+    "id": "F4",
+    "claim": "Lotus Port delivers in 45 days by sea freight, and customs and local transport are not included.",
+    "excerpt": "Lead time: 45 days by sea freight to a port in the European Union.",
+    "document": "lotus_port_price_list.md",
+    "section": "2. Delivery",
+    "date": "2026-09-15"
+  },
+  {
+    "id": "F5",
+    "claim": "Harbor Dock sells the HD-11 Pro at 46.00 USD per unit, with no minimum order, and 5 percent off for 50 units or more.",
+    "excerpt": "No minimum order. An order of 50 units or more gets 5 percent off.",
+    "document": "harbor_dock_terms.md",
+    "section": "1. Products and prices",
+    "date": "2026-11-10"
+  },
+  {
+    "id": "F6",
+    "claim": "Harbor Dock delivers 10 days after the order.",
+    "excerpt": "Lead time: 10 days after the order.",
+    "document": "harbor_dock_terms.md",
+    "section": "2. Delivery",
+    "date": "2026-11-10"
+  }
+]
