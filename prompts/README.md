@@ -10,5 +10,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `04_s03-sdk-agent.md` | `s03-sdk-agent` | Section 3: the same support task as one agent of the Claude Agent SDK, with two custom tools and a kept live run |
 | `05_s04-coordinator.md` | `s04-coordinator` | Section 4: a research coordinator with two subagents, three research tools and a kept live run |
 | `06_s04-context-passing.md` | `s04-context-passing` | Section 4: the findings as data, the prompt of a subagent with every finding and its source, and two kept live runs |
+| `07_ce02-subagent-prompt.md` | none | The coding exercise CE02, Write the subagent's prompt: the file of the student, the solution and the evaluation file |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."
