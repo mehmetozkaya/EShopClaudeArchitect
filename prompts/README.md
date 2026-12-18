@@ -14,5 +14,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `08_s05-hooks.md` | `s05-hooks` | Section 5: the refund gate, the limit hook, the handoff summary, one format for the tool results, and two kept live runs |
 | `09_ce03-refund-gate.md` | none | The coding exercise CE03, The refund gate: the file of the student, the solution and the evaluation file |
 | `10_s06-tool-errors.md` | `s06-tool-errors` | Section 6: full tool descriptions, one error builder, four kinds of failure and the empty result |
+| `11_ce05-four-kinds-of-failure.md` | none | The coding exercise CE05, Four kinds of failure: the file of the student, the solution and the evaluation file |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."
