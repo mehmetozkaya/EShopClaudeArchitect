@@ -12,6 +12,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **The course adds what the support case needs and the shop does not have:** `data/customers.json`, the fields `status`, `shippedAt` and `deliveredAt` of an order, and `data/refund_policy.md`.
 - **The course also adds the research case:** three supplier documents in `data/suppliers/`, and six findings from them in `data/research_findings.json`. The suppliers are invented for this course.
 - **The course also adds two support tools:** `process_refund` and `escalate_to_human` work on the sample data. No money moves, and no person is called.
+- **The course also adds one customer without orders,** Lena Novak (`buyer-1006`), for the empty result of Section 6.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -63,6 +64,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `s04-coordinator` | Section 4: a research coordinator with two subagents in the Claude Agent SDK, three research tools and a kept live run |
 | `s04-context-passing` | Section 4: the prompt of a subagent with the complete findings and their sources, and two kept live runs |
 | `s05-hooks` | Section 5: the refund rules as hooks of the Claude Agent SDK: a prerequisite gate, a limit that hands over to a person, one format for the tool results, and two kept live runs |
+| `s06-tool-errors` | Section 6: the four support tools with full descriptions, and a structured error result for each kind of failure |
 
 ## Folders
 
@@ -73,6 +75,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `src/eshopclaude/s03_agentic_loops/` | Section 3: the agentic loop. Its own README says how to run it |
 | `src/eshopclaude/s04_coordinators/` | Section 4: a coordinator and its subagents. Its own README says how to run it |
 | `src/eshopclaude/s05_workflow_control/` | Section 5: the refund gate and the hooks. Its own README says how to run it |
+| `src/eshopclaude/s06_tool_design/` | Section 6: tool descriptions and structured errors. Its own README says how to run it |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |

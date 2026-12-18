@@ -1,6 +1,6 @@
 """The support agent with its refund rules, in the Claude Agent SDK.
 
-The agent of Section 3 gets two more tools, and three hooks. The
+The agent of Section 3 gets two more tools, and four hooks. The
 hooks are registered in the options, beside the tools.
 """
 

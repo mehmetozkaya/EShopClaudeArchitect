@@ -1,0 +1,64 @@
+Date: 2026-12-18 13:18:20 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.199
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+...................................................................      [100%]
+211 passed in 1.06s
+exit code: 0
+
+> python -m eshopclaude.s06_tool_design.demo
+Prepared tool calls. No model is called, and no hook runs.
+
+Case 1, transient: the order service times out once
+  call: lookup_order {"order_id": 5004}
+  ERROR  errorCategory: transient, isRetryable: true
+    The service behind lookup_order did not answer in time. This was
+    attempt 1 of this call, and 2 attempts are allowed. Call
+    lookup_order again with the same input.
+  the same call again:
+  call: lookup_order {"order_id": 5004}
+  result, no error: {"found": true, "order": {"id": 5004, "buyerId": "buyer-1002", "createdAt": "2026-11-25T20:17:00Z", "total": 78.9, "status": "Delivered", [...]
+
+Case 2, validation: the email address is not complete
+  call: get_customer {"email": "david.okafor@example"}
+  ERROR  errorCategory: validation, isRetryable: false
+    email must be one email address, for example
+    anna.keller@example.com. If you do not have it, ask the customer
+    for it. Then call the tool again.
+
+Case 3, business: the order is not delivered yet
+  call: process_refund {"order_id": 5008, "amount": 24.99, "reason": "The mouse arrived broken."}
+  ERROR  errorCategory: business, isRetryable: false
+    Order 5008 is not delivered yet: its status is Shipped. The refund
+    policy, point 2, allows no refund before the delivery. Do not call
+    process_refund again for this order.
+    For the customer:
+      We can refund an order only after it is delivered. Order 5008 is
+      not delivered yet.
+
+Case 4, permission: this account may not refund
+  call: process_refund {"order_id": 5004, "amount": 59.0, "reason": "The webcam arrived broken."}
+  ERROR  errorCategory: permission, isRetryable: false
+    The account of this agent may not use process_refund: it has no
+    permission refunds:write. Do not call process_refund again. If the
+    customer needs it, hand the case over with escalate_to_human.
+
+Case 5, not an error: a customer without orders
+  call: get_customer {"email": "lena.novak@example.com"}
+  result, no error: {"found": true, "customer": {"buyerId": "buyer-1006", "name": "Lena Novak", "email": "lena.novak@example.com"}, "orderIds": []}
+
+For comparison, the anti-pattern: one text for every failure
+  Operation failed
+
+Refunds that the tool recorded: []
+exit code: 0

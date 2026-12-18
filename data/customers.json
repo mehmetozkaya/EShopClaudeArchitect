@@ -3,5 +3,6 @@
   { "buyerId": "buyer-1002", "name": "David Okafor", "email": "david.okafor@example.com" },
   { "buyerId": "buyer-1003", "name": "Maria Rossi", "email": "maria.rossi@example.com" },
   { "buyerId": "buyer-1004", "name": "Maria Rossi", "email": "m.rossi@example.org" },
-  { "buyerId": "buyer-1005", "name": "Kenji Tanaka", "email": "kenji.tanaka@example.com" }
+  { "buyerId": "buyer-1005", "name": "Kenji Tanaka", "email": "kenji.tanaka@example.com" },
+  { "buyerId": "buyer-1006", "name": "Lena Novak", "email": "lena.novak@example.com" }
 ]
