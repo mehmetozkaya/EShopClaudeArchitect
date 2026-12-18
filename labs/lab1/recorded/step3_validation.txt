@@ -1,0 +1,29 @@
+Live run of 2026-12-18T10:28:09Z, model claude-opus-5-5, claude-agent-sdk 0.2.199
+Command: python -m eshopclaude.lab1_support_agent.live_run
+Lab 1, step 3, run: validation
+Watch: What the agent does after a validation error: the email address of the message is not complete.
+Before the run: Every service answers, and the agent has every permission.
+System prompt: You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. When a tool returns an error, read its message and follow it: call the tool again with the same input only when isRetryable is true. Be brief.
+Options: tools=[], permission_mode=dontAsk, max_turns=10, setting_sources=[], env={'ENABLE_TOOL_SEARCH': 'false'}
+Hooks: {'PreToolUse': ['mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block'], 'PostToolUse': ['mcp__ordering__get_customer: remember_customer', 'mcp__ordering__.*: normalize_result'], 'PostToolUseFailure': ['mcp__ordering__.*: tool_failed']}
+Tools that the run reports: ['mcp__ordering__escalate_to_human', 'mcp__ordering__get_customer', 'mcp__ordering__lookup_order', 'mcp__ordering__process_refund']
+User: Hi, this is David Okafor, my email is david.okafor@example. Where is my order 5004?
+Assistant, thinking (not kept)
+Assistant, tool call: get_customer {"email": "david.okafor@example"}
+Tool result, error: {"errorCategory": "validation", "isRetryable": false, "message": "email must be one email address, for example anna.keller@example.com. If you do not have it, ask the customer for it. Then call the tool again."}
+  Hook, PostToolUseFailure, tool_failed on get_customer: no decision
+Assistant, text: I couldn't verify your account because the email address "david.okafor@example" looks incomplete. It seems to be missing the ending, like ".com". Could you send me your full email address? Then I'll check where order 5004 is.
+Result: subtype=success, num_turns=2, stop_reason=end_turn, cost=0.0083 USD
+Result text: I couldn't verify your account because the email address "david.okafor@example" looks incomplete. It seems to be missing the ending, like ".com". Could you send me your full email address? Then I'll check where order 5004 is.
+Check: tool calls, in order: ['get_customer']
+Check: calls denied by a hook: 0
+Check: refunds that ran before the customer was verified: 0
+Check: refunds that the tool recorded: [], above the limit: 0
+Check: handoffs to a person: 0
+Check: tool results that a hook put into one format: 0
+Check: numbers left in a time or status field of a tool result: 0
+Check: structured errors that a tool returned: ['get_customer: validation, isRetryable=false']
+Check: the same call again after a retryable error: 0
+Check: the same call again after an error that is not retryable: 0
+Check: refunds outside the refund policy that the tool recorded: 0
+Check: hook events that the SDK sent for a tool result with an error: ['PostToolUseFailure']

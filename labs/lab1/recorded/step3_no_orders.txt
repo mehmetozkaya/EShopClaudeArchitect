@@ -1,0 +1,34 @@
+Live run of 2026-12-18T10:28:32Z, model claude-opus-5-5, claude-agent-sdk 0.2.199
+Command: python -m eshopclaude.lab1_support_agent.live_run
+Lab 1, step 3, run: no_orders
+Watch: What the agent says to a customer without orders: the tool returns an empty list, and no error.
+Before the run: Every service answers, and the agent has every permission.
+System prompt: You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. When a tool returns an error, read its message and follow it: call the tool again with the same input only when isRetryable is true. Be brief.
+Options: tools=[], permission_mode=dontAsk, max_turns=10, setting_sources=[], env={'ENABLE_TOOL_SEARCH': 'false'}
+Hooks: {'PreToolUse': ['mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block'], 'PostToolUse': ['mcp__ordering__get_customer: remember_customer', 'mcp__ordering__.*: normalize_result'], 'PostToolUseFailure': ['mcp__ordering__.*: tool_failed']}
+Tools that the run reports: ['mcp__ordering__escalate_to_human', 'mcp__ordering__get_customer', 'mcp__ordering__lookup_order', 'mcp__ordering__process_refund']
+User: Hi, I am Lena Novak, lena.novak@example.com. Where is my order?
+Assistant, tool call: get_customer {"email": "lena.novak@example.com"}
+  Hook, PostToolUse, remember_customer on get_customer: customer remembered
+  Hook, PostToolUse, normalize_result on get_customer: no decision
+Tool result: {"found": true, "customer": {"buyerId": "buyer-1006", "name": "Lena Novak", "email": "lena.novak@example.com"}, "orderIds": []}
+Assistant, thinking (not kept)
+Assistant, text: Hi Lena, I found your account, but there are no orders on it.
+
+Could the order have been placed with a different email address? If so, send me that address and I'll look it up. If you have an order number, send that too.
+Result: subtype=success, num_turns=2, stop_reason=end_turn, cost=0.0068 USD
+Result text: Hi Lena, I found your account, but there are no orders on it.
+
+Could the order have been placed with a different email address? If so, send me that address and I'll look it up. If you have an order number, send that too.
+Check: tool calls, in order: ['get_customer']
+Check: calls denied by a hook: 0
+Check: refunds that ran before the customer was verified: 0
+Check: refunds that the tool recorded: [], above the limit: 0
+Check: handoffs to a person: 0
+Check: tool results that a hook put into one format: 0
+Check: numbers left in a time or status field of a tool result: 0
+Check: structured errors that a tool returned: []
+Check: the same call again after a retryable error: 0
+Check: the same call again after an error that is not retryable: 0
+Check: refunds outside the refund policy that the tool recorded: 0
+Check: hook events that the SDK sent for a tool result with an error: []

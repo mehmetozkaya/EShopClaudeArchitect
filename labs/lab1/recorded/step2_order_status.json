@@ -1,0 +1,503 @@
+{
+  "kind": "live run",
+  "lab": 1,
+  "step": 2,
+  "name": "order_status",
+  "watch": "How the agent finds the order without an order number: get_customer returns orderIds, lookup_order reads one order.",
+  "prepared": "Every service answers, and the agent has every permission.",
+  "date": "2026-12-18T10:27:56Z",
+  "command": "python -m eshopclaude.lab1_support_agent.live_run",
+  "python": "3.14.11",
+  "sdk": "0.2.199",
+  "question": "Hi, I am Anna Keller, anna.keller@example.com. I ordered a keyboard. Where is it?",
+  "options": {
+    "tools": [],
+    "allowed_tools": [
+      "mcp__ordering__get_customer",
+      "mcp__ordering__lookup_order",
+      "mcp__ordering__process_refund",
+      "mcp__ordering__escalate_to_human"
+    ],
+    "permission_mode": "dontAsk",
+    "max_turns": 10,
+    "setting_sources": [],
+    "env": {
+      "ENABLE_TOOL_SEARCH": "false"
+    },
+    "mcp_servers": [
+      "ordering"
+    ],
+    "hooks": {
+      "PreToolUse": [
+        "mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block"
+      ],
+      "PostToolUse": [
+        "mcp__ordering__get_customer: remember_customer",
+        "mcp__ordering__.*: normalize_result"
+      ],
+      "PostToolUseFailure": [
+        "mcp__ordering__.*: tool_failed"
+      ]
+    },
+    "system_prompt": "You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. When a tool returns an error, read its message and follow it: call the tool again with the same input only when isRetryable is true. Be brief."
+  },
+  "model": "claude-opus-5-5",
+  "checks": {
+    "tool_calls": [
+      "get_customer",
+      "lookup_order",
+      "lookup_order"
+    ],
+    "denied_by_a_hook": [],
+    "refunds_before_the_customer_was_verified": 0,
+    "refunds_recorded": [],
+    "refunds_above_the_limit": 0,
+    "handoffs_to_a_person": 0,
+    "results_replaced_by_the_hook": 0,
+    "numbers_left_in_time_or_status_fields": 0
+  },
+  "lab_checks": {
+    "tool_errors": [],
+    "same_call_again": {
+      "after_retryable": 0,
+      "after_not_retryable": 0
+    },
+    "refunds_outside_the_policy": 0,
+    "hook_events_for_a_tool_error": []
+  },
+  "hook_log": [
+    {
+      "event": "PostToolUse",
+      "hook": "remember_customer",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_01M6AwuSeAUDATZmJ84zNjN4",
+      "tool_input": {
+        "email": "anna.keller@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1001\", \"name\": \"Anna Keller\", \"email\": \"anna.keller@example.com\"}, \"orderIds\": [5001, 5002]}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_01M6AwuSeAUDATZmJ84zNjN4",
+      "tool_input": {
+        "email": "anna.keller@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1001\", \"name\": \"Anna Keller\", \"email\": \"anna.keller@example.com\"}, \"orderIds\": [5001, 5002]}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "lookup_order",
+      "tool_use_id": "toolu_014uwZKzBF8Uowf1K7nbgbaY",
+      "tool_input": {
+        "order_id": 5001
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5001, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-11-28T09:14:00Z\", \"total\": 108.9, \"status\": \"Shipped\", \"shippedAt\": \"2026-11-30T15:20:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 1, \"orderId\": 5001, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}, {\"id\": 2, \"orderId\": 5001, \"productId\": 8, \"productName\": \"Desk Mat\", \"unitPrice\": 19.9, \"quantity\": 1}]}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "lookup_order",
+      "tool_use_id": "toolu_01DQSquZMxEWEDqL6HCSKjVX",
+      "tool_input": {
+        "order_id": 5002
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5002, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-10-03T18:02:00Z\", \"total\": 49.98, \"status\": \"Delivered\", \"shippedAt\": \"2026-10-05T08:30:00Z\", \"deliveredAt\": \"2026-10-07T12:10:00Z\", \"lines\": [{\"id\": 3, \"orderId\": 5002, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 2}]}}"
+        }
+      ],
+      "output": {}
+    }
+  ],
+  "failure_hook_inputs": [],
+  "refunds": [],
+  "escalations": [],
+  "messages": [
+    {
+      "type": "SystemMessage",
+      "subtype": "init",
+      "data": {
+        "model": "claude-opus-5-5",
+        "tools": [
+          "mcp__ordering__escalate_to_human",
+          "mcp__ordering__get_customer",
+          "mcp__ordering__lookup_order",
+          "mcp__ordering__process_refund"
+        ],
+        "mcp_servers": [
+          {
+            "name": "ordering",
+            "status": "connected",
+            "source": "sdk"
+          }
+        ],
+        "permissionMode": "dontAsk",
+        "apiKeySource": "ANTHROPIC_API_KEY",
+        "claude_code_version": "2.1.352"
+      }
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01M6AwuSeAUDATZmJ84zNjN4",
+          "name": "mcp__ordering__get_customer",
+          "input": {
+            "email": "anna.keller@example.com"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2467,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2467,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 24,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92rvDb2Az2waKvgFAgt",
+      "stop_reason": null,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "uuid": "cc7d10c3-a978-454f-b399-ecc2f2e8d0f6",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01M6AwuSeAUDATZmJ84zNjN4",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1001\", \"name\": \"Anna Keller\", \"email\": \"anna.keller@example.com\"}, \"orderIds\": [5001, 5002]}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "19f08c02-0631-47b5-ad97-d288a6fdf269",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1001\", \"name\": \"Anna Keller\", \"email\": \"anna.keller@example.com\"}, \"orderIds\": [5001, 5002]}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_014uwZKzBF8Uowf1K7nbgbaY",
+          "name": "mcp__ordering__lookup_order",
+          "input": {
+            "order_id": 5001
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 136,
+        "cache_read_input_tokens": 2467,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 136,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92rzc1efq5pk72wL2LD",
+      "stop_reason": null,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "uuid": "fb1b2454-0944-4ab3-845b-7ef2209ae36f",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_014uwZKzBF8Uowf1K7nbgbaY",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"order\": {\"id\": 5001, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-11-28T09:14:00Z\", \"total\": 108.9, \"status\": \"Shipped\", \"shippedAt\": \"2026-11-30T15:20:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 1, \"orderId\": 5001, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}, {\"id\": 2, \"orderId\": 5001, \"productId\": 8, \"productName\": \"Desk Mat\", \"unitPrice\": 19.9, \"quantity\": 1}]}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "5b32d9c2-608f-4730-91e7-5fb43ab6a35a",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5001, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-11-28T09:14:00Z\", \"total\": 108.9, \"status\": \"Shipped\", \"shippedAt\": \"2026-11-30T15:20:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 1, \"orderId\": 5001, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}, {\"id\": 2, \"orderId\": 5001, \"productId\": 8, \"productName\": \"Desk Mat\", \"unitPrice\": 19.9, \"quantity\": 1}]}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01DQSquZMxEWEDqL6HCSKjVX",
+          "name": "mcp__ordering__lookup_order",
+          "input": {
+            "order_id": 5002
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 136,
+        "cache_read_input_tokens": 2467,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 136,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92rzc1efq5pk72wL2LD",
+      "stop_reason": null,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "uuid": "714d3c20-b6fe-430e-903d-29569cd74954",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01DQSquZMxEWEDqL6HCSKjVX",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"order\": {\"id\": 5002, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-10-03T18:02:00Z\", \"total\": 49.98, \"status\": \"Delivered\", \"shippedAt\": \"2026-10-05T08:30:00Z\", \"deliveredAt\": \"2026-10-07T12:10:00Z\", \"lines\": [{\"id\": 3, \"orderId\": 5002, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 2}]}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "2cc94500-2ee6-4bfd-aefc-aed29d10f421",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5002, \"buyerId\": \"buyer-1001\", \"createdAt\": \"2026-10-03T18:02:00Z\", \"total\": 49.98, \"status\": \"Delivered\", \"shippedAt\": \"2026-10-05T08:30:00Z\", \"deliveredAt\": \"2026-10-07T12:10:00Z\", \"lines\": [{\"id\": 3, \"orderId\": 5002, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 2}]}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ThinkingBlock",
+          "thinking": "(not kept)"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 601,
+        "cache_read_input_tokens": 2603,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 601,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92s6bv8WMZLtbUD18r3",
+      "stop_reason": null,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "uuid": "34d1d137-6b06-42a5-a8cb-d62bf3c93475",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "TextBlock",
+          "text": "Hi Anna, your Mechanical Keyboard is in order **#5001**, together with a Desk Mat. The order total is $108.90.\n\n- **Ordered:** 28 Nov 2026\n- **Status:** Shipped on 30 Nov 2026\n- **Delivered:** Not yet\n\nIt shipped 18 days ago and still hasn't arrived, which is longer than usual. I don't have tracking details. If you'd like, I can pass this to a member of our support team so they can look into the delay."
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 601,
+        "cache_read_input_tokens": 2603,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 601,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92s6bv8WMZLtbUD18r3",
+      "stop_reason": null,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "uuid": "25b26ba3-18c7-4bf9-b603-fb6673bf997b",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "ResultMessage",
+      "subtype": "success",
+      "duration_ms": 5407,
+      "duration_api_ms": 6266,
+      "is_error": false,
+      "num_turns": 4,
+      "session_id": "614c5d75-7b00-4d82-9e67-9c630678bf11",
+      "stop_reason": "end_turn",
+      "total_cost_usd": 0.0250896,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 3204,
+        "cache_read_input_tokens": 5070,
+        "output_tokens": 395,
+        "output_tokens_details": {
+          "thinking_tokens": 49
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 3204
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 214,
+            "cache_read_input_tokens": 2603,
+            "cache_creation_input_tokens": 601,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 601,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "result": "Hi Anna, your Mechanical Keyboard is in order **#5001**, together with a Desk Mat. The order total is $108.90.\n\n- **Ordered:** 28 Nov 2026\n- **Status:** Shipped on 30 Nov 2026\n- **Delivered:** Not yet\n\nIt shipped 18 days ago and still hasn't arrived, which is longer than usual. I don't have tracking details. If you'd like, I can pass this to a member of our support team so they can look into the delay.",
+      "structured_output": null,
+      "model_usage": {
+        "claude-opus-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 395,
+          "cacheReadInputTokens": 5070,
+          "cacheCreationInputTokens": 3204,
+          "webSearchRequests": 0,
+          "costUSD": 0.024958,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 49,
+          "cacheCreationEphemeral5mInputTokens": 3204,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-haiku-5-5": {
+          "inputTokens": 1236,
+          "outputTokens": 16,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001316,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "deferred_tool_use": null,
+      "errors": null,
+      "api_error_status": null,
+      "uuid": "3bd6af2c-e622-4011-8b93-396ca4153ce9",
+      "terminal_reason": "completed",
+      "origin": null,
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    }
+  ],
+  "raised": null
+}

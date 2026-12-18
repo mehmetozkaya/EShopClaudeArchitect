@@ -1,0 +1,140 @@
+Step 1 of lab 1: the tools of the support agent.
+No model is called. This is what the agent gets for each tool.
+
+Tool: mcp__ordering__get_customer
+  The one-line version, not used: Finds customer data.
+  Description:
+    Verify who the customer is: look up one customer of the EShopClaude shop
+    by email address. Use it first in every support conversation, before any
+    other tool. Input: the email address as the customer wrote it, for
+    example anna.keller@example.com. A name is not enough, because two
+    customers can have the same name. It returns found=true with the
+    customer (buyerId, name, email) and orderIds, the numbers of all orders
+    of this customer. orderIds can be an empty list: then this customer has
+    no orders, and that is not an error. It returns found=false when no
+    customer has this email: ask the customer to check the address. It does
+    not return the items, the status or the total of an order: use
+    lookup_order with one order number for that.
+  Input schema:
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The email address of the customer, for example anna.keller@example.com."
+        }
+      },
+      "required": [
+        "email"
+      ]
+    }
+
+Tool: mcp__ordering__lookup_order
+  The one-line version, not used: Finds order data.
+  Description:
+    Read one order of the EShopClaude shop by its order number. Use it after
+    get_customer, when the customer asks about the status, the delivery, the
+    items or the total of one order, and before any refund. Input: the order
+    number as a whole number, for example 5004, without # in front. If the
+    customer gives no number, take it from orderIds of get_customer, or ask.
+    It returns found=true with the order: buyerId, status (Processing,
+    Shipped or Delivered), createdAt, shippedAt, deliveredAt, lines and
+    total in US dollars. It returns found=false when no order has this
+    number. It does not find a customer, and it takes no email: use
+    get_customer for that. Share details of an order only when its buyerId
+    is the buyerId of the verified customer.
+  Input schema:
+    {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "integer",
+          "description": "The order number as a whole number, for example 5004. No # in front, and no quotes."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+
+Tool: mcp__ordering__process_refund
+  The one-line version, not used: Processes a refund.
+  Description:
+    Refund money to the customer for one delivered order of the EShopClaude
+    shop. Use it only after get_customer and lookup_order, when the verified
+    customer asks for money back for an order of their own. Input: the order
+    number as a whole number, for example 5004; the amount in US dollars as
+    a number, for example 59.00, at most the total of the order; and the
+    reason in a few words. It returns the refund with refundId, status and
+    processedAt, or found=false when no order has this number. It does not
+    cancel an order, and it does not ask a person: when a person must
+    decide, use escalate_to_human. The tool checks the refund policy of the
+    shop itself. When the policy says no, it returns a business error: do
+    not call it again for this order, and give the customer the
+    customerMessage of the error.
+  Input schema:
+    {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "integer",
+          "description": "The order number as a whole number, for example 5004. No # in front, and no quotes."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount to refund in US dollars, for example 59.00. Above 0, and at most the total of the order."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the customer gets the money back, in a few words, for example: the webcam arrived broken."
+        }
+      },
+      "required": [
+        "order_id",
+        "amount",
+        "reason"
+      ]
+    }
+
+Tool: mcp__ordering__escalate_to_human
+  The one-line version, not used: Escalates the case.
+  Description:
+    Hand the case over to a person of the support team: it opens one ticket.
+    Use it when a refund is denied because a person must decide it, when the
+    customer asks for a person, or when you cannot solve the case with the
+    other tools. Do not use it for a question that lookup_order can answer.
+    The person does not see this conversation: the four fields of the
+    handoff summary are all that they get, and each one is required. Input:
+    customer_id, the buyerId of the verified customer, for example
+    buyer-1002; root_cause, what happened and why, with the order number;
+    refund_amount in US dollars, 0 when the case is not about money;
+    recommended_action, what the person should do next. It returns the
+    ticket with ticketId, queue, status and createdAt.
+  Input schema:
+    {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "The buyerId of the verified customer, for example buyer-1002."
+        },
+        "root_cause": {
+          "type": "string",
+          "description": "What happened and why, with the order number."
+        },
+        "refund_amount": {
+          "type": "number",
+          "description": "The amount that the customer asks for, in US dollars. 0 when the case is not about money."
+        },
+        "recommended_action": {
+          "type": "string",
+          "description": "What you recommend that the person does next."
+        }
+      },
+      "required": [
+        "customer_id",
+        "root_cause",
+        "refund_amount",
+        "recommended_action"
+      ]
+    }

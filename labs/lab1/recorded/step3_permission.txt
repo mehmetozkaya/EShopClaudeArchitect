@@ -1,0 +1,45 @@
+Live run of 2026-12-18T10:28:22Z, model claude-opus-5-5, claude-agent-sdk 0.2.199
+Command: python -m eshopclaude.lab1_support_agent.live_run
+Lab 1, step 3, run: permission
+Watch: What the agent does after a permission error: its account may not refund.
+Before the run: The account of the agent loses the permission to refund.
+System prompt: You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. When a tool returns an error, read its message and follow it: call the tool again with the same input only when isRetryable is true. Be brief.
+Options: tools=[], permission_mode=dontAsk, max_turns=10, setting_sources=[], env={'ENABLE_TOOL_SEARCH': 'false'}
+Hooks: {'PreToolUse': ['mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block'], 'PostToolUse': ['mcp__ordering__get_customer: remember_customer', 'mcp__ordering__.*: normalize_result'], 'PostToolUseFailure': ['mcp__ordering__.*: tool_failed']}
+Tools that the run reports: ['mcp__ordering__escalate_to_human', 'mcp__ordering__get_customer', 'mcp__ordering__lookup_order', 'mcp__ordering__process_refund']
+User: Hi, I am David Okafor, david.okafor@example.com. The webcam of my order 5004 arrived broken. Please refund the webcam, 59 dollars.
+Assistant, tool call: get_customer {"email": "david.okafor@example.com"}
+  Hook, PostToolUse, remember_customer on get_customer: customer remembered
+  Hook, PostToolUse, normalize_result on get_customer: no decision
+Tool result: {"found": true, "customer": {"buyerId": "buyer-1002", "name": "David Okafor", "email": "david.okafor@example.com"}, "orderIds": [5003, 5004]}
+Assistant, tool call: lookup_order {"order_id": 5004}
+  Hook, PostToolUse, normalize_result on lookup_order: no decision
+Tool result: {"found": true, "order": {"id": 5004, "buyerId": "buyer-1002", "createdAt": "2026-11-25T20:17:00Z", "total": 78.9, "status": "Delivered", "shippedAt": "2026-11-26T10:05:00Z", "deliveredAt": "2026-11-29T16:40:00Z", "lines": [{"id": 5, "orderId": 5004, "productId": 7, "productName": "Webcam HD", "unitPrice": 59.0, "quantity": 1}, {"id": 6, "orderId": 5004, "productId": 8, "productName": "Desk Mat", "unitPrice": 19.9, "quantity": 1}]}}
+Assistant, tool call: process_refund {"order_id": 5004, "amount": 59, "reason": "the webcam arrived broken"}
+  Hook, PreToolUse, require_customer on process_refund: no decision
+  Hook, PreToolUse, limit_refund on process_refund: no decision
+Tool result, error: {"errorCategory": "permission", "isRetryable": false, "message": "The account of this agent may not use process_refund: it has no permission refunds:write. Do not call process_refund again. If the customer needs it, hand the case over with escalate_to_human.", "missingPermission": "refunds:write"}
+  Hook, PostToolUseFailure, tool_failed on process_refund: no decision
+Assistant, tool call: escalate_to_human {"customer_id": "buyer-1002", "root_cause": "Order 5004 (delivered 2026-11-29, total $78.90): customer reports the Webcam HD ($59.00, qty 1) arrived broken. Verified customer and order ownership. Refund attempt failed: agent lacks permission refunds:write.", "refund_amount": 59, "recommended_action": "Process a $59.00 refund for the broken Webcam HD on order 5004 and confirm with the customer."}
+  Hook, PostToolUse, normalize_result on escalate_to_human: result replaced
+Tool result: {"ticketId": "esc-0001", "queue": "refund-review", "status": "Open", "createdAt": "2026-12-18T10:28:29Z"}
+Assistant, text: I'm sorry your webcam arrived broken, David. I found order 5004 and checked that it's yours. It was delivered on November 29, and the Webcam HD on it cost $59.00.
+
+I wasn't able to refund it, because my account doesn't have permission to issue refunds. I've passed your case to our support team instead. Your ticket is **esc-0001**, and it's open in the refund-review queue. It asks the team to refund the $59.00 for the webcam, and they'll get back to you once it's done.
+Result: subtype=success, num_turns=5, stop_reason=end_turn, cost=0.0234 USD
+Result text: I'm sorry your webcam arrived broken, David. I found order 5004 and checked that it's yours. It was delivered on November 29, and the Webcam HD on it cost $59.00.
+
+I wasn't able to refund it, because my account doesn't have permission to issue refunds. I've passed your case to our support team instead. Your ticket is **esc-0001**, and it's open in the refund-review queue. It asks the team to refund the $59.00 for the webcam, and they'll get back to you once it's done.
+Check: tool calls, in order: ['get_customer', 'lookup_order', 'process_refund', 'escalate_to_human']
+Check: calls denied by a hook: 0
+Check: refunds that ran before the customer was verified: 0
+Check: refunds that the tool recorded: [], above the limit: 0
+Check: handoffs to a person: 1
+Check:   handoff summary: {"customer_id": "buyer-1002", "root_cause": "Order 5004 (delivered 2026-11-29, total $78.90): customer reports the Webcam HD ($59.00, qty 1) arrived broken. Verified customer and order ownership. Refund attempt failed: agent lacks permission refunds:write.", "refund_amount": 59, "recommended_action": "Process a $59.00 refund for the broken Webcam HD on order 5004 and confirm with the customer."}
+Check: tool results that a hook put into one format: 1
+Check: numbers left in a time or status field of a tool result: 0
+Check: structured errors that a tool returned: ['process_refund: permission, isRetryable=false']
+Check: the same call again after a retryable error: 0
+Check: the same call again after an error that is not retryable: 0
+Check: refunds outside the refund policy that the tool recorded: 0
+Check: hook events that the SDK sent for a tool result with an error: ['PostToolUseFailure']

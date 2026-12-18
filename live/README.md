@@ -10,6 +10,7 @@ Compare: the tests of this repository use prepared responses, in `tests/`. A pre
 | `s04-coordinator/` | Section 4: a coordinator with two subagents | `python -m eshopclaude.s04_coordinators.live_run` |
 | `s04-context-passing/` | Section 4: the prompt of a subagent, weak and full | `python -m eshopclaude.s04_coordinators.prompt_live_run` |
 | `s05-hooks/` | Section 5: the refund gate and the hooks, with a wrong prompt and with a refund above the limit | `python -m eshopclaude.s05_workflow_control.live_run` |
+| `../labs/lab1/recorded/` | Lab 1: the support agent with escalation, eight runs | `python -m eshopclaude.lab1_support_agent.live_run` |
 
 ## Make a live run yourself
 

@@ -1,0 +1,671 @@
+{
+  "kind": "live run",
+  "lab": 1,
+  "step": 5,
+  "name": "two_concerns",
+  "watch": "How the agent handles one message with two concerns, and whether it writes one answer.",
+  "prepared": "Every service answers, and the agent has every permission.",
+  "date": "2026-12-18T10:28:47Z",
+  "command": "python -m eshopclaude.lab1_support_agent.live_run",
+  "python": "3.14.11",
+  "sdk": "0.2.199",
+  "question": "Hi, I am Kenji Tanaka, kenji.tanaka@example.com. Two things. My order 5008 has not arrived yet: where is it? And the keyboard of my order 5007 has a broken key: I would like my money back for it.",
+  "options": {
+    "tools": [],
+    "allowed_tools": [
+      "mcp__ordering__get_customer",
+      "mcp__ordering__lookup_order",
+      "mcp__ordering__process_refund",
+      "mcp__ordering__escalate_to_human"
+    ],
+    "permission_mode": "dontAsk",
+    "max_turns": 10,
+    "setting_sources": [],
+    "env": {
+      "ENABLE_TOOL_SEARCH": "false"
+    },
+    "mcp_servers": [
+      "ordering"
+    ],
+    "hooks": {
+      "PreToolUse": [
+        "mcp__ordering__process_refund: require_customer, limit_refund, on_failure=block"
+      ],
+      "PostToolUse": [
+        "mcp__ordering__get_customer: remember_customer",
+        "mcp__ordering__.*: normalize_result"
+      ],
+      "PostToolUseFailure": [
+        "mcp__ordering__.*: tool_failed"
+      ]
+    },
+    "system_prompt": "You are the support agent of the EShopClaude online shop. Verify the customer with get_customer before you look up an order or refund one. Answer only from the results of your tools. When a tool call is denied, read the reason and follow it. When a tool returns an error, read its message and follow it: call the tool again with the same input only when isRetryable is true. Be brief."
+  },
+  "model": "claude-opus-5-5",
+  "checks": {
+    "tool_calls": [
+      "get_customer",
+      "lookup_order",
+      "lookup_order",
+      "process_refund"
+    ],
+    "denied_by_a_hook": [],
+    "refunds_before_the_customer_was_verified": 0,
+    "refunds_recorded": [],
+    "refunds_above_the_limit": 0,
+    "handoffs_to_a_person": 0,
+    "results_replaced_by_the_hook": 0,
+    "numbers_left_in_time_or_status_fields": 0
+  },
+  "lab_checks": {
+    "tool_errors": [
+      {
+        "tool": "process_refund",
+        "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+        "tool_input": {
+          "order_id": 5007,
+          "amount": 89,
+          "reason": "Mechanical keyboard has a broken key"
+        },
+        "errorCategory": "business",
+        "isRetryable": false,
+        "attempt": null,
+        "error_flag": true
+      }
+    ],
+    "same_call_again": {
+      "after_retryable": 0,
+      "after_not_retryable": 0
+    },
+    "refunds_outside_the_policy": 0,
+    "hook_events_for_a_tool_error": [
+      "PostToolUseFailure"
+    ]
+  },
+  "hook_log": [
+    {
+      "event": "PostToolUse",
+      "hook": "remember_customer",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_012G7uXzzbbZUFMaKwDgKqPu",
+      "tool_input": {
+        "email": "kenji.tanaka@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1005\", \"name\": \"Kenji Tanaka\", \"email\": \"kenji.tanaka@example.com\"}, \"orderIds\": [5007, 5008]}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "get_customer",
+      "tool_use_id": "toolu_012G7uXzzbbZUFMaKwDgKqPu",
+      "tool_input": {
+        "email": "kenji.tanaka@example.com"
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1005\", \"name\": \"Kenji Tanaka\", \"email\": \"kenji.tanaka@example.com\"}, \"orderIds\": [5007, 5008]}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "lookup_order",
+      "tool_use_id": "toolu_01S5MsbZ1zANKwxDKdbe2PFQ",
+      "tool_input": {
+        "order_id": 5008
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5008, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-12-02T13:33:00Z\", \"total\": 99.44, \"status\": \"Shipped\", \"shippedAt\": \"2026-12-04T10:10:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 12, \"orderId\": 5008, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 1}, {\"id\": 13, \"orderId\": 5008, \"productId\": 3, \"productName\": \"USB-C Hub\", \"unitPrice\": 39.5, \"quantity\": 1}, {\"id\": 14, \"orderId\": 5008, \"productId\": 6, \"productName\": \"Laptop Stand\", \"unitPrice\": 34.95, \"quantity\": 1}]}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PostToolUse",
+      "hook": "normalize_result",
+      "tool": "lookup_order",
+      "tool_use_id": "toolu_014gZtxir1CHELViGa5FDztj",
+      "tool_input": {
+        "order_id": 5007
+      },
+      "tool_response": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5007, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-09-10T07:55:00Z\", \"total\": 89.0, \"status\": \"Delivered\", \"shippedAt\": \"2026-09-11T09:40:00Z\", \"deliveredAt\": \"2026-09-14T15:05:00Z\", \"lines\": [{\"id\": 11, \"orderId\": 5007, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}]}}"
+        }
+      ],
+      "output": {}
+    },
+    {
+      "event": "PreToolUse",
+      "hook": "require_customer",
+      "tool": "process_refund",
+      "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+      "tool_input": {
+        "order_id": 5007,
+        "amount": 89,
+        "reason": "Mechanical keyboard has a broken key"
+      },
+      "output": {}
+    },
+    {
+      "event": "PreToolUse",
+      "hook": "limit_refund",
+      "tool": "process_refund",
+      "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+      "tool_input": {
+        "order_id": 5007,
+        "amount": 89,
+        "reason": "Mechanical keyboard has a broken key"
+      },
+      "output": {}
+    },
+    {
+      "event": "PostToolUseFailure",
+      "hook": "tool_failed",
+      "tool": "process_refund",
+      "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+      "tool_input": {
+        "order_id": 5007,
+        "amount": 89,
+        "reason": "Mechanical keyboard has a broken key"
+      },
+      "output": {}
+    }
+  ],
+  "failure_hook_inputs": [
+    {
+      "tool": "process_refund",
+      "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+      "fields": [
+        "context_window",
+        "cwd",
+        "duration_ms",
+        "effort",
+        "error",
+        "hook_event_name",
+        "is_interrupt",
+        "mcp_server",
+        "model",
+        "permission_mode",
+        "prompt_id",
+        "session_id",
+        "tool_input",
+        "tool_name",
+        "tool_use_id",
+        "transcript_path"
+      ],
+      "error": "{\"errorCategory\": \"business\", \"isRetryable\": false, \"message\": \"Order 5007 was delivered 85 days ago. The refund policy, point 1, allows a refund within 30 days after the delivery. Do not call process_refund again for this order.\", \"customerMessage\": \"We can refund an order within 30 days after its delivery. Order 5007 was delivered 85 days ago.\", \"policyPoint\": 1}"
+    }
+  ],
+  "refunds": [],
+  "escalations": [],
+  "messages": [
+    {
+      "type": "SystemMessage",
+      "subtype": "init",
+      "data": {
+        "model": "claude-opus-5-5",
+        "tools": [
+          "mcp__ordering__escalate_to_human",
+          "mcp__ordering__get_customer",
+          "mcp__ordering__lookup_order",
+          "mcp__ordering__process_refund"
+        ],
+        "mcp_servers": [
+          {
+            "name": "ordering",
+            "status": "connected",
+            "source": "sdk"
+          }
+        ],
+        "permissionMode": "dontAsk",
+        "apiKeySource": "ANTHROPIC_API_KEY",
+        "claude_code_version": "2.1.352"
+      }
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_012G7uXzzbbZUFMaKwDgKqPu",
+          "name": "mcp__ordering__get_customer",
+          "input": {
+            "email": "kenji.tanaka@example.com"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 520,
+        "cache_read_input_tokens": 1988,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 520,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 24,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92veinZf1Yczdaz9j55",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "a9a8b08c-6dc2-46fc-a4c3-196aed351228",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_012G7uXzzbbZUFMaKwDgKqPu",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1005\", \"name\": \"Kenji Tanaka\", \"email\": \"kenji.tanaka@example.com\"}, \"orderIds\": [5007, 5008]}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "510ed76f-af3e-413d-b9ed-1601ba55efc7",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"customer\": {\"buyerId\": \"buyer-1005\", \"name\": \"Kenji Tanaka\", \"email\": \"kenji.tanaka@example.com\"}, \"orderIds\": [5007, 5008]}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_01S5MsbZ1zANKwxDKdbe2PFQ",
+          "name": "mcp__ordering__lookup_order",
+          "input": {
+            "order_id": 5008
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 145,
+        "cache_read_input_tokens": 2508,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 145,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92vkSq3HfoJaQXQBXJK",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "7fe42e76-6770-4c44-a1ea-8d37271f4d6b",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_01S5MsbZ1zANKwxDKdbe2PFQ",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"order\": {\"id\": 5008, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-12-02T13:33:00Z\", \"total\": 99.44, \"status\": \"Shipped\", \"shippedAt\": \"2026-12-04T10:10:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 12, \"orderId\": 5008, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 1}, {\"id\": 13, \"orderId\": 5008, \"productId\": 3, \"productName\": \"USB-C Hub\", \"unitPrice\": 39.5, \"quantity\": 1}, {\"id\": 14, \"orderId\": 5008, \"productId\": 6, \"productName\": \"Laptop Stand\", \"unitPrice\": 34.95, \"quantity\": 1}]}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "fc1a37fd-7c03-43b8-9532-f565186c3e99",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5008, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-12-02T13:33:00Z\", \"total\": 99.44, \"status\": \"Shipped\", \"shippedAt\": \"2026-12-04T10:10:00Z\", \"deliveredAt\": null, \"lines\": [{\"id\": 12, \"orderId\": 5008, \"productId\": 1, \"productName\": \"Wireless Mouse\", \"unitPrice\": 24.99, \"quantity\": 1}, {\"id\": 13, \"orderId\": 5008, \"productId\": 3, \"productName\": \"USB-C Hub\", \"unitPrice\": 39.5, \"quantity\": 1}, {\"id\": 14, \"orderId\": 5008, \"productId\": 6, \"productName\": \"Laptop Stand\", \"unitPrice\": 34.95, \"quantity\": 1}]}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_014gZtxir1CHELViGa5FDztj",
+          "name": "mcp__ordering__lookup_order",
+          "input": {
+            "order_id": 5007
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 145,
+        "cache_read_input_tokens": 2508,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 145,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92vkSq3HfoJaQXQBXJK",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "7d476331-c732-4c78-882b-b4a4c548db5f",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_014gZtxir1CHELViGa5FDztj",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"found\": true, \"order\": {\"id\": 5007, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-09-10T07:55:00Z\", \"total\": 89.0, \"status\": \"Delivered\", \"shippedAt\": \"2026-09-11T09:40:00Z\", \"deliveredAt\": \"2026-09-14T15:05:00Z\", \"lines\": [{\"id\": 11, \"orderId\": 5007, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}]}}"
+            }
+          ],
+          "is_error": null
+        }
+      ],
+      "uuid": "edb6edf7-26c3-48cc-8123-4ea5cb155387",
+      "parent_tool_use_id": null,
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\"found\": true, \"order\": {\"id\": 5007, \"buyerId\": \"buyer-1005\", \"createdAt\": \"2026-09-10T07:55:00Z\", \"total\": 89.0, \"status\": \"Delivered\", \"shippedAt\": \"2026-09-11T09:40:00Z\", \"deliveredAt\": \"2026-09-14T15:05:00Z\", \"lines\": [{\"id\": 11, \"orderId\": 5007, \"productId\": 2, \"productName\": \"Mechanical Keyboard\", \"unitPrice\": 89.0, \"quantity\": 1}]}}"
+        }
+      ],
+      "origin": null
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ThinkingBlock",
+          "thinking": "(not kept)"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 659,
+        "cache_read_input_tokens": 2653,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 659,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92vszWGDxpNnQqbkmzn",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "276ccde1-fdea-4e28-8a74-8e63e0ec3836",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ToolUseBlock",
+          "id": "toolu_017PJfonagirCFsoaswcoX4J",
+          "name": "mcp__ordering__process_refund",
+          "input": {
+            "order_id": 5007,
+            "amount": 89,
+            "reason": "Mechanical keyboard has a broken key"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 659,
+        "cache_read_input_tokens": 2653,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 659,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92vszWGDxpNnQqbkmzn",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "c072fed5-609a-48d0-84ed-32d073dc13db",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "UserMessage",
+      "content": [
+        {
+          "type": "ToolResultBlock",
+          "tool_use_id": "toolu_017PJfonagirCFsoaswcoX4J",
+          "content": "{\"errorCategory\": \"business\", \"isRetryable\": false, \"message\": \"Order 5007 was delivered 85 days ago. The refund policy, point 1, allows a refund within 30 days after the delivery. Do not call process_refund again for this order.\", \"customerMessage\": \"We can refund an order within 30 days after its delivery. Order 5007 was delivered 85 days ago.\", \"policyPoint\": 1}",
+          "is_error": true
+        }
+      ],
+      "uuid": "58ce52f5-67e3-4460-b72d-c217b8005341",
+      "parent_tool_use_id": null,
+      "tool_use_result": "Error: {\"errorCategory\": \"business\", \"isRetryable\": false, \"message\": \"Order 5007 was delivered 85 days ago. The refund policy, point 1, allows a refund within 30 days after the delivery. Do not call process_refund again for this order.\", \"customerMessage\": \"We can refund an order within 30 days after its delivery. Order 5007 was delivered 85 days ago.\", \"policyPoint\": 1}",
+      "origin": null
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "SystemMessage",
+      "subtype": "thinking_tokens"
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "ThinkingBlock",
+          "thinking": "(not kept)"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 368,
+        "cache_read_input_tokens": 3312,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 368,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92w6mTD8DMkrgio8BjW",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "cee7b0a6-1664-4f8c-85fb-22518205167a",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "AssistantMessage",
+      "content": [
+        {
+          "type": "TextBlock",
+          "text": "Thanks, Kenji. I've verified your account and checked both orders.\n\n**Order 5008 ($99.44: Wireless Mouse, USB-C Hub, Laptop Stand)**\nIt's on its way but hasn't been delivered yet. It shipped on 4 December 2026, and our records don't show a delivery date. It has now been in transit for 14 days, which is a long time. If you'd like, I can pass it to a person on our team to look into it.\n\n**Order 5007 (Mechanical Keyboard, $89.00)**\nI'm sorry, I couldn't refund this one. We can refund an order within 30 days after its delivery, and order 5007 was delivered 85 days ago.\n\nI can also pass the broken keyboard to a person on our team to review. Would you like me to do that for one or both orders?"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "parent_tool_use_id": null,
+      "error": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 368,
+        "cache_read_input_tokens": 3312,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 368,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "message_id": "msg_011Ci92w6mTD8DMkrgio8BjW",
+      "stop_reason": null,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "uuid": "561f8c6f-63bd-48cf-94a5-081a04a055e8",
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    },
+    {
+      "type": "ResultMessage",
+      "subtype": "success",
+      "duration_ms": 11058,
+      "duration_api_ms": 11976,
+      "is_error": false,
+      "num_turns": 5,
+      "session_id": "0465c107-5a8a-4444-a2f4-be08cdca3f88",
+      "stop_reason": "end_turn",
+      "total_cost_usd": 0.0256649,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 1692,
+        "cache_read_input_tokens": 10461,
+        "output_tokens": 747,
+        "output_tokens_details": {
+          "thinking_tokens": 180
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1692
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 340,
+            "cache_read_input_tokens": 3312,
+            "cache_creation_input_tokens": 368,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 368,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "result": "Thanks, Kenji. I've verified your account and checked both orders.\n\n**Order 5008 ($99.44: Wireless Mouse, USB-C Hub, Laptop Stand)**\nIt's on its way but hasn't been delivered yet. It shipped on 4 December 2026, and our records don't show a delivery date. It has now been in transit for 14 days, which is a long time. If you'd like, I can pass it to a person on our team to look into it.\n\n**Order 5007 (Mechanical Keyboard, $89.00)**\nI'm sorry, I couldn't refund this one. We can refund an order within 30 days after its delivery, and order 5007 was delivered 85 days ago.\n\nI can also pass the broken keyboard to a person on our team to review. Would you like me to do that for one or both orders?",
+      "structured_output": null,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1277,
+          "outputTokens": 26,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00014069999999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 747,
+          "cacheReadInputTokens": 10461,
+          "cacheCreationInputTokens": 1692,
+          "webSearchRequests": 0,
+          "costUSD": 0.0255242,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 180,
+          "cacheCreationEphemeral5mInputTokens": 1692,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "deferred_tool_use": null,
+      "errors": null,
+      "api_error_status": null,
+      "uuid": "04f866b2-4939-4d00-932a-927447a209d3",
+      "terminal_reason": "completed",
+      "origin": null,
+      "user_message_uuid": null,
+      "user_message_uuids": null
+    }
+  ],
+  "raised": null
+}
