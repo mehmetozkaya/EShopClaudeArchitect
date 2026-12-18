@@ -1,0 +1,33 @@
+Scripted run of 2026-12-18T14:53:26Z: Claude Code 2.1.352 inside claude-agent-sdk 0.2.199
+The model is a script. Claude Code is real. No model is called.
+Command: python -m eshopclaude.s06_reviewer_subagent.scripted_run
+Run: reviewer_tools_line
+Watch: The script calls Write and Bash. The tools line of the reviewer names neither.
+Folder of the run: the repository, not trusted
+Options: setting_sources=['project'], allowed_tools=['Agent', 'Read', 'Grep', 'Glob', 'Bash'], permission_mode=dontAsk
+Subagent file: .claude/agents/tool-design-reviewer.md
+Its tools line: Read, Grep, Glob
+Script for the subagent tool-design-reviewer: Write, Bash, Glob, a last text
+Claude Code, request for tool-design-reviewer: tool definitions ['Read', 'Grep', 'Glob']
+Main agent, tool call: Agent {"subagent_type": "tool-design-reviewer", "description": "A scripted task", "prompt": "Follow your script."}
+  Subagent, tool call: Write {"file_path": "review-notes.md", "content": "A review.\n"}
+  Subagent, tool result, error: <tool_use_error>Error: No such tool available: Write. Write is not among the tools available here. Continue with the tools you have.</tool_use_error>
+  Subagent, tool call: Bash {"command": "echo A review. > review-notes.md"}
+  Subagent, tool result, error: <tool_use_error>Error: No such tool available: Bash. Bash is not among the tools available here. Continue with the tools you have.</tool_use_error>
+  Subagent, tool call: Glob {"pattern": "src/eshopclaude/s06_tool_design/*.py"}
+  Subagent, tool result: src\eshopclaude\s06_tool_design\__init__.py
+src\eshopclaude\s06_tool_design\tool_errors.py
+src\eshopclaude\s06_tool_design\ordering_service.py
+src\eshopclaude\s06_tool_design\support_tools.py
+src\eshopclaude\s06_tool_design\support_agent.py
+src\eshopclaude\s06_tool_design\demo.py
+Main agent, tool result: the report of the subagent, 751 characters (see the JSON file)
+Main agent, text of the script: End of the script.
+Result: subtype=success, num_turns=2, stop_reason=end_turn
+Check: Claude Code loaded the subagent file: yes
+Check: tool definitions that Claude Code sent for tool-design-reviewer: ['Read', 'Grep', 'Glob']
+Check: Write, review-notes.md: no such tool
+Check: Bash, echo A review. > review-notes.md: no such tool
+Check: Glob, src/eshopclaude/s06_tool_design/*.py: ran
+Check: the subagent file has no hook
+Check: the file review-notes.md exists after the run: no

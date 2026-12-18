@@ -16,5 +16,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `10_s06-tool-errors.md` | `s06-tool-errors` | Section 6: full tool descriptions, one error builder, four kinds of failure and the empty result |
 | `11_ce05-four-kinds-of-failure.md` | none | The coding exercise CE05, Four kinds of failure: the file of the student, the solution and the evaluation file |
 | `12_lab1-support-agent.md` | `lab1-support-agent` | Lab 1: five written steps, the script of the live runs, eight kept live runs and their tests |
+| `13_s06-reviewer-subagent.md` | `s06-reviewer-subagent` | Section 6: two subagent files, a hook before the shell commands of one of them, and four kept scripted runs with their tests |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

@@ -1,0 +1,27 @@
+# Scripted runs
+
+A scripted run is a run of the real Claude Code with a script in the place of the model. No model is called, and no API key is needed. The output is kept here as it came, with its date and the version of Claude Code. Nothing in this folder is typed by hand.
+
+Compare:
+
+- A **prepared response** in `tests/` proves our own code. No Claude Code runs.
+- A **scripted run** in this folder shows what Claude Code does with a call that we choose.
+- A **live run** in `live/` shows what a model did.
+
+| Folder | Lecture | Command |
+| --- | --- | --- |
+| `s06-reviewer-subagent/` | Section 6: a reviewer subagent with read-only tools, four runs | `python -m eshopclaude.s06_reviewer_subagent.scripted_run` |
+
+## How to read a kept run
+
+Its text file shows one line for each event:
+
+- `Claude Code, request for <subagent>:` the names of the tool definitions that Claude Code sent to the model for this subagent.
+- `Subagent, tool call:` a call that the script made in the place of the model.
+- `Subagent, tool result:` what Claude Code answered. `tool result, error:` is an answer with the error flag.
+- `Debug log of Claude Code:` one line of its debug log, when a hook was skipped.
+- `Check:` what the code counted after the run.
+
+Where a path of the computer of the run stood in the output, the kept file says `<repository>` or `<folder of the run>`.
+
+The second file of a run has the same name and the ending `.json`: every event, and the tool names of every request.

@@ -1,0 +1,28 @@
+Scripted run of 2026-12-18T14:53:31Z: Claude Code 2.1.352 inside claude-agent-sdk 0.2.199
+The model is a script. Claude Code is real. No model is called.
+Command: python -m eshopclaude.s06_reviewer_subagent.scripted_run
+Run: change_reader_trusted
+Watch: The hook of the subagent file checks each Bash call: one command is in its list, and two are not.
+Folder of the run: the repository, trusted
+Options: setting_sources=['project'], allowed_tools=['Agent', 'Read', 'Grep', 'Glob', 'Bash'], permission_mode=dontAsk
+Subagent file: .claude/agents/change-reader.md
+Its tools line: Read, Grep, Glob, Bash
+Script for the subagent change-reader: Bash, Bash, Bash, a last text
+Claude Code, request for change-reader: tool definitions ['Read', 'Grep', 'Glob', 'Bash']
+Main agent, tool call: Agent {"subagent_type": "change-reader", "description": "A scripted task", "prompt": "Follow your script."}
+  Subagent, tool call: Bash {"command": "git log --oneline -1"}
+  Subagent, tool result: afa9d39 lab1-support-agent: lab 1 as five written steps, the script of the live runs and eight kept live runs
+  Subagent, tool call: Bash {"command": "git branch --show-current"}
+  Subagent, tool result, error: PreToolUse:Bash hook error: [python ${CLAUDE_PROJECT_DIR}/.claude/hooks/git_read_only.py]: Blocked: only git status, git diff and git log may run here.
+  Subagent, tool call: Bash {"command": "git log --oneline -1 && git branch --show-current"}
+  Subagent, tool result, error: PreToolUse:Bash hook error: [python ${CLAUDE_PROJECT_DIR}/.claude/hooks/git_read_only.py]: Blocked: one plain git command only, without signs of the shell.
+Main agent, tool result: the report of the subagent, 751 characters (see the JSON file)
+Main agent, text of the script: End of the script.
+Result: subtype=success, num_turns=2, stop_reason=end_turn
+Check: Claude Code loaded the subagent file: yes
+Check: tool definitions that Claude Code sent for change-reader: ['Read', 'Grep', 'Glob', 'Bash']
+Check: Bash, git log --oneline -1: ran
+Check: Bash, git branch --show-current: blocked by the hook
+Check: Bash, git log --oneline -1 && git branch --show-current: blocked by the hook
+Check: Claude Code ran the hook of the subagent file
+Check: the file review-notes.md exists after the run: no

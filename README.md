@@ -66,6 +66,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `s05-hooks` | Section 5: the refund rules as hooks of the Claude Agent SDK: a prerequisite gate, a limit that hands over to a person, one format for the tool results, and two kept live runs |
 | `s06-tool-errors` | Section 6: the four support tools with full descriptions, and a structured error result for each kind of failure |
 | `lab1-support-agent` | Lab 1: the support agent with escalation, as five written steps with their recorded outputs and eight kept live runs |
+| `s06-reviewer-subagent` | Section 6: a reviewer subagent with read-only tools, a second subagent with a hook before its shell commands, and four kept scripted runs |
 
 ## Folders
 
@@ -77,6 +78,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `src/eshopclaude/s04_coordinators/` | Section 4: a coordinator and its subagents. Its own README says how to run it |
 | `src/eshopclaude/s05_workflow_control/` | Section 5: the refund gate and the hooks. Its own README says how to run it |
 | `src/eshopclaude/s06_tool_design/` | Section 6: tool descriptions and structured errors. Its own README says how to run it |
+| `src/eshopclaude/s06_reviewer_subagent/` | Section 6: a reviewer subagent with read-only tools. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
@@ -84,6 +86,8 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
 | `labs/` | The labs of the course: written steps, and the recorded output of every step. Lab 1 is the support agent with escalation |
 | `live/` | The kept output of every live run, with its date, its model and its command |
+| `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
+| `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |
 
 More folders come with the later sections: `team-setup/` and `ci/`.
 
