@@ -7,7 +7,7 @@ name = "eshopclaude-architect"
 version = "0.1.0"
 description = "The code of the course Claude Certified Architect Foundations (CCAR-F) in Practice"
 requires-python = ">=3.10"
-dependencies = ["claude-agent-sdk>=0.2.193"]
+dependencies = ["claude-agent-sdk>=0.2.200", "mcp>=2.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

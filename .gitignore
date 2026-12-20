@@ -10,3 +10,4 @@ venv/
 .idea/
 .vscode/
 .claude/settings.local.json
+team-setup/.claude/settings.local.json

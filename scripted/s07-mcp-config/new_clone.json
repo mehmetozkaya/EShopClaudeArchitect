@@ -1,0 +1,32 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-20T10:26:42Z",
+  "command": "python -m eshopclaude.s07_mcp_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "new_clone",
+  "watch": "A new clone of the repository: nobody has approved the server of .mcp.json, and the token is not set.",
+  "approved": false,
+  "trusted": false,
+  "token": false,
+  "commands": [
+    {
+      "command": "claude mcp list",
+      "exit_code": 0,
+      "output": "Checking MCP server health…\n\ncatalog: python -m eshopclaude.s07_mcp_config.catalog_server - ⏸ Pending approval (run `claude` here and approve when asked)\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <repository>\\team-setup\\.mcp.json\n └ [Warning] [catalog] mcpServers.catalog: Missing environment variables: CATALOG_API_TOKEN"
+    }
+  ],
+  "user_scope": null,
+  "session": null,
+  "checks": {
+    "listed": {
+      "catalog": "pending approval",
+      "supplier-notes": "not listed"
+    },
+    "missing_variables": [
+      "CATALOG_API_TOKEN"
+    ],
+    "session": null
+  }
+}

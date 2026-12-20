@@ -1,0 +1,44 @@
+Date: 2026-12-20 13:30:09 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.200
+
+> python -c "import importlib.metadata as m; print(m.version('mcp'))"
+2.4.0
+
+> python -m compileall -q src
+exit code: 0
+
+Note: on this computer a plain `python -m pytest -q` passes every test and then ends with
+PermissionError [WinError 5] while pytest cleans its folder in the Windows temp folder.
+So the tests ran with a scratch folder outside the repository as --basetemp.
+
+> python -m pytest -q --basetemp=<scratch folder>
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+........................................................................ [ 71%]
+........................................................................ [ 86%]
+.....................................................................    [100%]
+501 passed in 6.57s
+exit code: 0
+
+> python -m eshopclaude.s07_mcp_config.mcp_config
+The MCP configuration of the team:
+team-setup/.mcp.json
+  variable CATALOG_DATA_FILE: default data/products.json
+  variable CATALOG_API_TOKEN: no default
+  secrets found: 0
+
+The wrong example, which Claude Code does not load:
+src/eshopclaude/s07_mcp_config/wrong_example/mcp-literal-token.json
+  variable ISSUES_TOKEN: a default, not shown
+  secrets found: 3
+  - catalog: env CATALOG_API_TOKEN holds a value that somebody typed
+  - issues: headers Authorization gives the secret ISSUES_TOKEN a default value
+  - orders-db: args holds a password inside an address
+exit code: 0

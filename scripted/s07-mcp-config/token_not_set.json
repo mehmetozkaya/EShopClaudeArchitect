@@ -1,0 +1,192 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-20T10:26:43Z",
+  "command": "python -m eshopclaude.s07_mcp_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "token_not_set",
+  "watch": "The server of .mcp.json is approved, and the token is still not set. The script calls the tool of the server.",
+  "approved": true,
+  "trusted": false,
+  "token": false,
+  "commands": [
+    {
+      "command": "claude mcp list",
+      "exit_code": 0,
+      "output": "Checking MCP server health…\n\ncatalog: python -m eshopclaude.s07_mcp_config.catalog_server - ✔ Connected\n\nMCP config diagnostics ⚠\n\nFor help configuring MCP servers, see: https://code.claude.com/docs/en/mcp\n\n[Has warnings] Project config (shared via .mcp.json)\nLocation: <repository>\\team-setup\\.mcp.json\n └ [Warning] [catalog] mcpServers.catalog: Missing environment variables: CATALOG_API_TOKEN"
+    }
+  ],
+  "user_scope": null,
+  "session": {
+    "tool_search": false,
+    "options": {
+      "setting_sources": [
+        "user",
+        "project"
+      ],
+      "allowed_tools": [
+        "mcp__catalog__*",
+        "mcp__supplier-notes__*",
+        "ReadMcpResourceTool"
+      ],
+      "permission_mode": "dontAsk",
+      "max_turns": 6,
+      "env": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_BASE_URL",
+        "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+        "CLAUDE_CONFIG_DIR",
+        "ENABLE_TOOL_SEARCH",
+        "MCP_CONNECTION_NONBLOCKING",
+        "MCP_CONNECT_TIMEOUT_MS",
+        "NO_PROXY",
+        "no_proxy"
+      ]
+    },
+    "script": [
+      {
+        "type": "tool_use",
+        "name": "mcp__catalog__search_products",
+        "input": {
+          "query": "keyboard"
+        }
+      },
+      {
+        "type": "text",
+        "text": "End of the script."
+      }
+    ],
+    "requests": [
+      [
+        "Agent",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "ListMcpResourcesTool",
+        "Monitor",
+        "NotebookEdit",
+        "Read",
+        "ReadMcpResourceDirTool",
+        "ReadMcpResourceTool",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "WebFetch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__catalog__search_products"
+      ],
+      [
+        "Agent",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "ListMcpResourcesTool",
+        "Monitor",
+        "NotebookEdit",
+        "Read",
+        "ReadMcpResourceDirTool",
+        "ReadMcpResourceTool",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "WebFetch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__catalog__search_products"
+      ]
+    ],
+    "raised": null,
+    "servers": [
+      {
+        "name": "catalog",
+        "status": "connected",
+        "source": "project"
+      }
+    ],
+    "mcp_tools": [
+      "mcp__catalog__search_products"
+    ],
+    "claude_code": "2.1.353",
+    "events": [
+      {
+        "kind": "tool call",
+        "id": "toolu_scripted_01",
+        "tool": "mcp__catalog__search_products",
+        "input": {
+          "query": "keyboard"
+        }
+      },
+      {
+        "kind": "tool result",
+        "id": "toolu_scripted_01",
+        "is_error": true,
+        "text": "{\"errorCategory\": \"permission\", \"isRetryable\": false, \"message\": \"CATALOG_API_TOKEN is not set: the server got the text ${CATALOG_API_TOKEN} in the place of a token.\"}"
+      },
+      {
+        "kind": "text",
+        "text": "End of the script."
+      }
+    ],
+    "result": {
+      "subtype": "success",
+      "num_turns": 2,
+      "stop_reason": "end_turn"
+    }
+  },
+  "checks": {
+    "listed": {
+      "catalog": "connected",
+      "supplier-notes": "not listed"
+    },
+    "missing_variables": [
+      "CATALOG_API_TOKEN"
+    ],
+    "session": {
+      "servers": {
+        "catalog": [
+          "connected",
+          "project"
+        ]
+      },
+      "mcp_tools": [
+        "mcp__catalog__search_products"
+      ],
+      "first_request_tools": 27,
+      "first_request_mcp_tools": [
+        "mcp__catalog__search_products"
+      ],
+      "first_request_has_tool_search": false,
+      "calls": [
+        {
+          "tool": "mcp__catalog__search_products",
+          "what": "keyboard",
+          "outcome": "error"
+        }
+      ],
+      "reference_reached_the_server": true
+    }
+  }
+}

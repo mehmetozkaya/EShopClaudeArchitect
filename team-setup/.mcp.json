@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "catalog": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "eshopclaude.s07_mcp_config.catalog_server"
+      ],
+      "env": {
+        "CATALOG_DATA_FILE": "${CATALOG_DATA_FILE:-data/products.json}",
+        "CATALOG_API_TOKEN": "${CATALOG_API_TOKEN}"
+      }
+    }
+  }
+}

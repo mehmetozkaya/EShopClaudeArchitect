@@ -1,0 +1,44 @@
+Scripted run of 2026-12-20T10:26:46Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s07_mcp_config.scripted_run
+Run: both_servers
+Watch: The token is set. One developer adds a personal server to the user scope. The script calls a tool of each server, and it reads the resource of the catalog.
+Folder of the run: team-setup, with a configuration folder of its own
+Answers that the script wrote in the place of a person:
+  use the server of .mcp.json: yes
+  trust this folder: yes
+CATALOG_API_TOKEN in the environment: a placeholder value
+$ claude mcp add --transport stdio --scope user supplier-notes -- python -m eshopclaude.s07_mcp_config.notes_server
+  Added stdio MCP server supplier-notes with command: python -m eshopclaude.s07_mcp_config.notes_server to user config
+  File modified: <folder of the run>\config-both_servers\.claude.json
+  (exit code 0)
+$ claude mcp list
+  Checking MCP server health…
+
+  supplier-notes: python -m eshopclaude.s07_mcp_config.notes_server - ✔ Connected
+  catalog: python -m eshopclaude.s07_mcp_config.catalog_server - ✔ Connected
+  (exit code 0)
+User scope, the entry that Claude Code wrote: {"supplier-notes": {"type": "stdio", "command": "python", "args": ["-m", "eshopclaude.s07_mcp_config.notes_server"], "env": {}}}
+Session: the model is a script. Tool search: off
+Session, first message: server supplier-notes, status connected, source user
+Session, first message: server catalog, status connected, source project
+Session, first message: MCP tools ['mcp__catalog__search_products', 'mcp__supplier-notes__search_notes']
+Claude Code, first request: 28 tool definitions. Of MCP servers: ['mcp__catalog__search_products', 'mcp__supplier-notes__search_notes']
+Script, tool call: mcp__catalog__search_products {"query": "keyboard"}
+Claude Code, tool result: {"products":[{"id":2,"name":"Mechanical Keyboard","description":"Tenkeyless keyboard with tactile brown switches.","price":89.0}],"count":1}
+Script, tool call: mcp__supplier-notes__search_notes {"word": "lead time"}
+Claude Code, tool result: {"lines":[{"document":"alder_offer.md","line":"- Lead time: 21 days after the order, from our warehouse in Hamburg."},{"document":"harbor_dock_terms.md","line":"- Lead time: 10 days after the order."},{"document":"lotus_port_price_list.md","line":"- Lead time: 45 days by sea freight to a port in the European Union."}],"count":3}
+Script, tool call: ReadMcpResourceTool {"server": "catalog", "uri": "catalog://schema"}
+Claude Code, tool result: {"contents":[{"uri":"catalog://schema","mimeType":"application/json","text":"{\"record\": \"product\", \"fields\": [{\"name\": \"id\", \"type\": \"integer\", \"example\": 1}, {\"name\": \"name\", \"type\": \"string\", \"example\": \"Wireless Mouse\"}, {\"name\": \"description\", \"type\": \"string\", \"example\": \"Ergonomic 2.4 GHz wireless mouse with silent clicks.\"}, {\"name\": \"price\", \"type\": \"number\", \"example\": 24.99}], \"records\": 8}"}]}
+Script, text: End of the script.
+Result: subtype=success, num_turns=4, stop_reason=end_turn
+Check: claude mcp list, catalog: connected
+Check: claude mcp list, supplier-notes: connected
+Check: variables that Claude Code names as missing: none
+Check: session, supplier-notes: connected, source user
+Check: session, catalog: connected, source project
+Check: MCP tool definitions in the first request: 2
+Check: ToolSearch in the first request: no
+Check: mcp__catalog__search_products, keyboard: ran
+Check: mcp__supplier-notes__search_notes, lead time: ran
+Check: ReadMcpResourceTool, catalog://schema: ran

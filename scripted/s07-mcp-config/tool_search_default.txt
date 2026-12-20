@@ -1,0 +1,26 @@
+Scripted run of 2026-12-20T10:26:50Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s07_mcp_config.scripted_run
+Run: tool_search_default
+Watch: The same two servers, with the default of Claude Code: tool search is on. The script calls no tool.
+Folder of the run: team-setup, with a configuration folder of its own
+Answers that the script wrote in the place of a person:
+  use the server of .mcp.json: yes
+  trust this folder: yes
+CATALOG_API_TOKEN in the environment: a placeholder value
+$ claude mcp add --transport stdio --scope user supplier-notes -- python -m eshopclaude.s07_mcp_config.notes_server
+  Added stdio MCP server supplier-notes with command: python -m eshopclaude.s07_mcp_config.notes_server to user config
+  File modified: <folder of the run>\config-tool_search_default\.claude.json
+  (exit code 0)
+User scope, the entry that Claude Code wrote: {"supplier-notes": {"type": "stdio", "command": "python", "args": ["-m", "eshopclaude.s07_mcp_config.notes_server"], "env": {}}}
+Session: the model is a script. Tool search: on, the default
+Session, first message: server supplier-notes, status connected, source user
+Session, first message: server catalog, status connected, source project
+Session, first message: MCP tools ['mcp__catalog__search_products', 'mcp__supplier-notes__search_notes']
+Claude Code, first request: 14 tool definitions. Of MCP servers: []
+Script, text: End of the script.
+Result: subtype=success, num_turns=1, stop_reason=end_turn
+Check: session, supplier-notes: connected, source user
+Check: session, catalog: connected, source project
+Check: MCP tool definitions in the first request: 0
+Check: ToolSearch in the first request: yes

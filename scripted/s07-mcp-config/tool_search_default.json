@@ -1,0 +1,137 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-20T10:26:50Z",
+  "command": "python -m eshopclaude.s07_mcp_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "tool_search_default",
+  "watch": "The same two servers, with the default of Claude Code: tool search is on. The script calls no tool.",
+  "approved": true,
+  "trusted": true,
+  "token": true,
+  "commands": [
+    {
+      "command": "claude mcp add --transport stdio --scope user supplier-notes -- python -m eshopclaude.s07_mcp_config.notes_server",
+      "exit_code": 0,
+      "output": "Added stdio MCP server supplier-notes with command: python -m eshopclaude.s07_mcp_config.notes_server to user config\nFile modified: <folder of the run>\\config-tool_search_default\\.claude.json"
+    }
+  ],
+  "user_scope": {
+    "supplier-notes": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "eshopclaude.s07_mcp_config.notes_server"
+      ],
+      "env": {}
+    }
+  },
+  "session": {
+    "tool_search": true,
+    "options": {
+      "setting_sources": [
+        "user",
+        "project"
+      ],
+      "allowed_tools": [
+        "mcp__catalog__*",
+        "mcp__supplier-notes__*",
+        "ReadMcpResourceTool"
+      ],
+      "permission_mode": "dontAsk",
+      "max_turns": 6,
+      "env": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_BASE_URL",
+        "CATALOG_API_TOKEN",
+        "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+        "CLAUDE_CONFIG_DIR",
+        "MCP_CONNECTION_NONBLOCKING",
+        "MCP_CONNECT_TIMEOUT_MS",
+        "NO_PROXY",
+        "no_proxy"
+      ]
+    },
+    "script": [
+      {
+        "type": "text",
+        "text": "End of the script."
+      }
+    ],
+    "requests": [
+      [
+        "Agent",
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "ListAgents",
+        "Read",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "Skill",
+        "ToolSearch",
+        "Workflow",
+        "DeferredToolPlaceholder",
+        "Write"
+      ]
+    ],
+    "raised": null,
+    "servers": [
+      {
+        "name": "supplier-notes",
+        "status": "connected",
+        "source": "user"
+      },
+      {
+        "name": "catalog",
+        "status": "connected",
+        "source": "project"
+      }
+    ],
+    "mcp_tools": [
+      "mcp__catalog__search_products",
+      "mcp__supplier-notes__search_notes"
+    ],
+    "claude_code": "2.1.353",
+    "events": [
+      {
+        "kind": "text",
+        "text": "End of the script."
+      }
+    ],
+    "result": {
+      "subtype": "success",
+      "num_turns": 1,
+      "stop_reason": "end_turn"
+    }
+  },
+  "checks": {
+    "listed": null,
+    "missing_variables": [],
+    "session": {
+      "servers": {
+        "supplier-notes": [
+          "connected",
+          "user"
+        ],
+        "catalog": [
+          "connected",
+          "project"
+        ]
+      },
+      "mcp_tools": [
+        "mcp__catalog__search_products",
+        "mcp__supplier-notes__search_notes"
+      ],
+      "first_request_tools": 14,
+      "first_request_mcp_tools": [],
+      "first_request_has_tool_search": true,
+      "calls": [],
+      "reference_reached_the_server": false
+    }
+  }
+}

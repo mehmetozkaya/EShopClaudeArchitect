@@ -1,0 +1,25 @@
+Scripted run of 2026-12-20T10:26:42Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s07_mcp_config.scripted_run
+Run: new_clone
+Watch: A new clone of the repository: nobody has approved the server of .mcp.json, and the token is not set.
+Folder of the run: team-setup, with a configuration folder of its own
+Answers that the script wrote in the place of a person:
+  use the server of .mcp.json: not answered
+  trust this folder: not answered
+CATALOG_API_TOKEN in the environment: not set
+$ claude mcp list
+  Checking MCP server health…
+
+  catalog: python -m eshopclaude.s07_mcp_config.catalog_server - ⏸ Pending approval (run `claude` here and approve when asked)
+
+  MCP config diagnostics ⚠
+
+  For help configuring MCP servers, see: https://code.claude.com/docs/en/mcp
+
+  [Has warnings] Project config (shared via .mcp.json)
+  Location: <repository>\team-setup\.mcp.json
+   └ [Warning] [catalog] mcpServers.catalog: Missing environment variables: CATALOG_API_TOKEN
+  (exit code 0)
+Check: claude mcp list, catalog: pending approval
+Check: variables that Claude Code names as missing: CATALOG_API_TOKEN

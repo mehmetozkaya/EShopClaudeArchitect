@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "catalog": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "eshopclaude.s07_mcp_config.catalog_server"
+      ],
+      "env": {
+        "CATALOG_DATA_FILE": "data/products.json",
+        "CATALOG_API_TOKEN": "not-a-real-token-0000"
+      }
+    },
+    "issues": {
+      "type": "http",
+      "url": "https://issues.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ISSUES_TOKEN:-not-a-real-token-1111}"
+      }
+    },
+    "orders-db": {
+      "type": "stdio",
+      "command": "db-server",
+      "args": [
+        "--dsn",
+        "postgresql://shop:not-a-real-password@localhost:5432/orders"
+      ]
+    }
+  }
+}
