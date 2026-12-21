@@ -13,6 +13,7 @@ Compare:
 | `s06-reviewer-subagent/` | Section 6: a reviewer subagent with read-only tools, four runs | `python -m eshopclaude.s06_reviewer_subagent.scripted_run` |
 | `s07-mcp-config/` | Section 7: the MCP setup of a team, four runs | `python -m eshopclaude.s07_mcp_config.scripted_run` |
 | `s08-team-config/` | Section 8: the instruction and settings files of a team, six runs | `python -m eshopclaude.s08_team_config.scripted_run` |
+| `s08-skill/` | Section 8: a project skill, two runs | `python -m eshopclaude.s08_skill.scripted_run` |
 
 ## How to read a kept run
 
@@ -38,6 +39,7 @@ The runs of Section 8 work in a copy of `team-setup/`, with a configuration fold
 - `Request <n> to the model holds:` the instruction files whose text was in that request.
 - `Script, tool call:` and `Claude Code: ran`, `refused` or `error`: a call of the script, and what Claude Code did with it.
 - `Changed in the copy:` what the run changed in its copy of `team-setup/`, to show what one file or one line does.
+- `Request <n>, skill subagent:` a request that the subagent of a skill sent, and what its text holds.
 
 Where a path of the computer of the run stood in the output, the kept file says `<repository>` or `<folder of the run>`.
 

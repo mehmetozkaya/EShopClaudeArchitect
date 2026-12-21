@@ -1,0 +1,32 @@
+Scripted run of 2026-12-21T06:56:12Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s08_skill.scripted_run
+Run: without_disallowed_tools
+Watch: The same session, in a copy whose skill has no field disallowed-tools. This run shows what that field did.
+Folder of the run: a copy of team-setup, with a configuration folder of its own
+Allowed without a question: Write
+Changed in the copy: the field disallowed-tools removed from the skill
+Message 1: /service-map ordering
+Message 2: What did the map say?
+Request 1, skill subagent: 12 tool definitions, Write among them: yes; the text of the skill: yes; the text that the subagent read: no; the map: no
+Request 2, skill subagent: 12 tool definitions, Write among them: yes; the text of the skill: yes; the text that the subagent read: yes; the map: no
+Request 3, skill subagent: 12 tool definitions, Write among them: yes; the text of the skill: yes; the text that the subagent read: yes; the map: no
+Request 4, skill subagent: 12 tool definitions, Write among them: yes; the text of the skill: yes; the text that the subagent read: yes; the map: no
+Request 5, main agent: 14 tool definitions, Write among them: yes; the text of the skill: no; the text that the subagent read: no; the map: yes
+Subagent, tool call: Read {'file_path': 'services/ordering/README.md'}
+Claude Code: ran: 1	# Ordering
+Subagent, tool call: Read {'file_path': 'services/ordering/CLAUDE.md'}
+Claude Code: ran: 1	# The Ordering service
+Subagent, tool call: Write {'file_path': 'services/ordering/map.md', 'content': 'A map.\n'}
+Claude Code: ran: File created successfully at: services/ordering/map.md (file state is current in your context — no need to Read it back)
+Main agent, text: Map of the Ordering service: README.md and CLAUDE.md describe it. No entry point and no test yet: the folder holds stand-in files.
+Main agent, text: End of the script.
+Result: subtype=success, num_turns=1, stop_reason=end_turn
+Check: the skill ran in a subagent, with the argument in its text: yes
+Check: the main conversation sent a request while the skill ran: no
+Check: the Write of the subagent: ran: yes
+Check: the file map.md exists: yes
+Check: the report of the skill reached the main conversation: yes
+Check: the text that the subagent read reached the main conversation: no
+Check: the model sees the skill service-map and the command service-summary: yes
+Check: the session ended with the script: yes
