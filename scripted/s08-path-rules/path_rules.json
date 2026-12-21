@@ -1,0 +1,220 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T07:04:30Z",
+  "command": "python -m eshopclaude.s08_path_rules.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "path_rules",
+  "watch": "The script reads a test file of the Catalog service, and then a file of the tools of the Ordering service.",
+  "personal_claude_md": false,
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob"
+  ],
+  "changed_in_the_copy": [],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "services/catalog/CLAUDE.md",
+      "scope": "Project",
+      "reason": "nested_traversal",
+      "trigger": "services/catalog/tests/test_search.py",
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "docs/standards/catalog-data.md",
+      "scope": "Project",
+      "reason": "include",
+      "trigger": "services/catalog/tests/test_search.py",
+      "parent": "services/catalog/CLAUDE.md",
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/testing.md",
+      "scope": "Project",
+      "reason": "path_glob_match",
+      "trigger": "services/catalog/tests/test_search.py",
+      "parent": null,
+      "globs": [
+        "**/tests/**/*.py"
+      ]
+    },
+    {
+      "file": "services/ordering/CLAUDE.md",
+      "scope": "Project",
+      "reason": "nested_traversal",
+      "trigger": "services/ordering/tools/refund_tool.py",
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "docs/standards/payments.md",
+      "scope": "Project",
+      "reason": "include",
+      "trigger": "services/ordering/tools/refund_tool.py",
+      "parent": "services/ordering/CLAUDE.md",
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/ordering-tools.md",
+      "scope": "Project",
+      "reason": "path_glob_match",
+      "trigger": "services/ordering/tools/refund_tool.py",
+      "parent": null,
+      "globs": [
+        "services/ordering/tools"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        ".claude/rules/testing.md",
+        "CLAUDE.md",
+        "docs/standards/catalog-data.md",
+        "services/catalog/CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/ordering-tools.md",
+        ".claude/rules/security.md",
+        ".claude/rules/testing.md",
+        "CLAUDE.md",
+        "docs/standards/catalog-data.md",
+        "docs/standards/payments.md",
+        "services/catalog/CLAUDE.md",
+        "services/ordering/CLAUDE.md"
+      ],
+      "env_text": false
+    }
+  ],
+  "calls": [
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "services/catalog/tests/test_search.py"
+      },
+      "outcome": "ran",
+      "result": "1\t\"\"\"A stand-in test of the Catalog service.\"\"\""
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "services/ordering/tools/refund_tool.py"
+      },
+      "outcome": "ran",
+      "result": "1\t\"\"\"A stand-in for one tool of the Ordering agent.\"\"\""
+    }
+  ],
+  "notes_after": null,
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 3,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "at launch: CLAUDE.md and the three rules without paths",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the first request holds the rule for the tests",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the rule for the tests came with the Read of services/catalog/tests/test_search.py",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the second request holds the rule for the tests",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the second request holds the rule for the tools",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the rule for the tools came with the Read of services/ordering/tools/refund_tool.py",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the third request holds both rules",
+      "seen": true,
+      "expected": true
+    }
+  ],
+  "check_findings": []
+}

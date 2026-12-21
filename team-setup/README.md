@@ -10,6 +10,8 @@ This folder stands for the root of the repository of the EShopClaude team. It ho
 | `services/catalog/CLAUDE.md` | The instructions of the Catalog service. It imports `docs/standards/catalog-data.md` |
 | `docs/standards/` | Two standards files. Each one loads with the CLAUDE.md that imports it, and not before |
 | `.claude/rules/` | Three topic rules: API conventions, deployment and security. They have no `paths`, so Claude Code loads them at launch |
+| `.claude/rules/testing.md` | The rule for the tests. Its `paths` holds `**/tests/**/*.py`, so it loads when Claude reads or edits a test file, in any folder |
+| `.claude/rules/ordering-tools.md` | The rule for the tools of the Ordering agent. Its `paths` holds `services/ordering/tools/**` |
 | `.claude/settings.json` | The settings of the team. One deny rule: no tool of Claude may read `.env` or a file in `secrets/`. One hook: the formatter runs after every edit |
 | `.claude/hooks/format_after_edit.py` | The formatter of the hook: it removes the spaces at the line ends of the file that Claude edited |
 | `.claude/skills/service-map/SKILL.md` | A project skill: `/service-map` and the name of a service. It runs in a subagent of its own (`context: fork`). It may read, and it cannot write, edit or run a command |
@@ -19,4 +21,4 @@ Start Claude Code in this folder to work as the team works: Claude Code reads `.
 
 The hook starts the command `python`. Start Claude Code here with the virtual environment of this repository active: in a terminal that has only `python3`, as often on macOS and Linux, the hook fails after every edit, and Claude sees the error.
 
-What each file is for, how to check them, and what the kept runs show: `src/eshopclaude/s08_team_config/README.md` for the instruction and settings files, and `src/eshopclaude/s08_skill/README.md` for the skill and the command.
+What each file is for, how to check them, and what the kept runs show: `src/eshopclaude/s08_team_config/README.md` for the instruction and settings files, `src/eshopclaude/s08_skill/README.md` for the skill and the command, and `src/eshopclaude/s08_path_rules/README.md` for the rules with paths.

@@ -1,0 +1,36 @@
+Scripted run of 2026-12-21T07:04:30Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s08_path_rules.scripted_run
+Run: path_rules
+Watch: The script reads a test file of the Catalog service, and then a file of the tools of the Ordering service.
+Folder of the run: a copy of team-setup, with a configuration folder of its own
+Own CLAUDE.md in the configuration folder: no
+Allowed without a question: Read, Grep, Glob
+Loaded (session_start): .claude/rules/api-conventions.md, Project
+Loaded (session_start): .claude/rules/deployment.md, Project
+Loaded (session_start): .claude/rules/security.md, Project
+Loaded (session_start): CLAUDE.md, Project
+Loaded (nested_traversal): services/catalog/CLAUDE.md, Project, after services/catalog/tests/test_search.py
+Loaded (include): docs/standards/catalog-data.md, Project, imported by services/catalog/CLAUDE.md, after services/catalog/tests/test_search.py
+Loaded (path_glob_match): .claude/rules/testing.md, Project, after services/catalog/tests/test_search.py, paths **/tests/**/*.py
+Loaded (nested_traversal): services/ordering/CLAUDE.md, Project, after services/ordering/tools/refund_tool.py
+Loaded (include): docs/standards/payments.md, Project, imported by services/ordering/CLAUDE.md, after services/ordering/tools/refund_tool.py
+Loaded (path_glob_match): .claude/rules/ordering-tools.md, Project, after services/ordering/tools/refund_tool.py, paths services/ordering/tools
+Request 1 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md
+Request 2 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, .claude/rules/testing.md, CLAUDE.md, docs/standards/catalog-data.md, services/catalog/CLAUDE.md
+Request 3 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/ordering-tools.md, .claude/rules/security.md, .claude/rules/testing.md, CLAUDE.md, docs/standards/catalog-data.md, docs/standards/payments.md, services/catalog/CLAUDE.md, services/ordering/CLAUDE.md
+Script, tool call: Read {"file_path": "services/catalog/tests/test_search.py"}
+Claude Code: ran: 1	"""A stand-in test of the Catalog service."""
+Script, tool call: Read {"file_path": "services/ordering/tools/refund_tool.py"}
+Claude Code: ran: 1	"""A stand-in for one tool of the Ordering agent."""
+Result: subtype=success, num_turns=3, stop_reason=end_turn
+Check: a loaded file is outside the copy and the run: no
+Check: a file reached the model with no line of the hook: no
+Check: the session ended with the script: yes
+Check: at launch: CLAUDE.md and the three rules without paths: yes
+Check: the first request holds the rule for the tests: no
+Check: the rule for the tests came with the Read of services/catalog/tests/test_search.py: yes
+Check: the second request holds the rule for the tests: yes
+Check: the second request holds the rule for the tools: no
+Check: the rule for the tools came with the Read of services/ordering/tools/refund_tool.py: yes
+Check: the third request holds both rules: yes

@@ -1,0 +1,37 @@
+Date: 2026-12-21 10:07:29 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.200
+
+> python -c "import importlib.metadata as m; print(m.version('mcp'))"
+2.4.0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 64%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+........................................................................ [ 97%]
+..................                                                       [100%]
+666 passed in 7.69s
+exit code: 0
+
+> python -m eshopclaude.s08_path_rules.rule_files
+The rule files of team-setup/.claude/rules/, by path
+At launch, in every session: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md
+services/catalog/tests/test_search.py: .claude/rules/testing.md
+services/ordering/tests/test_orders.py: .claude/rules/testing.md
+services/ordering/tools/refund_tool.py: .claude/rules/ordering-tools.md
+services/ordering/README.md: no rule with paths
+exit code: 0
+

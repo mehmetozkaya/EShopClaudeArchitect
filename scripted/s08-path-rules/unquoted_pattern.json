@@ -1,0 +1,122 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T07:04:32Z",
+  "command": "python -m eshopclaude.s08_path_rules.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "unquoted_pattern",
+  "watch": "The copy holds the rule for the tests with its pattern not in quotes. The script answers at once: no file is read.",
+  "personal_claude_md": false,
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob"
+  ],
+  "changed_in_the_copy": [
+    ".claude/rules/testing.md written"
+  ],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/testing.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        ".claude/rules/testing.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    }
+  ],
+  "calls": [],
+  "notes_after": null,
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 1,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "at launch: the rule for the tests",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "a test file was read",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the first request holds the rule for the tests",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the check of the repository names the fault",
+      "seen": true,
+      "expected": true
+    }
+  ],
+  "check_findings": [
+    ".claude/rules/testing.md: line 3: put the item in double quotes: **/tests/**/*.py. Claude Code would load it in every session"
+  ]
+}

@@ -20,5 +20,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `14_s07-mcp-config.md` | `s07-mcp-config` | Section 7: `team-setup/.mcp.json` with two variables, two small MCP servers, a check for secrets, and four kept scripted runs with their tests |
 | `15_s08-team-config.md` | `s08-team-config` | Section 8: the CLAUDE.md files, the topic rules and the settings file of the team in `team-setup/`, a check of them, and six kept scripted runs with their tests |
 | `16_s08-skill.md` | `s08-skill` | Section 8: the skill `service-map` and the command `service-summary` in `team-setup/.claude/`, a check of them, and two kept scripted runs with their tests |
+| `17_s08-path-rules.md` | `s08-path-rules` | Section 8: two rule files with `paths` in `team-setup/.claude/rules/`, the files that they match, and two kept scripted runs with their tests |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

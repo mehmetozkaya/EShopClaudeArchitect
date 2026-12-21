@@ -70,6 +70,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `s07-mcp-config` | Section 7: the MCP setup of a team: one server in `.mcp.json` with its token from the environment, one personal server in the user scope, a check for secrets, and four kept scripted runs |
 | `s08-team-config` | Section 8: the instruction and settings files of a team: a short root CLAUDE.md, a CLAUDE.md for each of two services with an import, three topic rules, a settings file with one deny rule and one hook, and six kept scripted runs |
 | `s08-skill` | Section 8: a project skill with `context: fork`, `allowed-tools` and `argument-hint`, a command file of the older form, and two kept scripted runs |
+| `s08-path-rules` | Section 8: two rule files with `paths`, stand-in test and tool files in two services, a wrong example, and two kept scripted runs |
 
 ## Folders
 
@@ -85,6 +86,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `src/eshopclaude/s07_mcp_config/` | Section 7: the MCP setup of a team. Its own README says how to run it |
 | `src/eshopclaude/s08_team_config/` | Section 8: the instruction and settings files of a team. Its own README says how to run it |
 | `src/eshopclaude/s08_skill/` | Section 8: a project skill and a command file. Its own README says how to run it |
+| `src/eshopclaude/s08_path_rules/` | Section 8: rule files that load by path. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
