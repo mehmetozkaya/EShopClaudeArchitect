@@ -1,0 +1,22 @@
+Scripted run of 2026-12-21T06:44:40Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s08_team_config.scripted_run
+Run: one_developer_at_launch
+Watch: One developer starts Claude Code in the team folder. The configuration folder of the run holds the developer's own CLAUDE.md. The script answers at once.
+Folder of the run: a copy of team-setup, with a configuration folder of its own
+Own CLAUDE.md in the configuration folder: yes
+Allowed without a question: Read, Grep, Glob
+Loaded (session_start): .claude/rules/api-conventions.md, Project
+Loaded (session_start): .claude/rules/deployment.md, Project
+Loaded (session_start): .claude/rules/security.md, Project
+Loaded (session_start): CLAUDE.md, Project
+Loaded (session_start): ~/.claude/CLAUDE.md, User
+Request 1 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md, ~/.claude/CLAUDE.md
+Result: subtype=success, num_turns=1, stop_reason=end_turn
+Check: a loaded file is outside the copy and the run: no
+Check: a file reached the model with no line of the hook: no
+Check: the session ended with the script: yes
+Check: at launch: CLAUDE.md, the three rules and the own file: yes
+Check: at launch: a CLAUDE.md of a service or a standards file: no
+Check: the own file has the scope User, the others Project: yes
+Check: the first request holds every file of the launch: yes

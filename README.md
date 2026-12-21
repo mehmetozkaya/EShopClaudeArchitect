@@ -68,6 +68,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `lab1-support-agent` | Lab 1: the support agent with escalation, as five written steps with their recorded outputs and eight kept live runs |
 | `s06-reviewer-subagent` | Section 6: a reviewer subagent with read-only tools, a second subagent with a hook before its shell commands, and four kept scripted runs |
 | `s07-mcp-config` | Section 7: the MCP setup of a team: one server in `.mcp.json` with its token from the environment, one personal server in the user scope, a check for secrets, and four kept scripted runs |
+| `s08-team-config` | Section 8: the instruction and settings files of a team: a short root CLAUDE.md, a CLAUDE.md for each of two services with an import, three topic rules, a settings file with one deny rule and one hook, and six kept scripted runs |
 
 ## Folders
 
@@ -81,6 +82,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `src/eshopclaude/s06_tool_design/` | Section 6: tool descriptions and structured errors. Its own README says how to run it |
 | `src/eshopclaude/s06_reviewer_subagent/` | Section 6: a reviewer subagent with read-only tools. Its own README says how to run it |
 | `src/eshopclaude/s07_mcp_config/` | Section 7: the MCP setup of a team. Its own README says how to run it |
+| `src/eshopclaude/s08_team_config/` | Section 8: the instruction and settings files of a team. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
@@ -90,7 +92,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `live/` | The kept output of every live run, with its date, its model and its command |
 | `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
 | `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |
-| `team-setup/` | The folder that stands for the root of the repository of the team: its `.mcp.json`, the MCP servers that the whole team gets |
+| `team-setup/` | The folder that stands for the root of the repository of the team: its `.mcp.json`, its CLAUDE.md files and its `.claude/` folder. Its own README lists every file |
 
 One more folder comes with a later section: `ci/`.
 

@@ -1,0 +1,44 @@
+Date: 2026-12-21 09:47:46 +03:00
+
+> python --version
+Python 3.14.11
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.200
+
+> python -c "import importlib.metadata as m; print(m.version('mcp'))"
+2.4.0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+........................................................................ [ 83%]
+........................................................................ [ 95%]
+.........................                                                [100%]
+601 passed in 7.36s
+exit code: 0
+
+> python -m eshopclaude.s08_team_config.instruction_files
+Instruction files: every developer gets them, with git
+  CLAUDE.md: at launch
+  services/catalog/CLAUDE.md: when Claude works in services/catalog/
+    imports docs/standards/catalog-data.md: with this file
+  services/ordering/CLAUDE.md: when Claude works in services/ordering/
+    imports docs/standards/payments.md: with this file
+  .claude/rules/api-conventions.md: at launch
+  .claude/rules/deployment.md: at launch
+  .claude/rules/security.md: at launch
+Settings: Claude Code enforces them, not the model
+  deny Read(./.env)
+  deny Read(./secrets/**)
+  hook PostToolUse Edit|Write: format_after_edit.py, onFailure block
+Findings: 0
+exit code: 0
+

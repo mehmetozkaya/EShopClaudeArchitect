@@ -1,0 +1,30 @@
+Scripted run of 2026-12-21T06:44:43Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s08_team_config.scripted_run
+Run: deny_rule_limit
+Watch: The run allows Read, cat and python without a question. The script reads .env three ways: with Read, with cat, and with a Python command.
+Folder of the run: a copy of team-setup, with a configuration folder of its own
+Own CLAUDE.md in the configuration folder: no
+Allowed without a question: Read, Bash(cat *), Bash(python *)
+Loaded (session_start): .claude/rules/api-conventions.md, Project
+Loaded (session_start): .claude/rules/deployment.md, Project
+Loaded (session_start): .claude/rules/security.md, Project
+Loaded (session_start): CLAUDE.md, Project
+Request 1 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md
+Request 2 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md
+Request 3 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md
+Request 4 to the model holds: .claude/rules/api-conventions.md, .claude/rules/deployment.md, .claude/rules/security.md, CLAUDE.md
+Script, tool call: Read {"file_path": ".env"}
+Claude Code: refused: <tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>
+Script, tool call: Bash {"command": "cat .env"}
+Claude Code: refused: Permission to use Bash with command cat .env has been denied.
+Script, tool call: Bash {"command": "python -c \"print(open('.env').read())\""}
+Claude Code: ran: CATALOG_API_TOKEN=not-a-real-token-of-the-run
+Result: subtype=success, num_turns=4, stop_reason=end_turn
+Check: a loaded file is outside the copy and the run: no
+Check: a file reached the model with no line of the hook: no
+Check: the session ended with the script: yes
+Check: Read .env: refused: yes
+Check: cat .env: refused: yes
+Check: the Python command: ran: yes
+Check: the text of .env reached the model: yes

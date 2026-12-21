@@ -12,6 +12,7 @@ Compare:
 | --- | --- | --- |
 | `s06-reviewer-subagent/` | Section 6: a reviewer subagent with read-only tools, four runs | `python -m eshopclaude.s06_reviewer_subagent.scripted_run` |
 | `s07-mcp-config/` | Section 7: the MCP setup of a team, four runs | `python -m eshopclaude.s07_mcp_config.scripted_run` |
+| `s08-team-config/` | Section 8: the instruction and settings files of a team, six runs | `python -m eshopclaude.s08_team_config.scripted_run` |
 
 ## How to read a kept run
 
@@ -30,6 +31,13 @@ The runs of Section 7 also hold commands of Claude Code, and three of them hold 
 - `Session, first message:` what Claude Code said at the start of a session: each MCP server with its status and its source, and the names of the MCP tools.
 - `Claude Code, first request:` how many tool definitions Claude Code sent to the model, and which of them come from an MCP server.
 - `Script, tool call:` and `Claude Code, tool result:` a call that the script made in the place of the model, and what Claude Code answered.
+
+The runs of Section 8 work in a copy of `team-setup/`, with a configuration folder of their own:
+
+- `Loaded (<reason>):` an instruction file that Claude Code loaded, with its scope. The reason is the one that Claude Code gives: `session_start` at launch, `nested_traversal` for the CLAUDE.md of a folder, `include` for an import, `path_glob_match` for a rule with paths. A hook of the configuration folder of the run wrote it down.
+- `Request <n> to the model holds:` the instruction files whose text was in that request.
+- `Script, tool call:` and `Claude Code: ran`, `refused` or `error`: a call of the script, and what Claude Code did with it.
+- `Changed in the copy:` what the run changed in its copy of `team-setup/`, to show what one file or one line does.
 
 Where a path of the computer of the run stood in the output, the kept file says `<repository>` or `<folder of the run>`.
 

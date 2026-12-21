@@ -1,0 +1,117 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T06:44:40Z",
+  "command": "python -m eshopclaude.s08_team_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "one_developer_at_launch",
+  "watch": "One developer starts Claude Code in the team folder. The configuration folder of the run holds the developer's own CLAUDE.md. The script answers at once.",
+  "personal_claude_md": true,
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob"
+  ],
+  "changed_in_the_copy": [],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "~/.claude/CLAUDE.md",
+      "scope": "User",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md",
+        "~/.claude/CLAUDE.md"
+      ],
+      "env_text": false
+    }
+  ],
+  "calls": [],
+  "notes_after": null,
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 1,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "at launch: CLAUDE.md, the three rules and the own file",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "at launch: a CLAUDE.md of a service or a standards file",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the own file has the scope User, the others Project",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the first request holds every file of the launch",
+      "seen": true,
+      "expected": true
+    }
+  ]
+}

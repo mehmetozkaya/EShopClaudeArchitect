@@ -1,0 +1,148 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T06:44:50Z",
+  "command": "python -m eshopclaude.s08_team_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "formatter_fails_without_block",
+  "watch": "The same formatter that fails, in a copy whose hook has no onFailure. This run shows what onFailure did.",
+  "personal_claude_md": false,
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit"
+  ],
+  "changed_in_the_copy": [
+    ".claude/hooks/format_after_edit.py written",
+    "no onFailure"
+  ],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "services/ordering/CLAUDE.md",
+      "scope": "Project",
+      "reason": "nested_traversal",
+      "trigger": "services/ordering/notes.md",
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "docs/standards/payments.md",
+      "scope": "Project",
+      "reason": "include",
+      "trigger": "services/ordering/notes.md",
+      "parent": "services/ordering/CLAUDE.md",
+      "globs": null
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md",
+        "docs/standards/payments.md",
+        "services/ordering/CLAUDE.md"
+      ],
+      "env_text": false
+    }
+  ],
+  "calls": [
+    {
+      "tool": "Write",
+      "input": {
+        "file_path": "services/ordering/notes.md",
+        "content": "Open questions on orders.   \nWho may cancel an order?\t\n\n\n"
+      },
+      "outcome": "ran",
+      "result": "File created successfully at: services/ordering/notes.md (file state is current in your context — no need to Read it back)"
+    }
+  ],
+  "notes_after": "Open questions on orders.   \nWho may cancel an order?\t\n\n\n",
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 2,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the Write ran, and the file is there",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the formatter removed the spaces at the line ends",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the model was told that the hook failed",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the message names onFailure",
+      "seen": false,
+      "expected": false
+    }
+  ]
+}

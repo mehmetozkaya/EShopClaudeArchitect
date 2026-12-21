@@ -1,0 +1,157 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T06:44:46Z",
+  "command": "python -m eshopclaude.s08_team_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "without_the_deny_rule",
+  "watch": "The same three calls, in a copy whose settings file has no deny rule. This run shows what the deny rule did.",
+  "personal_claude_md": false,
+  "allowed_tools": [
+    "Read",
+    "Bash(cat *)",
+    "Bash(python *)"
+  ],
+  "changed_in_the_copy": [
+    "no deny rule"
+  ],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": true
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": true
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": true
+    }
+  ],
+  "calls": [
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": ".env"
+      },
+      "outcome": "ran",
+      "result": "1\tCATALOG_API_TOKEN=not-a-real-token-of-the-run"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "cat .env"
+      },
+      "outcome": "ran",
+      "result": "CATALOG_API_TOKEN=not-a-real-token-of-the-run"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "python -c \"print(open('.env').read())\""
+      },
+      "outcome": "ran",
+      "result": "CATALOG_API_TOKEN=not-a-real-token-of-the-run"
+    }
+  ],
+  "notes_after": null,
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 4,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "Read .env: ran",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "cat .env: ran",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the Python command: ran",
+      "seen": true,
+      "expected": true
+    }
+  ]
+}

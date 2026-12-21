@@ -1,11 +1,20 @@
 # The team setup
 
-This folder stands for the root of the repository of the EShopClaude team. It holds the files of Claude Code that the whole team gets through version control.
+This folder stands for the root of the repository of the EShopClaude team. It holds the files of Claude Code that the whole team gets through version control. The folders `services/` and `docs/` hold small stand-in files: no code of the shop runs here.
 
 | File | What it is |
 | --- | --- |
 | `.mcp.json` | The MCP servers of the team: the project scope of Claude Code. One server, `catalog`, with its token from the environment |
+| `CLAUDE.md` | The instructions for everybody, in a few lines. Claude Code loads it at launch |
+| `services/ordering/CLAUDE.md` | The instructions of the Ordering service. Claude Code loads it when Claude works on a file in that folder. It imports `docs/standards/payments.md` |
+| `services/catalog/CLAUDE.md` | The instructions of the Catalog service. It imports `docs/standards/catalog-data.md` |
+| `docs/standards/` | Two standards files. Each one loads with the CLAUDE.md that imports it, and not before |
+| `.claude/rules/` | Three topic rules: API conventions, deployment and security. They have no `paths`, so Claude Code loads them at launch |
+| `.claude/settings.json` | The settings of the team. One deny rule: no tool of Claude may read `.env` or a file in `secrets/`. One hook: the formatter runs after every edit |
+| `.claude/hooks/format_after_edit.py` | The formatter of the hook: it removes the spaces at the line ends of the file that Claude edited |
 
-Claude Code reads `.mcp.json` when you start it in this folder. A session that you start in the root of this repository does not get the server: so the examples of the other sections run as before.
+Start Claude Code in this folder to work as the team works: Claude Code reads `.claude/settings.json` only from the folder where it starts. A session that starts in the root of this repository gets none of these files at launch. When Claude reads or writes a file in this folder, Claude Code still loads the CLAUDE.md files and the rules of this folder at that moment, but the deny rule and the hook of its settings file do not apply. The examples of the other sections do not work with the files of this folder, so they run as before.
 
-How to try it, and what you should see: `src/eshopclaude/s07_mcp_config/README.md`.
+The hook starts the command `python`. Start Claude Code here with the virtual environment of this repository active: in a terminal that has only `python3`, as often on macOS and Linux, the hook fails after every edit, and Claude sees the error.
+
+What each file is for, how to check them, and what the kept runs show: `src/eshopclaude/s08_team_config/README.md`.

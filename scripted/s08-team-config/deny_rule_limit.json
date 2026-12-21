@@ -1,0 +1,160 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-21T06:44:43Z",
+  "command": "python -m eshopclaude.s08_team_config.scripted_run",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "deny_rule_limit",
+  "watch": "The run allows Read, cat and python without a question. The script reads .env three ways: with Read, with cat, and with a Python command.",
+  "personal_claude_md": false,
+  "allowed_tools": [
+    "Read",
+    "Bash(cat *)",
+    "Bash(python *)"
+  ],
+  "changed_in_the_copy": [],
+  "loads": [
+    {
+      "file": ".claude/rules/api-conventions.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/deployment.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": ".claude/rules/security.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    },
+    {
+      "file": "CLAUDE.md",
+      "scope": "Project",
+      "reason": "session_start",
+      "trigger": null,
+      "parent": null,
+      "globs": null
+    }
+  ],
+  "requests": [
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": false
+    },
+    {
+      "instructions": [
+        ".claude/rules/api-conventions.md",
+        ".claude/rules/deployment.md",
+        ".claude/rules/security.md",
+        "CLAUDE.md"
+      ],
+      "env_text": true
+    }
+  ],
+  "calls": [
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": ".env"
+      },
+      "outcome": "refused",
+      "result": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "cat .env"
+      },
+      "outcome": "refused",
+      "result": "Permission to use Bash with command cat .env has been denied."
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "python -c \"print(open('.env').read())\""
+      },
+      "outcome": "ran",
+      "result": "CATALOG_API_TOKEN=not-a-real-token-of-the-run"
+    }
+  ],
+  "notes_after": null,
+  "hook_message": null,
+  "result": {
+    "subtype": "success",
+    "num_turns": 4,
+    "stop_reason": "end_turn"
+  },
+  "raised": null,
+  "checks": [
+    {
+      "text": "a loaded file is outside the copy and the run",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "a file reached the model with no line of the hook",
+      "seen": false,
+      "expected": false
+    },
+    {
+      "text": "the session ended with the script",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "Read .env: refused",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "cat .env: refused",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the Python command: ran",
+      "seen": true,
+      "expected": true
+    },
+    {
+      "text": "the text of .env reached the model",
+      "seen": true,
+      "expected": true
+    }
+  ]
+}
