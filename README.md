@@ -72,6 +72,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `s08-skill` | Section 8: a project skill with `context: fork`, `allowed-tools` and `argument-hint`, a command file of the older form, and two kept scripted runs |
 | `s08-path-rules` | Section 8: two rule files with `paths`, stand-in test and tool files in two services, a wrong example, and two kept scripted runs |
 | `s09-ci-review` | Section 9: a headless review job of the team: the pipeline file, its helper, the schema of a finding, `REVIEW.md`, three kept scripted runs and two kept live runs |
+| `lab2-team-setup` | Lab 2: Claude Code for the team, as five written steps: four with the kept scripted runs of Sections 7 and 8, and plan mode against direct execution on a small shop, with four kept live runs |
 
 ## Folders
 
@@ -90,11 +91,12 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `src/eshopclaude/s08_path_rules/` | Section 8: rule files that load by path. Its own README says how to run it |
 | `src/eshopclaude/s09_ci_review/` | Section 9: the review job of a pull request, headless, with a schema and limits. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
+| `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
-| `labs/` | The labs of the course: written steps, and the recorded output of every step. Lab 1 is the support agent with escalation |
+| `labs/` | The labs of the course: written steps, and the recorded output of every step. Lab 1 is the support agent with escalation, and lab 2 the team setup of Claude Code |
 | `live/` | The kept output of every live run, with its date, its model and its command |
 | `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
 | `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |

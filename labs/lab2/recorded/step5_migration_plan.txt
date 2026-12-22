@@ -1,0 +1,110 @@
+Live run of 2026-12-22T06:56:12Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200, model claude-opus-5-5
+A real model worked on the task. Kept as it came.
+Command: python -m eshopclaude.lab2_team_setup.live_run
+Run: migration_plan
+The task: a migration of five modules to a new money type. Permission mode: plan
+The command of the run: claude -p <prompt> --permission-mode plan --output-format json --tools "Read,Grep,Glob,Edit,Write" --strict-mcp-config --max-turns 40 --max-budget-usd 3.00
+Prompt:
+  The team moves from the old helper shop.money_v1 to the money type in shop.money. Plan the migration of every module that uses shop.money_v1: what changes in each file, in which order, and how we check that nothing breaks. Keep shop/money_v1.py for now.
+Claude Code, tool call: Grep money_v1|shop\.money|from shop import|import money
+Claude Code, tool call: Glob **/*
+Claude Code, tool call: Read <copy>\shop\money_v1.py
+Claude Code, tool call: Read <copy>\shop\money.py
+Claude Code, tool call: Read <copy>\shop\basket.py
+Claude Code, tool call: Read <copy>\shop\catalog.py
+Claude Code, tool call: Read <copy>\shop\ordering.py
+Claude Code, tool call: Read <copy>\shop\refunds.py
+Claude Code, tool call: Read <copy>\shop\shipping.py
+Claude Code, tool call: Read <copy>\tests\test_shop.py
+Claude Code, tool call: Read <copy>\.claude\rules\testing.md
+Claude Code, tool call: Read <copy>\docs\standards\payments.md
+Claude Code, tool call: Read <copy>\services\ordering\CLAUDE.md
+Claude Code, tool call: Read <copy>\services\catalog\CLAUDE.md
+Claude Code, tool call: Read <copy>\README.md
+Claude Code, tool call: Write <folder of the run>\migration_plan\config\plans\the-team-moves-from-serialized-perlis.md
+Result: subtype=success, is_error=False, num_turns=17, total_cost_usd=0.18, exit code 0
+The plan file of Claude Code: plans/the-team-moves-from-serialized-perlis.md
+  # Plan: migrate from `shop.money_v1` to `shop.money.Money`
+
+  ## Context
+  `shop/money_v1.py` holds two loose helpers (`to_cents`, `from_cents`). The team is replacing them with the `Money` value type in `shop/money.py`, which stores whole cents. Five modules still import the old helpers. The goal is for every module to compute with `Money` while behaving exactly as before. `shop/money_v1.py` stays in the repo for now and is not deleted.
+
+  ## Findings
+  - Modules that import `shop.money_v1`: `shop/basket.py`, `shop/catalog.py`, `shop/ordering.py`, `shop/refunds.py`, `shop/shipping.py`. Nothing in `services/` or `ci/` imports it.
+  - The mapping is one-to-one: `to_cents(x)` → `Money.from_amount(x)` (same rounding: `int(round(x*100))`), and `from_cents(c)` → `Money(c).amount`.
+  - Today `Money` only has `from_amount`, `amount` and `+`. The modules also need `-`, `* int`, comparison and `max(…, 0)`.
+  - Every public function takes and returns `float`. Callers and `tests/test_shop.py` depend on that.
+
+  ## Approach
+  - **Keep every public signature as float in, float out.** Change only how the inside computes. The rule in `.claude/rules/api-conventions.md` says a breaking change needs a new version, and this approach avoids any break.
+  - One PR per service (team rule), in this order:
+
+  ### PR 0: extend `Money` (`shop/money.py`)
+  - Add `__sub__(other) -> Money` and `__mul__(n: int) -> Money` (also `__rmul__`).
+  - Make the dataclass `order=True` so `<`, `>=` and `max()` work on cents.
+  - Add a `Money.zero()` classmethod, or just use `Money(0)`.
+  - Add tests to `tests/test_shop.py`: `test_money_subtracts_whole_cents`, `test_money_multiplies_by_a_quantity`, `test_money_compares_by_cents`.
+
+  ### PR 1: Catalog (`shop/catalog.py`)
+  - `price_m = Money.from_amount(price)`, then `Money(price_m.cents - price_m.cents * percent // 100).amount`.
+  - Keep the floor division exactly as it is. The discount rounding must not change.
+
+  ### PR 2: Basket (`shop/basket.py`)
+  - `sum((Money.from_amount(l["price"]) * l["quantity"] for l in lines), Money(0)).amount`
+
+  ### PR 3: Ordering (`shop/shipping.py`, `shop/ordering.py`, `shop/refunds.py`)
+  - `shipping.py`: keep `FREE_FROM` and `FLAT_RATE` as floats, because they may be imported elsewhere. Compare `Money.from_amount(basket_total) >= Money.from_amount(FREE_FROM)`. Return `Money(0).amount` or `Money.from_amount(FLAT_RATE).amount`.
+  - `ordering.py`: `(Money.from_amount(basket_total) + Money.from_amount(shipping)).amount`
+  - `refunds.py`: `max(Money.from_amount(paid) - Money.from_amount(refunded), Money(0)).amount`. This preserves the payments standard: a refund never goes below zero or above what was paid.
+
+  In every PR, replace the import with `from shop.money import Money`. Leave `shop/money_v1.py` alone.
+
+  ## Verification
+  1. **Before any change:** add characterization tests on the current code and confirm they pass. They pin edge values so the switch has to keep them:
+     - `basket_total([{"price": 0.1, "quantity": 3}]) == 0.3`
+     - `discounted_price(19.99, 33)` (floor rounding)
+     - `shipping_cost(49.99) == 4.90`
+     - `refundable(5.00, 5.00) == 0`
+  2. **After each PR:** run `python -m pytest -q tests`. All tests must pass before the PR is called done (team rule).
+  3. **After PR 3:** search for `money_v1` (Grep). It should match only `shop/money_v1.py` itself.
+  4. Optional extra check: a throwaway script compares old and new results for each function over a grid of amounts. Don't commit it.
+The answer of the model:
+  Here's the migration plan. I haven't changed any code yet, because plan mode is on. The plan is saved at `config/plans/the-team-moves-from-serialized-perlis.md`.
+
+  ## Plan: move from `shop.money_v1` to `shop.money.Money`
+
+  **What I found**
+  - Five modules import the old helpers: `shop/basket.py`, `shop/catalog.py`, `shop/ordering.py`, `shop/refunds.py` and `shop/shipping.py`. Nothing in `services/` or `ci/` uses them.
+  - The old helpers map directly onto the new type, with the same rounding:
+    - `to_cents(x)` becomes `Money.from_amount(x)`
+    - `from_cents(c)` becomes `Money(c).amount`
+  - `Money` can't do everything the modules need yet. It only supports `+`, but the modules also subtract (`-`), multiply by a whole number (`* int`), compare (`>=`) and take `max(…, 0)`.
+  - Every public function takes and returns `float`, and the tests and callers rely on that.
+
+  **Approach:** every public signature stays float in, float out, and only the arithmetic inside changes. Nothing that calls these functions breaks, so the API rule doesn't require a new version. The team rule is one service per PR, so the work splits into four PRs:
+
+  | # | PR | Changes |
+  |---|---|---|
+  | 0 | `shop/money.py` | Add subtraction, multiplication by an int (both orders), and `order=True` so `Money` values can be compared and passed to `max`. Add tests: `test_money_subtracts_whole_cents`, `test_money_multiplies_by_a_quantity`, `test_money_compares_by_cents` |
+  | 1 | Catalog: `catalog.py` | Compute the discount on `Money(...).cents`, keeping the exact `cents * percent // 100` floor rounding |
+  | 2 | Basket: `basket.py` | `sum((Money.from_amount(price) * qty …), Money(0)).amount` |
+  | 3 | Ordering: `shipping.py`, `ordering.py`, `refunds.py` | Shipping compares `Money` values (the `FREE_FROM` and `FLAT_RATE` constants stay floats). The order total is `Money + Money`. Refunds use `max(paid - refunded, Money(0))`, which keeps the payments rule that a refund is never below zero |
+
+  Every PR swaps the import for `from shop.money import Money`. `shop/money_v1.py` stays untouched.
+
+  **How we check nothing breaks**
+  1. **Before any change:** add characterization tests and check that they pass on the current code. They pin edge cases the new code must reproduce exactly:
+     - float rounding in the basket: `0.1 × 3`
+     - discount floor rounding: `19.99` at 33%
+     - just under the free-shipping line: `49.99`
+     - a full refund: `5.00 − 5.00`
+  2. **After each PR:** run `python -m pytest -q tests`. Each PR is only done when all tests pass.
+  3. **After PR 3:** search for `money_v1`. It should only match `shop/money_v1.py` itself.
+  4. **Optional:** a throwaway script compares old and new results over a range of amounts. It doesn't get committed.
+
+  **One assumption to confirm:** I put `shipping.py` and `refunds.py` under the Ordering service, because `ordering.py` handles shipping and refunds are about orders. If your team assigns them to different services, they'd need their own PRs. Also, PR 0 could be skipped by doing the arithmetic on `.cents` inside each module, but the code would be clumsier. I recommend extending `Money`.
+Check: the run ended without an error: yes
+Check: files that the run changed: none
+Check: a file of the shop changed: no
+Check: the plan is in the plan file of Claude Code: yes
+Check: the plan names each module that uses shop.money_v1: 5 of 5

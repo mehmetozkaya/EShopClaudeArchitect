@@ -1,0 +1,199 @@
+{
+  "kind": "live run",
+  "date": "2026-12-22T06:57:44Z",
+  "command": "python -m eshopclaude.lab2_team_setup.live_run",
+  "system": "Windows",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "model": "claude-opus-5-5",
+  "name": "feature_plan",
+  "task": "a new feature with more than one way to build it",
+  "mode": "plan",
+  "command_line": "claude -p <prompt> --permission-mode plan --output-format json --tools \"Read,Grep,Glob,Edit,Write\" --strict-mcp-config --max-turns 40 --max-budget-usd 3.00",
+  "prompt": "Customers want to save a basket and come back to it later, also on another device. Plan this feature for our shop: name the ways to build it, with their trade-offs, and say which one you recommend. Our services are Catalog, Basket and Ordering.",
+  "tool_calls": [
+    {
+      "tool": "Glob",
+      "input": {
+        "pattern": "**/*"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\shop\\basket.py"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\README.md"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\shop\\catalog.py"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\shop\\ordering.py"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\tests\\test_shop.py"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\.claude\\rules\\testing.md"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\docs\\standards\\catalog-data.md"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\services\\catalog\\CLAUDE.md"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\shop\\money.py"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\services\\ordering\\CLAUDE.md"
+      }
+    },
+    {
+      "tool": "Write",
+      "input": {
+        "file_path": "<folder of the run>\\feature_plan\\config\\plans\\customers-want-to-save-hazy-thompson.md",
+        "content": "# Plan: saved baskets that work on every device\n\n## Context\nCustomers want to save a basket and come back to it later, also on another device. Today the basket is only a calculation: `shop/basket.py` `basket_total(lines)` totals lines that each carry a `price` and a `quantity`. Nothing is stored, and a basket has no owner. To let a customer open the basket on a second device, the server has to store it and tie it to the customer's account.\n\n## Recommended approach: the Basket service stores one basket per signed-in customer\n- **The Basket service owns the data.** It gets a `baskets` table (`customer_id`, `updated_at`) and a `basket_lines` table (`basket_id`, `product_id`, `quantity`, `added_price`). Catalog and Ordering never read these tables.\n- **Lines store the product id and the quantity. The price is not trusted.** `added_price` is only a snapshot. When the basket is read, the Basket service asks the **Catalog API** for the current prices. It never reads the Catalog database. It then:\n  - shows the current price, and flags a line whose price changed since it was added;\n  - hides a line whose product has no price any more (catalog standard: a product without a price is not shown).\n- **Guest to signed-in.** A guest keeps a basket on the device, as today. At sign-in, the storefront sends the guest lines to the Basket service, which merges them into the stored basket: the same product adds up the quantities, a new product adds a line.\n- **API** (resources in the plural, errors as `{title, detail}` with a status code):\n  - `GET /baskets/{customerId}`: the basket with current prices and flags\n  - `PUT /baskets/{customerId}/lines/{productId}`: set the quantity (0 removes the line)\n  - `POST /baskets/{customerId}/merge`: merge the guest lines at sign-in\n  - The customer id comes from the auth token, never from the client body. A request for another customer's basket gets 403.\n  - These are new routes, so no existing client breaks and no new version is needed.\n- **Expiry:** a basket nobody touches for N days (90 is a proposal) is deleted by a scheduled job.\n- **Ordering stays as it is:** at checkout it still receives the basket lines from the storefront and creates the order.\n\n## Delivery: small PRs, one service each\n1. **Basket: migration.** Create the tables. Per the deployment rule, the migration ships before the code that needs it.\n2. **Basket: storage and API.** Add the repository, the routes, the merge logic and the price refresh through the Catalog client. Reuse `basket_total` in `shop/basket.py` to total the refreshed lines.\n3. **Storefront:** call merge at sign-in, read the basket from the server when signed in, and show the price-change flags.\n4. **Basket: expiry job.**\n\nOnly the pipeline deploys each step.\n\n## Critical files\n- `shop/basket.py`: the line shape becomes `product_id`, `quantity` and `added_price`. `basket_total` still totals the refreshed prices.\n- New: the Basket persistence module and the routes, the migration, and the Catalog client (its token comes from the environment, never from a file).\n- The repo has no Basket service folder and no `services/basket/CLAUDE.md` yet. Create them, following `services/catalog/CLAUDE.md`.\n- Out of scope, but noted: `shop/basket.py` still uses `money_v1`. The new `shop/money.py` `Money` type is the one to use for new code.\n\n## Verification\n- `python -m pytest -q tests`, plus the Basket service's own tests, each with a descriptive name and sample data only:\n  - `test_a_saved_basket_is_returned_on_another_device`\n  - `test_merging_a_guest_basket_adds_up_quantities_of_the_same_product`\n  - `test_a_changed_price_is_flagged_and_the_current_price_is_used`\n  - `test_a_product_without_a_price_is_hidden_from_the_basket`\n  - `test_a_customer_cannot_read_another_customers_basket` (403 with `title` and `detail`)\n- End to end in staging: add items as a guest on device A, sign in, open device B, and check that the same basket appears. Change a price in Catalog and check that the flag appears.\n\n## Open questions for the team\n- How long to keep a basket (90 days is a proposal).\n- One basket per customer, or several named saved baskets (could come later; see the alternatives in the reply).\n- Should guests get a share link (could come later)?\n"
+      }
+    }
+  ],
+  "exit_code": 0,
+  "result": {
+    "duration_api_ms": 47921,
+    "stop_reason": "end_turn",
+    "session_id": "a06b2fe7-d2f7-4ff3-8f05-c124a800587d",
+    "total_cost_usd": 0.16591720000000001,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 12479,
+      "cache_read_input_tokens": 50611,
+      "output_tokens": 4668,
+      "output_tokens_details": {
+        "thinking_tokens": 737
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 12479
+      },
+      "inference_geo": "global",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 4668,
+        "cacheReadInputTokens": 50611,
+        "cacheCreationInputTokens": 12479,
+        "webSearchRequests": 0,
+        "costUSD": 0.16591720000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 737,
+        "cacheCreationEphemeral5mInputTokens": 12479,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Saving a basket and using it on another device: options and a recommendation\n\n## What the code has today\n`shop/basket.py` only totals the lines it is given: `basket_total(lines)` takes lines that each carry a `price` and a `quantity`. Nothing stores a basket, and a basket has no owner. There is also no Basket service folder and no `CLAUDE.md` for Basket yet, unlike Catalog and Ordering.\n\n## The options\n\n| # | Option | For | Against |\n|---|---|---|---|\n| 1 | **Keep the basket only in the browser** (local storage or a cookie) | Nothing to build on the server; works for guests | **Doesn't work on another device**, so it fails the request. Lost when the browser data is cleared |\n| 2 | **Basket service stores one basket per signed-in customer** (recommended) | Works on every device; Basket owns its data; the server can refresh prices | Needs sign-in; needs a database migration, the merge of a guest basket at sign-in, and an expiry job |\n| 3 | **Several named saved baskets** (\"Birthday list\", \"Office supplies\") in the Basket service | Customers can keep more than one list | More to build in the interface and the API. Overlaps with a wishlist. Not what customers asked for yet |\n| 4 | **Share link or code**: save the basket and get a link that opens it anywhere | No account needed | Anyone with the link can open the basket. It needs expiry and a hard-to-guess code. Customers have to keep track of the link |\n| 5 | **Save it as a \"draft order\" in Ordering** | Reuses the order storage | Mixes two jobs in one service. An order is never deleted, only cancelled, so abandoned baskets would pile up as cancelled orders. Checkout logic gets tangled with basket logic. **Avoid** |\n\n## Recommendation: option 2\nIt meets the need (any device) with the least new design. It also follows the team rules: Basket owns its data, and each PR is small and touches one service. Options 3 and 4 can be added on top later without redoing anything.\n\n**The prices.** A basket that comes back after weeks must not charge an old price. Each line stores the product id, the quantity and the price when it was added. When the basket is read, the Basket service gets the current prices from the **Catalog API**, never from the Catalog database. It flags a line whose price changed and hides a product that no longer has a price, as the catalog standard requires.\n\n## How it would ship\n1. Basket: a migration for the `baskets` and `basket_lines` tables. It ships first, as the deployment rule requires.\n2. Basket: storage, the routes and the price refresh:\n   - `GET /baskets/{customerId}`\n   - `PUT /baskets/{customerId}/lines/{productId}`\n   - `POST /baskets/{customerId}/merge`\n\n   The customer id comes from the login token. Asking for another customer's basket returns a 403 error with `title` and `detail`.\n3. Storefront: merge the guest basket at sign-in and read the basket from the server.\n4. Basket: a job that deletes baskets nobody touched for N days.\n\n**Testing.** I'd add tests with names that say what they check. For example, one checks that a saved basket comes back on another device, one that a guest basket merges into the saved one, and one that a changed price gets flagged. They'd run with `python -m pytest -q tests`. Then an end-to-end check across two devices in staging.\n\nThe plan file is at `config/plans/customers-want-to-save-hazy-thompson.md`. I need three decisions from you:\n- **How long to keep a basket:** I proposed 90 days.\n- **Named baskets (option 3):** one basket per customer, or several named ones?\n- **Share link for guests (option 4):** do we want one?",
+    "ttft_ms": 1733,
+    "type": "result",
+    "duration_ms": 48544,
+    "uuid": "3d763b46-25fb-45f3-a75c-fc6bb1f8de90",
+    "ttft_stream_ms": 1696,
+    "time_to_request_ms": 139,
+    "first_content_frame_ms": 1696,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "stderr": "",
+  "changed": [],
+  "tests_before": "1 failed, 5 passed",
+  "tests_after": "1 failed, 5 passed",
+  "old_imports": [
+    "shop/basket.py",
+    "shop/catalog.py",
+    "shop/ordering.py",
+    "shop/refunds.py",
+    "shop/shipping.py"
+  ],
+  "plan_file": "plans/customers-want-to-save-hazy-thompson.md",
+  "plan": "# Plan: saved baskets that work on every device\n\n## Context\nCustomers want to save a basket and come back to it later, also on another device. Today the basket is only a calculation: `shop/basket.py` `basket_total(lines)` totals lines that each carry a `price` and a `quantity`. Nothing is stored, and a basket has no owner. To let a customer open the basket on a second device, the server has to store it and tie it to the customer's account.\n\n## Recommended approach: the Basket service stores one basket per signed-in customer\n- **The Basket service owns the data.** It gets a `baskets` table (`customer_id`, `updated_at`) and a `basket_lines` table (`basket_id`, `product_id`, `quantity`, `added_price`). Catalog and Ordering never read these tables.\n- **Lines store the product id and the quantity. The price is not trusted.** `added_price` is only a snapshot. When the basket is read, the Basket service asks the **Catalog API** for the current prices. It never reads the Catalog database. It then:\n  - shows the current price, and flags a line whose price changed since it was added;\n  - hides a line whose product has no price any more (catalog standard: a product without a price is not shown).\n- **Guest to signed-in.** A guest keeps a basket on the device, as today. At sign-in, the storefront sends the guest lines to the Basket service, which merges them into the stored basket: the same product adds up the quantities, a new product adds a line.\n- **API** (resources in the plural, errors as `{title, detail}` with a status code):\n  - `GET /baskets/{customerId}`: the basket with current prices and flags\n  - `PUT /baskets/{customerId}/lines/{productId}`: set the quantity (0 removes the line)\n  - `POST /baskets/{customerId}/merge`: merge the guest lines at sign-in\n  - The customer id comes from the auth token, never from the client body. A request for another customer's basket gets 403.\n  - These are new routes, so no existing client breaks and no new version is needed.\n- **Expiry:** a basket nobody touches for N days (90 is a proposal) is deleted by a scheduled job.\n- **Ordering stays as it is:** at checkout it still receives the basket lines from the storefront and creates the order.\n\n## Delivery: small PRs, one service each\n1. **Basket: migration.** Create the tables. Per the deployment rule, the migration ships before the code that needs it.\n2. **Basket: storage and API.** Add the repository, the routes, the merge logic and the price refresh through the Catalog client. Reuse `basket_total` in `shop/basket.py` to total the refreshed lines.\n3. **Storefront:** call merge at sign-in, read the basket from the server when signed in, and show the price-change flags.\n4. **Basket: expiry job.**\n\nOnly the pipeline deploys each step.\n\n## Critical files\n- `shop/basket.py`: the line shape becomes `product_id`, `quantity` and `added_price`. `basket_total` still totals the refreshed prices.\n- New: the Basket persistence module and the routes, the migration, and the Catalog client (its token comes from the environment, never from a file).\n- The repo has no Basket service folder and no `services/basket/CLAUDE.md` yet. Create them, following `services/catalog/CLAUDE.md`.\n- Out of scope, but noted: `shop/basket.py` still uses `money_v1`. The new `shop/money.py` `Money` type is the one to use for new code.\n\n## Verification\n- `python -m pytest -q tests`, plus the Basket service's own tests, each with a descriptive name and sample data only:\n  - `test_a_saved_basket_is_returned_on_another_device`\n  - `test_merging_a_guest_basket_adds_up_quantities_of_the_same_product`\n  - `test_a_changed_price_is_flagged_and_the_current_price_is_used`\n  - `test_a_product_without_a_price_is_hidden_from_the_basket`\n  - `test_a_customer_cannot_read_another_customers_basket` (403 with `title` and `detail`)\n- End to end in staging: add items as a guest on device A, sign in, open device B, and check that the same basket appears. Change a price in Catalog and check that the flag appears.\n\n## Open questions for the team\n- How long to keep a basket (90 days is a proposal).\n- One basket per customer, or several named saved baskets (could come later; see the alternatives in the reply).\n- Should guests get a share link (could come later)?\n",
+  "checks": {
+    "the run ended without an error": true,
+    "files that the run changed": "none",
+    "a file of the shop changed": false,
+    "the plan is in the plan file of Claude Code": true
+  }
+}

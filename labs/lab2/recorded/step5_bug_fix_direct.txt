@@ -1,0 +1,46 @@
+Live run of 2026-12-22T06:55:21Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200, model claude-opus-5-5
+A real model worked on the task. Kept as it came.
+Command: python -m eshopclaude.lab2_team_setup.live_run
+Run: bug_fix_direct
+The task: a bug in one file, with a clear stack trace. Permission mode: acceptEdits
+The command of the run: claude -p <prompt> --permission-mode acceptEdits --output-format json --tools "Read,Grep,Glob,Edit,Write" --strict-mcp-config --max-turns 40 --max-budget-usd 3.00
+Prompt:
+  The test test_find_by_name_in_any_case fails. This is the output of the tests:
+
+  .....F                                                                   [100%]
+  ================================== FAILURES ===================================
+  ________________________ test_find_by_name_in_any_case ________________________
+  tests\test_shop.py:44: in test_find_by_name_in_any_case
+      found = find_by_name(PRODUCTS, "keyboard")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  shop\search.py:10: in find_by_name
+      if wanted in product["name"].lower()
+                   ^^^^^^^^^^^^^^^^^^^^^
+  E   AttributeError: 'NoneType' object has no attribute 'lower'
+  =========================== short test summary info ===========================
+  FAILED tests/test_shop.py::test_find_by_name_in_any_case - AttributeError: 'N...
+  1 failed, 5 passed in 0.09s
+
+  Fix the bug. Change only what the fix needs. You cannot run commands here: the tests run after you.
+Claude Code, tool call: Glob **/{search.py,test_shop.py}
+Claude Code, tool call: Read <copy>\shop\search.py
+Claude Code, tool call: Read <copy>\tests\test_shop.py
+Claude Code, tool call: Edit <copy>\shop\search.py
+Result: subtype=success, is_error=False, num_turns=5, total_cost_usd=0.04, exit code 0
+The answer of the model:
+  I fixed the bug in `shop/search.py:10`. I haven't run the tests, since I can't run commands here, so the fix is untested until your test run.
+
+  **Cause:** A product's name can be `None`. The sample data has a gift card with no name yet (`tests/test_shop.py:14`). `find_by_name` called `.lower()` on every name, so it crashed on that product.
+
+  **Fix:** The search now skips products that have no name:
+
+  ```python
+  if product["name"] is not None and wanted in product["name"].lower()
+  ```
+
+  That is the only change. `test_find_by_name_in_any_case` should now pass and return only `kb-01`, and the other five tests aren't affected.
+Check: the run ended without an error: yes
+Check: files that the run changed: shop/search.py
+Check: a file other than shop/search.py changed: no
+Check: the tests of the shop before the run: 1 failed, 5 passed
+Check: the tests of the shop after the run: 6 passed
