@@ -1,0 +1,22 @@
+Live run of 2026-12-22T15:47:30Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.s03_agentic_loops.live_loop
+Request: model=claude-opus-5-6, max_tokens=16000, tools=['get_customer', 'lookup_order']
+User: Hi, I am Anna Keller, anna.keller@example.com. Where is my order 5001?
+Response 1: stop_reason=tool_use
+Assistant, tool call: get_customer {"email": "anna.keller@example.com"}
+Tool result: {"found": true, "customer": {"buyerId": "buyer-1001", "name": "Anna Keller", "email": "anna.keller@example.com"}}
+Response 2: stop_reason=tool_use
+Assistant, tool call: lookup_order {"order_id": 5001}
+Tool result: {"found": true, "order": {"id": 5001, "buyerId": "buyer-1001", "createdAt": "2026-11-28T09:14:00Z", "total": 108.9, "status": "Shipped", "shippedAt": "2026-11-30T15:20:00Z", "deliveredAt": null, "lines": [{"id": 1, "orderId": 5001, "productId": 2, "productName": "Mechanical Keyboard", "unitPrice": 89.0, "quantity": 1}, {"id": 2, "orderId": 5001, "productId": 8, "productName": "Desk Mat", "unitPrice": 19.9, "quantity": 1}]}}
+Response 3: stop_reason=end_turn
+Assistant, text: Hi Anna, your order 5001 has shipped and is on its way. It left us on 30 November 2026 and hasn't been marked as delivered yet.
+
+**Items:**
+- 1 × Mechanical Keyboard: 89.00
+- 1 × Desk Mat: 19.90
+
+**Total:** 108.90
+
+I don't have a tracking number or an estimated delivery date for this order, so I can't say exactly where it is or when it will arrive.
+Result: stop_reason=end_turn, tool_turns=2, completed=True
+Tokens: input=2774, output=256

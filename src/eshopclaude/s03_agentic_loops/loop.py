@@ -4,14 +4,14 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from eshopclaude.s03_agentic_loops.tools import TOOLS, run_tool
+from eshopclaude.settings import MODEL
 
 SYSTEM_PROMPT = (
     "You are the support agent of the EShopClaude online shop. "
     "Verify the customer with get_customer before you look up an "
     "order. Answer only from the results of your tools. Be brief."
 )
-MODEL = "claude-opus-5-5"
-MAX_TOKENS = 1024
+MAX_TOKENS = 16000  # the thinking of the model counts toward this limit
 
 
 @dataclass

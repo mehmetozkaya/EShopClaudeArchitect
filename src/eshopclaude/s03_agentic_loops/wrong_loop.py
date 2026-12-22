@@ -8,12 +8,12 @@ from typing import Any, Callable
 
 from eshopclaude.s03_agentic_loops.loop import (
     MAX_TOKENS,
-    MODEL,
     SYSTEM_PROMPT,
     LoopResult,
     tool_results,
 )
 from eshopclaude.s03_agentic_loops.tools import TOOLS
+from eshopclaude.settings import MODEL
 
 
 def run_wrong_loop(

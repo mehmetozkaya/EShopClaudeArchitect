@@ -6,11 +6,12 @@ build-backend = "setuptools.build_meta"
 name = "eshopclaude-architect"
 version = "0.1.0"
 description = "The code of the course Claude Certified Architect Foundations (CCAR-F) in Practice"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["claude-agent-sdk>=0.2.200", "mcp>=2.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+live = ["anthropic>=2.24"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
