@@ -10,7 +10,7 @@ This example belongs to task statement 2.3 of the exam guide: each agent gets th
 | `wrong_example/git-reader-specifier.md` | A wrong example, for comparison: three Bash entries with a specifier in the tools line. It is not in `.claude/agents/`, so Claude Code does not load it |
 | `stand_in_api.py`, `scripted_run.py` | Four runs of the real Claude Code with a script in the place of the model |
 
-Both subagent files are real: when you open Claude Code in this repository, you can ask for them by name.
+Both subagent files are real: when you open Claude Code in this repository, you can ask for them by name. This part needs Claude Code on your computer: the part "Claude Code (optional)" of the README in the root says how to install it.
 
 ## Run it yourself
 

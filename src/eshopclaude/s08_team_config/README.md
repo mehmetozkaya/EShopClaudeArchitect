@@ -7,7 +7,7 @@ This example belongs to task statement 3.1 of the exam guide: the CLAUDE.md file
 | `team-setup/CLAUDE.md` | The project level: the instructions for everybody, in a few lines |
 | `team-setup/services/ordering/CLAUDE.md` and `team-setup/services/catalog/CLAUDE.md` | The directory level: the instructions of one service. Each one imports the standards file of its own service with `@` and a path |
 | `team-setup/.claude/rules/` | Three topic rules in place of one large CLAUDE.md |
-| `team-setup/.claude/settings.json` | Enforced configuration: one deny rule and one hook |
+| `team-setup/.claude/settings.json` | Enforced configuration: two deny rules and one hook |
 | `instruction_files.py` | Reads the files of the team: when Claude Code loads each one, and whether an import, a rule or the settings file has a fault |
 | `log_instructions.py` | The hook of the scripted runs for the event `InstructionsLoaded`: it writes down each instruction file that Claude Code loads. It is not a file of the team |
 | `scripted_run.py` | Six runs of the real Claude Code, without a model |
@@ -33,15 +33,15 @@ The tests pass without an API key, and they start no Claude Code. They read the 
 - **The files add up.** They do not override each other: where two of them say different things, Claude may follow either one.
 - **An import** loads with the file that holds it: `@../../docs/standards/payments.md` loads with the CLAUDE.md of the Ordering service. An import keeps a file small to read, and it does not make the context smaller.
 
-In a session, the command `/memory` lists the memory files of the session. The command `/context all` lists, under "Memory files", the files that loaded at launch.
+**To see what a session has loaded,** the exam guide names the command `/memory`. Today `/memory` lists the places of the memory files, so that you can open and edit them, and it also names a file that does not exist yet. The command `/context all` lists, under "Memory files", the files that loaded at launch.
 
 ## Who enforces what
 
 Claude reads a CLAUDE.md and a rule file as context, with no guarantee that it follows them. The settings file is different: Claude Code enforces it, whatever the model decides.
 
-- **The deny rule** `Read(./.env)` refuses every read of `.env` by a tool of Claude. Claude Code also applies it to file commands that it recognizes in a Bash command, such as `cat`. It does not stop a program that opens the file itself, such as a Python command: the run `deny_rule_limit` shows it. For a hard limit on the shell, use the sandbox of Claude Code.
+- **The two deny rules** protect `.env` and the folder `secrets/`. `Read(./.env)` refuses every read of `.env` by a tool of Claude. Claude Code also applies it to file commands that it recognizes in a Bash command, such as `cat`. It does not stop a program that opens the file itself, such as a Python command: the run `deny_rule_limit` shows it. For a hard limit on the shell, use the sandbox of Claude Code.
 - **The hook** runs the formatter after every `Edit` and `Write` of Claude: a step that must run every time. A hook after a tool call cannot undo the call. With `onFailure` set to `"block"`, Claude Code tells the model when the formatter fails; without it, the failure is silent. The runs `formatter_fails` and `formatter_fails_without_block` show both. Before a tool call, in a `PreToolUse` hook, the same setting blocks the call when the hook fails. A missing script is another case: Python then exits with code 2, and Claude Code shows the error of a hook with exit code 2 to the model, with or without `onFailure`. So the runs make the formatter fail with exit code 1.
-- **The topic rule** `security.md` says the same as the deny rule, in words. The rule tells Claude why; the deny rule makes sure.
+- **The topic rule** `security.md` says the same as the deny rules, in words. The words tell Claude what the team wants, so that it does not even try; the deny rules make sure.
 
 ## What the six kept runs show
 

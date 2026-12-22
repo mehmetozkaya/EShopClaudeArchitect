@@ -5,7 +5,7 @@ This lab is the first preparation exercise of the exam guide (version 1.2), buil
 You can do the lab in two ways:
 
 - **Read it.** Each step file names its recorded output. The outputs of steps 2 to 5 are kept live runs: what a real model did, as it came. You need no API key.
-- **Build it.** Write each step yourself in a folder of your own, and compare with the reference code that the step names. With an API key you can make the live runs yourself.
+- **Build it.** Write the code of each step yourself, on a branch of your own, and let the tests check your code. The part "Build it yourself" says how. With an API key you can make the live runs yourself.
 
 ## The five steps
 
@@ -29,7 +29,31 @@ python -m pip install -e ".[dev]"
 python -m pytest tests/lab1_support_agent tests/s06_tool_design -q
 ```
 
-The tests pass without an API key.
+The tests pass without an API key. The tag holds the lab as the lecture shows it. The part "Build it yourself" is on `main` only.
+
+## Build it yourself
+
+Work on a branch of your own, made from `main`. Our code stays on `main`, so you can compare at any time:
+
+```text
+git switch main
+git switch -c my-lab1
+```
+
+For each step, take our code out, run the test, and see it fail. Then write your own version until the test passes. Read the step file and the test file before you write: the test is the list of what your code must do. In steps 2 to 4 the tests check what the code does, so another way to write it passes too. In step 1 the test also looks for exact words, for example "Use it", "Input:" and "It returns".
+
+| Step | Take this out, in `src/eshopclaude/` | Then run | Before, and after |
+| --- | --- | --- | --- |
+| 1 | `s06_tool_design/support_tools.py`: put the line `DESCRIPTIONS = dict(ONE_LINE)` in the place of the whole dictionary `DESCRIPTIONS` | `python -m pytest tests/s06_tool_design/test_descriptions.py -q` | 18 failed, then 24 passed |
+| 2 | `s03_agentic_loops/loop.py`: the code of `run_support_loop`. Keep its first lines and its docstring, and write `raise NotImplementedError` under them | `python -m pytest tests/s03_agentic_loops/test_support_loop.py -q` | 8 failed, then 11 passed |
+| 3 | `s06_tool_design/tool_errors.py`: the code of `tool_error`, in the same way | `python -m pytest tests/s06_tool_design/test_tool_errors.py -q` | 8 failed, then 11 passed |
+| 4 | `s05_workflow_control/refund_hooks.py`: the code of `limit_refund`. Under its docstring only `return {}` stays | `python -m pytest tests/s05_workflow_control/test_refund_hooks.py -q` | 2 failed, then 9 passed |
+
+After a step, compare your version with ours, for example `git diff main -- src/eshopclaude/s03_agentic_loops/loop.py`. When you are done, keep your work with `git commit -am "My lab 1"`, and go back with `git switch main`.
+
+**Step 5** has no new code. With an API key you can test your agent: write a message with two concerns of your own into the scenario `two_concerns` in `src/eshopclaude/lab1_support_agent/scenarios.py`, with a customer and orders of the folder `data/`. Then run `python -m eshopclaude.lab1_support_agent.live_run step5`, and compare with our kept run. Two tests of the kept runs can then fail on your branch, and that is normal: one looks for our message until your own run is there, and one looks for our orders, 5007 and 5008.
+
+With an API key you can also run your loop of step 2 on the real model: the README of `src/eshopclaude/s03_agentic_loops/` says how.
 
 ## How to read a kept run
 

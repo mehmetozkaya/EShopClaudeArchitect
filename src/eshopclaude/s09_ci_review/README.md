@@ -1,6 +1,8 @@
 # Section 9: a headless review job with a schema and limits
 
-This example belongs to task statement 3.6 of the exam guide: Claude Code in a pipeline. The review job of the team runs Claude Code once for each push to a pull request, without the interactive mode. Claude Code returns the findings as data that follow a schema, and the job posts them as one review: a new finding on a line of the diff is an inline comment, and a finding that is still open is a line of the summary of the review. After new commits, the next run reads the findings of the last review back, and its prompt holds them, so it reports only what is still open or new, and no comment is posted twice.
+This example belongs to task statement 3.6 of the exam guide: Claude Code in a pipeline. The review job of the team runs Claude Code once for each push to a pull request, without the interactive mode. Claude Code returns the findings as data that follow a schema, and the job posts them as one review: a new finding on a line of the diff is an inline comment, and a finding that is still open is a line of the summary of the review. After new commits, the next run reads the findings of the last review back, and its prompt holds them and asks only for what is still open or new.
+
+The model decides which finding is new, and plain code posts only the new ones as comments. So old comments stop coming back, but this is not a guarantee. When the model calls an old finding new, the job posts it on its line again. When a run leaves out a finding that is still open, the prompt of the next run does not hold it any more, because the job reads only its last review.
 
 | File | What it is |
 | --- | --- |
@@ -74,6 +76,7 @@ What a model finds is not planned: read the kept files. A later version of Claud
 
 ## What this example does not do
 
+- The pipeline file installs the newest version of Claude Code (`@latest`). In a real pipeline, pin the version, for example `@anthropic-ai/claude-code@2.1.355`, so that a new release cannot change the job.
 - No pipeline ran the file `claude-review.yml`. The runs make the same command on a copy of `team-setup/`, with the diff of the example pull request.
 - The job reads the findings of the last review back from the pull request: the first 100 reviews and the first 100 review comments. A longer pull request needs the next pages.
 - The rules of the review come from the base branch, but a `CLAUDE.md` in a subfolder, and the pipeline file itself, come from the pull request. On the pull request that adds the job, the base branch has no `ci/` yet, and the job stops at step 2: review that pull request by hand. Protect `.github/`, `REVIEW.md` and `ci/` with code owners.

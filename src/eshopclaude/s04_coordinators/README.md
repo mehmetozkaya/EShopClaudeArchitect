@@ -48,6 +48,8 @@ Check: tool results with an error: 0
 
 Each run starts the report writer with a new context, its own system prompt and one prompt string: what the call of a coordinator gives a subagent. No settings file and no CLAUDE.md file of the computer is loaded. The run does not go through a coordinator, so the only thing that differs between the two runs is the prompt.
 
+In a real system there are two ways to get this prompt. When the coordinator writes it, its system prompt must ask for every finding in full, with its source. When your own code starts the report writer, a function such as `build_subagent_prompt` builds the prompt, and a test can check it.
+
 ```text
 git checkout s04-context-passing
 python -m pytest tests/s04_coordinators -q

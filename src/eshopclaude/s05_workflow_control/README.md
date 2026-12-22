@@ -37,7 +37,8 @@ python -m eshopclaude.s05_workflow_control.demo
 ## What this example does not do
 
 - The gate guards `process_refund` only. `lookup_order` is not behind it: there the system prompt and the tool description ask the agent to verify the customer first, and that is guidance, not a guarantee. A system that must never show an order to another person puts `lookup_order` behind the same gate, with one more matcher.
-- The limit is checked for each call. A real system also checks the sum of the refunds of one order, and it checks it in the refund service too.
+- The limit is checked for each call. Two refunds of 339 dollars for one order both pass, and together they are above the limit. A real system also checks the sum of the refunds of one order, and it checks it in the refund service too.
+- The hooks do not compare the amount with the order. A refund of 499 dollars passes for order 5004, which cost 78.90 dollars. In Section 6 the tool itself checks this.
 - The hooks check who the customer is, whose order it is and how much is refunded. They do not check the 30 days of the refund policy.
 - `process_refund` and `escalate_to_human` work on the sample data: no money moves, and no person is called.
 - A hook guards the tool calls of this agent. A program that reaches the refund service in another way does not pass the hook.

@@ -17,7 +17,23 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 
 ## Set-up, once
 
-You need Python 3.10 or newer, and Git.
+You need Python 3.11 or newer, and Git. If you install Python now, take the newest version. Check both in a terminal.
+
+Windows (PowerShell):
+
+```text
+git --version
+py --version
+```
+
+macOS and Linux:
+
+```text
+git --version
+python3 --version
+```
+
+If a command is not found, or Python shows a number below 3.11, install it from [git-scm.com](https://git-scm.com/downloads) or [python.org](https://www.python.org/downloads/), or on Linux with the package manager of your system, and open a new terminal. Then get the repository:
 
 ```text
 git clone https://github.com/mehmetozkaya/EShopClaudeArchitect.git
@@ -42,6 +58,8 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
 
+One of the last lines starts with `Successfully installed`, and the terminal shows `(.venv)` at the start of the line.
+
 If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first. Activate the environment again in every new terminal, before you run a command of this repository.
 
 ## Run the tests
@@ -50,11 +68,37 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-Every test passes. The folder `test-runs/` holds the output of this command for every checkpoint.
+The last line says `765 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+
+If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
+
+## Claude Code (optional)
+
+The tests and the kept runs do not need it, and the scripted runs start the Claude Code inside the package `claude-agent-sdk`. You need the command `claude` only where a README asks you to open Claude Code yourself: in Section 6 (the two subagents), in Section 7, and in the folder `team-setup/`.
+
+Windows (PowerShell):
+
+```text
+irm https://claude.ai/install.ps1 | iex
+```
+
+macOS, Linux and WSL:
+
+```text
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Open a new terminal, and check it with `claude --version`: you should see a version number and `(Claude Code)`. Claude Code needs a paid Claude plan or an account in the Claude Console. The page [Advanced setup](https://code.claude.com/docs/en/setup) of its documentation names the plans, and other ways to install it.
+
+## Live runs (optional)
+
+You can make every live run yourself, with an API key: `live/README.md` says how. To use another model, set `ANTHROPIC_MODEL`.
 
 ## Checkpoints
 
-A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` gives you the code of that lecture.
+A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` gives you the code of that lecture. Git then says that you are in a "detached HEAD" state. That is normal: you look at an older state. To come back: `git checkout main`.
+
+At a checkpoint the README files are older too. When a step there does not work, read the README on `main`, for example on GitHub.
 
 | Tag | What it holds |
 | --- | --- |
@@ -68,7 +112,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `lab1-support-agent` | Lab 1: the support agent with escalation, as five written steps with their recorded outputs and eight kept live runs |
 | `s06-reviewer-subagent` | Section 6: a reviewer subagent with read-only tools, a second subagent with a hook before its shell commands, and four kept scripted runs |
 | `s07-mcp-config` | Section 7: the MCP setup of a team: one server in `.mcp.json` with its token from the environment, one personal server in the user scope, a check for secrets, and four kept scripted runs |
-| `s08-team-config` | Section 8: the instruction and settings files of a team: a short root CLAUDE.md, a CLAUDE.md for each of two services with an import, three topic rules, a settings file with one deny rule and one hook, and six kept scripted runs |
+| `s08-team-config` | Section 8: the instruction and settings files of a team: a short root CLAUDE.md, a CLAUDE.md for each of two services with an import, three topic rules, a settings file with two deny rules and one hook, and six kept scripted runs |
 | `s08-skill` | Section 8: a project skill with `context: fork`, `allowed-tools` and `argument-hint`, a command file of the older form, and two kept scripted runs |
 | `s08-path-rules` | Section 8: two rule files with `paths`, stand-in test and tool files in two services, a wrong example, and two kept scripted runs |
 | `s09-ci-review` | Section 9: a headless review job of the team: the pipeline file, its helper, the schema of a finding, `REVIEW.md`, three kept scripted runs and two kept live runs |
@@ -80,6 +124,7 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | --- | --- |
 | `data/` | The sample data of the shop: products, customers, orders and the refund policy |
 | `src/eshopclaude/` | The Python package of the examples. It grows with the sections of the course |
+| `src/eshopclaude/settings.py` | The one place that names a model |
 | `src/eshopclaude/s03_agentic_loops/` | Section 3: the agentic loop. Its own README says how to run it |
 | `src/eshopclaude/s04_coordinators/` | Section 4: a coordinator and its subagents. Its own README says how to run it |
 | `src/eshopclaude/s05_workflow_control/` | Section 5: the refund gate and the hooks. Its own README says how to run it |
@@ -96,13 +141,11 @@ A checkpoint is a git tag. A lecture names its tag, and `git checkout <tag>` giv
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
-| `labs/` | The labs of the course: written steps, and the recorded output of every step. Lab 1 is the support agent with escalation, and lab 2 the team setup of Claude Code |
+| `labs/` | The labs of the course: written steps, the recorded output of every step, and a table that lets you build each step yourself. Lab 1 is the support agent with escalation, and lab 2 the team setup of Claude Code |
 | `live/` | The kept output of every live run, with its date, its model and its command |
 | `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
 | `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |
 | `team-setup/` | The folder that stands for the root of the repository of the team: its `.mcp.json`, its CLAUDE.md files and its `.claude/` folder. Its own README lists every file |
-
-One more folder comes with a later section: `ci/`.
 
 ## How this repository was built
 

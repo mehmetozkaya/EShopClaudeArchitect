@@ -33,6 +33,8 @@ Claude Code expands two forms in `.mcp.json`: `${VAR}` and `${VAR:-default}`.
 
 ## Try it in Claude Code
 
+This part needs Claude Code on your computer: the part "Claude Code (optional)" of the README in the root says how to install it. Then `claude --version` prints its version.
+
 Start a terminal in which the virtual environment of this repository is active: the servers start with the command `python`. Then go to the folder of the team:
 
 ```text
