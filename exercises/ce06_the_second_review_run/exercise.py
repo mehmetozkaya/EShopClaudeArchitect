@@ -2,9 +2,10 @@
 
 A pipeline job asks Claude Code to review a pull request. After new
 commits the job runs again. Without the findings of the last run in
-its prompt, the review reports them all again, and the developers
-start to ignore it. Complete the function review_prompt at the end of
-this file. No model is called: the tests call your function.
+its prompt, the review reports every open problem a second time, as
+if it were new, and the developers start to ignore it. Choose one of
+the three rules, and complete the function review_prompt at the end
+of this file. No model is called: the tests call your function.
 """
 
 FIRST_PROMPT = (
@@ -15,11 +16,23 @@ SECOND_INTRO = (
     "Review this pull request again: it has new commits. The last "
     "review reported these findings:"
 )
-SECOND_RULES = (
+# Three rules for the end of the prompt. Only one of them does what the
+# developers need: no old finding looks new, and no open problem is lost.
+RULE_A = (
+    "Never repeat a comment of the list: the developers have read it. "
+    "Report only a problem that is not in the list, and that is "
+    "important enough to stop the merge of this pull request."
+)
+RULE_B = (
     "Report only a problem that is in the code now: a finding of the "
     "list that is still there gets the status still open, and a "
     "problem that is not in the list gets the status new. Do not "
     "report a finding that the new commits fixed."
+)
+RULE_C = (
+    "Check each finding of the list again, one after the other. "
+    "Report for each one whether the new commits fixed it or not, "
+    "with one short reason, so that the developers see what is left."
 )
 
 
@@ -41,10 +54,7 @@ def review_prompt(earlier):
     order. Each finding is a dict with the keys "file", "line" and
     "issue". The list is empty for the first run.
     """
-    # TODO 1: no earlier findings: return FIRST_PROMPT.
-    # TODO 2: one line for each earlier finding, made by
-    #         finding_line(number, finding), numbered from 1, in the
-    #         order of the list.
-    # TODO 3: return SECOND_INTRO, the lines, and SECOND_RULES, with an
-    #         empty line between the three parts.
+    # TODO: no earlier findings: return FIRST_PROMPT. Otherwise return
+    #       three parts with an empty line between them: SECOND_INTRO,
+    #       one line for each finding, and the rule that you chose.
     return FIRST_PROMPT

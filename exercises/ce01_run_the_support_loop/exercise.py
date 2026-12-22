@@ -22,11 +22,13 @@ ORDER = {
 def run_tool(name, tool_input):
     """Given: run one tool of the support agent, return a string."""
     if name == "get_customer":
-        found = tool_input.get("email") == CUSTOMER["email"]
-        return json.dumps({"found": found, "customer": CUSTOMER})
+        if tool_input.get("email") != CUSTOMER["email"]:
+            return json.dumps({"found": False})
+        return json.dumps({"found": True, "customer": CUSTOMER})
     if name == "lookup_order":
-        found = tool_input.get("order_id") == ORDER["id"]
-        return json.dumps({"found": found, "order": ORDER})
+        if tool_input.get("order_id") != ORDER["id"]:
+            return json.dumps({"found": False})
+        return json.dumps({"found": True, "order": ORDER})
     raise ValueError("Unknown tool: " + name)
 
 

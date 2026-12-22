@@ -14,7 +14,7 @@ FOLDER = (
     Path(__file__).resolve().parents[2] / "exercises" / "ce03_the_refund_gate"
 )
 EVALUATE_MODULE = "ce03_evaluate"
-TODO = "    # TODO 1:"
+TODO = "    # TODO:"
 ONLY_REFUNDS = (
     '    if hook_input["tool_name"] != REFUND_TOOL:\n'
     "        return {}\n"

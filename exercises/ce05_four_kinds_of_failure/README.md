@@ -34,13 +34,13 @@ Complete the function `tool_result(work)`.
 - `work` is a function without arguments. It returns data, or it raises one of the four exceptions of the file: `ServiceTimeout`, `InvalidInput`, `PolicyViolation` or `PermissionMissing`.
 - The functions `ok_result(data)` and `error_result(category, retryable, message)` are given.
 
-The rules of the function:
+When the work returns data, return `ok_result(data)`. For each of the four exceptions, return `error_result`: the table gives you its category and its retry flag, and the message is the text of the exception, `str(error)`.
 
-1. Call `work()` one time. When it returns data, return `ok_result(data)`. An empty list is data too.
-2. `ServiceTimeout` is the category `"transient"`. It is the only kind that is retryable.
-3. `InvalidInput` is the category `"validation"`, `PolicyViolation` is `"business"`, and `PermissionMissing` is `"permission"`. None of them is retryable.
-4. The message of an error is the text of its exception: `str(error)`.
-5. Catch no other exception.
+Before you write code, decide three things:
+
+- What does the agent need to read when the list is empty?
+- Who decides about a second try after a failure, this function or the agent?
+- What should happen with an exception that is none of the four?
 
 How this exercise differs from the code of the lecture: in the lecture the tools of the agent compose their messages themselves, a business error also carries a text for the customer, and a second timeout in a row is no longer retryable. Here the message is the text of the exception, and a timeout is always retryable, so that the exercise stays short.
 
@@ -63,10 +63,19 @@ The empty list is returned as data. If the function reported it as an error, the
 
 The exam guide names these fields `errorCategory` and `isRetryable`, and it names the flag of a failed tool call `isError`. A Python tool of the Claude Agent SDK writes this flag as `is_error`.
 
-## Check it here
+## Check your own answer here
+
+Write your answer into `exercise.py` in this folder. Then run the evaluation file:
 
 ```text
-python -m pytest tests/exercises/test_ce05.py -q
+cd exercises/ce05_four_kinds_of_failure
+python -m unittest evaluate
 ```
 
-The test runs the evaluation file against the solution, which must pass. It runs it against the file of the student, which must fail, and against eight wrong solutions, which must fail too: an empty list reported as an error, one category for every failure, every error retryable, a timeout reported as an empty list, one text for every failure, every exception caught, the work tried twice, and a policy rule reported as a validation error.
+You should see `Ran 10 tests` and `OK`. A test that fails shows one sentence that says what to change. To go back to the root of the repository: `cd ../..`.
+
+The tests of the repository check something else: that our solution passes, and that the unsolved file fails. So `python -m pytest tests/exercises -q` fails after you have solved the exercise in this folder. That is no fault of your answer.
+
+## What the tests of the repository prove
+
+`tests/exercises/test_ce05.py` runs the evaluation file against the solution, which must pass. It runs it against the file of the student, which must fail, and against eight wrong solutions, which must fail too: an empty list reported as an error, one category for every failure, every error retryable, a timeout reported as an empty list, one text for every failure, every exception caught, the work tried twice, and a policy rule reported as a validation error.

@@ -44,13 +44,15 @@ def fields(result):
 
 
 class Evaluate(TestCase):
+    longMessage = False  # a failed test shows only its message
+
     def run_tool(self, work):
         try:
             result = tool_result(work)
         except Exception as error:
             self.fail(
                 "Your function raised " + type(error).__name__ + ": "
-                + str(error) + ". A tool that fails still answers: "
+                + str(error) + "\nA tool that fails still answers: "
                 "catch each of the four exceptions of this file, and "
                 "return error_result(category, retryable, message)."
             )
@@ -123,13 +125,20 @@ class Evaluate(TestCase):
     def test_each_error_keeps_its_own_message(self):
         for kind, text, category, retryable in FOUR_KINDS:
             result = self.run_tool(Work(error=kind(text)))
-            self.assertEqual(
-                result,
-                error_result(category, retryable, text),
+            self.assertIn(
+                json.dumps(text),
+                result["content"][0]["text"],
                 "Use the text of the exception as the message: "
                 "str(error). One text for every failure, such as "
                 '"Operation failed", gives the agent nothing to '
                 "choose a recovery from.",
+            )
+            self.assertEqual(
+                result,
+                error_result(category, retryable, text),
+                "For " + kind.__name__ + ", return error_result with "
+                "the category and the retry flag of the table, and "
+                "with the text of the exception.",
             )
 
     def test_the_work_runs_exactly_once(self):

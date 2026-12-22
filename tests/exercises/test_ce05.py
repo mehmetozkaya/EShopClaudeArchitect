@@ -16,7 +16,7 @@ FOLDER = (
     / "ce05_four_kinds_of_failure"
 )
 EVALUATE_MODULE = "ce05_evaluate"
-TODO = "    # TODO 1:"
+TODO = "    # TODO:"
 TRY = "    try:\n        return ok_result(work())\n"
 
 

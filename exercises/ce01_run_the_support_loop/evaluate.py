@@ -58,7 +58,20 @@ def run(responses):
     return script, history
 
 
+RESULT_BLOCK = (
+    'Each tool_result block has three keys: "type" is "tool_result", '
+    '"tool_use_id" is the id of the tool_use block, and "content" is '
+    "the text that run_tool returned."
+)
+LAST_RESPONSE = (
+    "The last response is missing in the history. Add every response "
+    "to the history before you look at its stop reason."
+)
+
+
 class Evaluate(TestCase):
+    longMessage = False  # a failed test shows only its message
+
     def test_goes_on_while_the_stop_reason_is_tool_use(self):
         script, _ = run(standard_responses())
         self.assertEqual(
@@ -69,10 +82,13 @@ class Evaluate(TestCase):
         )
 
     def test_stops_on_end_turn(self):
-        message = "The loop must stop when the stop reason is end_turn."
         script, history = run([response("end_turn", text("Hello."))])
-        self.assertEqual(len(script.calls), 1, message)
-        self.assertEqual(len(history), 2, message)
+        self.assertEqual(
+            len(script.calls),
+            1,
+            "The loop must stop when the stop reason is end_turn.",
+        )
+        self.assertEqual(len(history), 2, LAST_RESPONSE)
 
     def test_text_does_not_end_the_loop(self):
         _, history = run(standard_responses())
@@ -99,8 +115,8 @@ class Evaluate(TestCase):
 
     def test_adds_one_tool_result_for_each_tool_use(self):
         message = (
-            "Add one tool_result block for each tool_use block, "
-            "with its id, in one user message."
+            "Add one tool_result block for each tool_use block, in the "
+            "order of the calls, and all of them in one user message."
         )
         customer_input = {"email": EMAIL}
         order_input = {"order_id": 5001}
@@ -130,13 +146,23 @@ class Evaluate(TestCase):
                 },
             ],
         }
-        self.assertEqual(history[2], expected, message)
+        self.assertEqual(history[2].get("role"), "user", message)
+        blocks = history[2].get("content")
+        self.assertIsInstance(blocks, list, message)
+        self.assertEqual(len(blocks), 2, message)
+        self.assertEqual(history[2], expected, RESULT_BLOCK)
 
     def test_the_model_sees_the_tool_result(self):
-        message = "Send the history with the tool results in the next call."
+        message = (
+            "The next call must hold the result of the tool: send the "
+            "whole history, and its last message is the user message "
+            "with the tool_result block."
+        )
         script, _ = run(standard_responses())
         self.assertGreaterEqual(len(script.calls), 2, message)
         last = script.calls[1][-1]
+        self.assertEqual(last.get("role"), "user", message)
+        self.assertIsInstance(last.get("content"), list, message)
         expected = {
             "role": "user",
             "content": [
@@ -147,7 +173,7 @@ class Evaluate(TestCase):
                 }
             ],
         }
-        self.assertEqual(last, expected, message)
+        self.assertEqual(last, expected, RESULT_BLOCK)
 
     def test_returns_the_full_history(self):
         _, history = run(standard_responses())
@@ -160,7 +186,10 @@ class Evaluate(TestCase):
 
     def test_another_stop_reason_ends_the_loop(self):
         script, _ = run(
-            [response("max_tokens", text("Your order 5001 was"))]
+            [
+                response("max_tokens", text("Your order 5001 was")),
+                response("end_turn", text("A second call.")),
+            ]
         )
         self.assertEqual(
             len(script.calls),
@@ -175,7 +204,12 @@ class Evaluate(TestCase):
             "content holds a tool call: the call can be cut off."
         )
         script, history = run(
-            [response("max_tokens", tool_use("toolu_x", "lookup_order", {}))]
+            [
+                response(
+                    "max_tokens", tool_use("toolu_x", "lookup_order", {})
+                ),
+                response("end_turn", text("A second call.")),
+            ]
         )
         self.assertEqual(len(script.calls), 1, message)
-        self.assertEqual(len(history), 2, message)
+        self.assertEqual(len(history), 2, LAST_RESPONSE)

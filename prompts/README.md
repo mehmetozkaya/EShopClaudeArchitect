@@ -24,5 +24,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `18_s09-ci-review.md` | `s09-ci-review` | Section 9: the review job of the team in `team-setup/`, its helper and its schema, three kept scripted runs and two kept live runs, with their tests |
 | `19_ce06-second-review-run.md` | none | The coding exercise CE06, The second review run: the file of the student, the solution and the evaluation file |
 | `20_lab2-team-setup.md` | `lab2-team-setup` | Lab 2: five written steps, the small shop of step 5, the script of its live runs, four kept live runs and their tests |
+| `21_main-exercises.md` | none | On `main`: the five coding exercises leave the decision to the student, and every message of a failed test fits its fault |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

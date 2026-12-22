@@ -42,12 +42,21 @@ No model is called. The tests feed prepared responses.
 
 **Hint 4:** Write `response["stop_reason"]`, not `response.stop_reason`. In this exercise a response is a plain dictionary.
 
-**Solution explanation:** The loop reads one field, `stop_reason`. While it is `tool_use`, the loop adds two messages to the history and calls the model again: the content of the assistant, and one user message with a tool result for each tool call. Any other stop reason ends the loop. The text of a response never decides: the first response of the tests holds text and a tool call together.
+**Solution explanation:** The loop reads one field, `stop_reason`. While it is `tool_use`, the loop adds two messages to the history and calls the model again: the content of the assistant, and one user message with a tool result for each tool call. Any other stop reason ends the loop. The text of a response never decides: the first response of the tests holds text and a tool call together. In a real system this loop also has a safety limit, as in the lecture: `while True` alone can run, and cost money, without end.
 
-## Check it here
+## Check your own answer here
+
+Write your answer into `exercise.py` in this folder. Then run the evaluation file:
 
 ```text
-python -m pytest tests/exercises -q
+cd exercises/ce01_run_the_support_loop
+python -m unittest evaluate
 ```
 
-The tests run the evaluation file against the solution, which must pass all nine tests, and against the file of the student, which must fail.
+You should see `Ran 9 tests` and `OK`. A test that fails shows one sentence that says what to change. To go back to the root of the repository: `cd ../..`.
+
+The tests of the repository check something else: that our solution passes, and that the unsolved file fails. So `python -m pytest tests/exercises -q` fails after you have solved the exercise in this folder. That is no fault of your answer.
+
+## What the tests of the repository prove
+
+`tests/exercises/test_ce01.py` runs the evaluation file against the solution, which must pass all nine tests. It runs it against the file of the student, which must fail, and against five wrong loops, which must fail too, each with the message that explains its fault: a loop that goes on until `end_turn`, a loop that ends at the first text, a loop that sends one message for each tool result, a result block with a wrong key, and a loop that does not add the last response.

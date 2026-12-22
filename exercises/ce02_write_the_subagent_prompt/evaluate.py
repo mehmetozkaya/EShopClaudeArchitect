@@ -25,6 +25,8 @@ def many_findings(count):
 
 
 class Evaluate(TestCase):
+    longMessage = False  # a failed test shows only its message
+
     def build(self, objective=OBJECTIVE, findings=None):
         if findings is None:
             findings = FINDINGS

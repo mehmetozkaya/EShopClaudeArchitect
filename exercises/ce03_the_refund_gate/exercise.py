@@ -44,11 +44,6 @@ def refund_gate(hook_input, verified_customers):
     Return deny(reason) to block the call. Return {} to make no
     decision: then the call goes on.
     """
-    # TODO 1: this hook decides only calls of the tool REFUND_TOOL.
-    #         For every other tool, return {}.
-    # TODO 2: when the session of this call has no verified
-    #         customer, block the call with the reason NOT_VERIFIED.
-    # TODO 3: when the amount is above REFUND_LIMIT_USD, block the
-    #         call with the reason ABOVE_LIMIT.
-    # TODO 4: in every other case, return {}.
+    # TODO: decide the call. Which tool, which check first, and what
+    #       comes back when no rule is broken?
     return {}

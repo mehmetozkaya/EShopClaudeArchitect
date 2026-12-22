@@ -25,6 +25,8 @@ def refund_call(amount, session_id="session-1"):
 
 
 class Evaluate(TestCase):
+    longMessage = False  # a failed test shows only its message
+
     def decide(self, hook_input, verified):
         try:
             output = refund_gate(
@@ -52,8 +54,8 @@ class Evaluate(TestCase):
             self.decide(refund_call(78.90), {}),
             deny(NOT_VERIFIED),
             "No customer is verified in this session, so the refund "
-            "must be blocked: return deny(NOT_VERIFIED). A rule in the "
-            "prompt is not enough here: this code is the gate.",
+            "must be blocked: return deny(NOT_VERIFIED). The full name "
+            "of the refund tool is in REFUND_TOOL: compare with it.",
         )
 
     def test_the_customer_of_another_session_does_not_count(self):
@@ -104,8 +106,9 @@ class Evaluate(TestCase):
         self.assertEqual(
             self.decide(refund_call(677.99), {}),
             deny(NOT_VERIFIED),
-            "Check the customer first. While nobody is verified, the "
-            "reason is NOT_VERIFIED, whatever the amount is.",
+            "Check the customer first: the handoff to a person needs "
+            "the ID of a verified customer. While nobody is verified, "
+            "the reason is NOT_VERIFIED, whatever the amount is.",
         )
 
     def test_other_tools_are_never_blocked(self):

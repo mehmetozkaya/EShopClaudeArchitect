@@ -56,12 +56,7 @@ def tool_result(work):
     error_result(category, retryable, message) for each of the four
     exceptions, with the text of the exception as the message.
     """
-    # TODO 1: call work() one time. When it returns data, return
-    #         ok_result(data). An empty list is data too.
-    # TODO 2: ServiceTimeout is the category "transient". It is the
-    #         only kind that is retryable.
-    # TODO 3: InvalidInput is the category "validation".
-    # TODO 4: PolicyViolation is the category "business".
-    # TODO 5: PermissionMissing is the category "permission".
-    # TODO 6: catch no other exception: it has none of these kinds.
+    # TODO: run the work, and turn what happens into the result for the
+    #       agent. Which category does each exception have, and which
+    #       one can work when the agent tries the same call again?
     return ok_result(work())

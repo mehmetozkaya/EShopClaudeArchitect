@@ -46,10 +46,19 @@ The prompt string is the only thing that passes from the coordinator to a subage
 
 Each finding keeps its content, the claim and the excerpt, apart from its metadata, the document, the section and the date. The report writer can then name the source of every fact, and a reader can check it. When the source is mixed into the text of a claim, or left out, the attribution is lost at this handover, and no later step can bring it back.
 
-## Check it here
+## Check your own answer here
+
+Write your answer into `exercise.py` in this folder. Then run the evaluation file:
 
 ```text
-python -m pytest tests/exercises/test_ce02.py -q
+cd exercises/ce02_write_the_subagent_prompt
+python -m unittest evaluate
 ```
 
-The test runs the evaluation file against the solution, which must pass. It runs it against the file of the student, which must fail, and against three wrong solutions, which must fail too: findings without a source, findings with the source beside the claim, and a list that is cut after three findings.
+You should see `Ran 10 tests` and `OK`. A test that fails shows one sentence that says what to change. To go back to the root of the repository: `cd ../..`.
+
+The tests of the repository check something else: that our solution passes, and that the unsolved file fails. So `python -m pytest tests/exercises -q` fails after you have solved the exercise in this folder. That is no fault of your answer.
+
+## What the tests of the repository prove
+
+`tests/exercises/test_ce02.py` runs the evaluation file against the solution, which must pass. It runs it against the file of the student, which must fail, and against three wrong solutions, which must fail too: findings without a source, findings with the source beside the claim, and a list that is cut after three findings.
