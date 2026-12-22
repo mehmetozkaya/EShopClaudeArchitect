@@ -22,5 +22,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `16_s08-skill.md` | `s08-skill` | Section 8: the skill `service-map` and the command `service-summary` in `team-setup/.claude/`, a check of them, and two kept scripted runs with their tests |
 | `17_s08-path-rules.md` | `s08-path-rules` | Section 8: two rule files with `paths` in `team-setup/.claude/rules/`, the files that they match, and two kept scripted runs with their tests |
 | `18_s09-ci-review.md` | `s09-ci-review` | Section 9: the review job of the team in `team-setup/`, its helper and its schema, three kept scripted runs and two kept live runs, with their tests |
+| `19_ce06-second-review-run.md` | none | The coding exercise CE06, The second review run: the file of the student, the solution and the evaluation file |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."
