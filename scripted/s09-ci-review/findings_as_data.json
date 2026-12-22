@@ -1,0 +1,194 @@
+{
+  "kind": "scripted run",
+  "date": "2026-12-22T06:25:22Z",
+  "command": "python -m eshopclaude.s09_ci_review.scripted_run",
+  "system": "Windows",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "name": "findings_as_data",
+  "watch": "The script answers with the tool of the schema twice. Its first finding has no status, so it breaks the schema. Its second finding is complete.",
+  "job": "git diff main...HEAD | claude -p <prompt> --output-format json --json-schema <schema> --append-system-prompt-file REVIEW.md --tools \"Read,Grep,Glob\" --strict-mcp-config --max-turns 10 --max-budget-usd 2.00",
+  "prompt": "Review this pull request. Its diff is on standard input. Report each problem that the change brings in as one finding: the file, the line in the new version of the file, the severity, the issue and a suggested fix. Every finding has the status new.",
+  "script": [
+    {
+      "type": "tool_use",
+      "name": "StructuredOutput",
+      "input": {
+        "findings": [
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 13,
+            "severity": "important",
+            "issue": "The refund is not checked against the amount that was paid.",
+            "suggested_fix": "Return an error when the refund exceeds the payment."
+          }
+        ]
+      }
+    },
+    {
+      "type": "tool_use",
+      "name": "StructuredOutput",
+      "input": {
+        "findings": [
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 13,
+            "severity": "important",
+            "issue": "The refund is not checked against the amount that was paid.",
+            "suggested_fix": "Return an error when the refund exceeds the payment.",
+            "status": "new"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "done"
+    }
+  ],
+  "requests": [
+    {
+      "tools": [
+        "Glob",
+        "Grep",
+        "Read",
+        "DeferredToolPlaceholder",
+        "StructuredOutput"
+      ],
+      "schema_tool_matches": true,
+      "has_review": true,
+      "has_team": true,
+      "errors": []
+    },
+    {
+      "tools": [
+        "Glob",
+        "Grep",
+        "Read",
+        "DeferredToolPlaceholder",
+        "StructuredOutput"
+      ],
+      "schema_tool_matches": true,
+      "has_review": true,
+      "has_team": true,
+      "errors": [
+        "Output does not match required schema: /findings/0: must have required property 'status'"
+      ]
+    }
+  ],
+  "exit_code": 0,
+  "result": {
+    "duration_api_ms": 40,
+    "stop_reason": "tool_use",
+    "session_id": "de76ac33-8dcf-47de-a95f-8d5ef27f3b1d",
+    "total_cost_usd": 4.7999999999999994e-05,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 2,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 4.7999999999999994e-05,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"findings\":[{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":13,\"severity\":\"important\",\"issue\":\"The refund is not checked against the amount that was paid.\",\"suggested_fix\":\"Return an error when the refund exceeds the payment.\",\"status\":\"new\"}]}",
+    "structured_output": {
+      "findings": [
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 13,
+          "severity": "important",
+          "issue": "The refund is not checked against the amount that was paid.",
+          "suggested_fix": "Return an error when the refund exceeds the payment.",
+          "status": "new"
+        }
+      ]
+    },
+    "ttft_ms": 145,
+    "type": "result",
+    "duration_ms": 195,
+    "uuid": "117d8df7-d27d-4d18-be07-a7882d5f860b",
+    "ttft_stream_ms": 144,
+    "time_to_request_ms": 125,
+    "first_content_frame_ms": 144,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "stderr": "",
+  "checks": {
+    "the request holds a tool that writes or runs a command": false,
+    "the request holds an MCP tool": false,
+    "the request holds the tool of the schema": true,
+    "REVIEW.md reached the model": true,
+    "the CLAUDE.md of the team reached the model": true,
+    "the first finding broke the schema, and came back as an error": true,
+    "the result holds structured_output": true,
+    "the findings follow the schema of the repository": true,
+    "the run failed": false
+  }
+}

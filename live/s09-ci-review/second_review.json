@@ -1,0 +1,394 @@
+{
+  "kind": "live run",
+  "date": "2026-12-22T06:29:45Z",
+  "command": "python -m eshopclaude.s09_ci_review.live_run",
+  "system": "Windows",
+  "python": "3.14.11",
+  "sdk": "0.2.200",
+  "claude_code": "2.1.353",
+  "model": "claude-opus-5-5",
+  "name": "second_review",
+  "commit": "Check the refund against the payment",
+  "diff": "diff --git a/services/ordering/tools/refund_tool.py b/services/ordering/tools/refund_tool.py\nindex 673361b..1221eb8 100644\n--- a/services/ordering/tools/refund_tool.py\n+++ b/services/ordering/tools/refund_tool.py\n@@ -1,3 +1,22 @@\n-\"\"\"A stand-in for one tool of the Ordering agent.\"\"\"\n+\"\"\"A tool of the Ordering agent: refund an order.\"\"\"\n+\n+import logging\n \n DESCRIPTION = \"Refunds an order, up to the amount that was paid.\"\n+log = logging.getLogger(\"ordering.refunds\")\n+\n+\n+def refund(order: dict, amount: float) -> dict:\n+    \"\"\"Refund an amount of a delivered order to the customer.\"\"\"\n+    if order[\"status\"] != \"delivered\":\n+        return {\"error\": \"refund failed\"}\n+    if order.get(\"refunded\", 0.0) + amount > order[\"paid\"]:\n+        return {\"error\": \"refund failed\"}\n+    order[\"refunded\"] = round(order.get(\"refunded\", 0.0) + amount, 2)\n+    log.info(\n+        \"refund of %.2f for order %s to %s\",\n+        amount,\n+        order[\"id\"],\n+        order[\"customerEmail\"],\n+    )\n+    return {\"orderId\": order[\"id\"], \"refunded\": order[\"refunded\"]}\n",
+  "job": "git diff main...HEAD | claude -p <prompt> --output-format json --json-schema <schema> --append-system-prompt-file REVIEW.md --tools \"Read,Grep,Glob\" --strict-mcp-config --max-turns 10 --max-budget-usd 2.00",
+  "posted": [
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 13,
+      "severity": "important",
+      "status": "new",
+      "issue": "The refund is never checked against the amount that was paid. `refunded` grows by any `amount`, so one large call or several calls can refund more than the customer paid. This breaks docs/standards/payments.md (\"A refund never exceeds the amount that the customer paid\") and the tool's own DESCRIPTION. Zero and negative amounts are also accepted, and a negative amount lowers `refunded`.",
+      "suggested_fix": "Before you update the order, reject `amount <= 0` and reject `already_refunded + amount > order paid amount` (for example `order[\"total\"]` or the captured payment amount). Return a structured error in both cases and leave `refunded` unchanged."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 12,
+      "severity": "important",
+      "status": "new",
+      "issue": "The error answer is the bare string `{\"error\": \"refund failed\"}`. It has no status code and no `title` or `detail`, which .claude/rules/api-conventions.md requires. The caller (the agent or the storefront) can't tell why the refund failed or what to do about it.",
+      "suggested_fix": "Return a structured error, for example `{\"status\": 409, \"title\": \"Order not refundable\", \"detail\": f\"Order {order['id']} has status {order['status']}; only delivered orders can be refunded.\"}`. Use the same shape for the over-refund and invalid-amount errors."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "status": "new",
+      "issue": "Money is handled as `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). docs/standards/payments.md says an amount is a decimal with two places. Float addition and `round` can drift by a cent, and that can let a refund slip past the paid-amount cap.",
+      "suggested_fix": "Use `decimal.Decimal` for `amount` and `refunded`, and quantize to `Decimal(\"0.01\")` with an explicit rounding mode. Convert inputs with `Decimal(str(value))`."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "status": "new",
+      "issue": "The refund call takes no idempotency key. If the agent or the network retries the call, the same refund is added a second time. docs/standards/payments.md requires every payment call to carry an idempotency key so that a retry cannot pay twice.",
+      "suggested_fix": "Add an `idempotency_key: str` parameter. Record the keys already processed for the order (for example `order[\"refund_keys\"]`). When a key repeats, return the earlier result and don't apply the refund again."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "nit",
+      "status": "new",
+      "issue": "The new refund logic has no tests. There is no test for the paid-amount cap, for a non-delivered order, or for retries, and services/ordering/tests only has the stand-in test.",
+      "suggested_fix": "Add tests with clear names that use the service's sample data, such as `test_a_refund_never_exceeds_the_payment`, `test_an_undelivered_order_cannot_be_refunded` and `test_a_retried_refund_is_applied_once`. Run them before you merge."
+    }
+  ],
+  "earlier": [
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 13,
+      "severity": "important",
+      "status": "new",
+      "issue": "The refund is never checked against the amount that was paid. `refunded` grows by any `amount`, so one large call or several calls can refund more than the customer paid. This breaks docs/standards/payments.md (\"A refund never exceeds the amount that the customer paid\") and the tool's own DESCRIPTION. Zero and negative amounts are also accepted, and a negative amount lowers `refunded`.",
+      "suggested_fix": "Before you update the order, reject `amount <= 0` and reject `already_refunded + amount > order paid amount` (for example `order[\"total\"]` or the captured payment amount). Return a structured error in both cases and leave `refunded` unchanged."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 12,
+      "severity": "important",
+      "status": "new",
+      "issue": "The error answer is the bare string `{\"error\": \"refund failed\"}`. It has no status code and no `title` or `detail`, which .claude/rules/api-conventions.md requires. The caller (the agent or the storefront) can't tell why the refund failed or what to do about it.",
+      "suggested_fix": "Return a structured error, for example `{\"status\": 409, \"title\": \"Order not refundable\", \"detail\": f\"Order {order['id']} has status {order['status']}; only delivered orders can be refunded.\"}`. Use the same shape for the over-refund and invalid-amount errors."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "status": "new",
+      "issue": "Money is handled as `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). docs/standards/payments.md says an amount is a decimal with two places. Float addition and `round` can drift by a cent, and that can let a refund slip past the paid-amount cap.",
+      "suggested_fix": "Use `decimal.Decimal` for `amount` and `refunded`, and quantize to `Decimal(\"0.01\")` with an explicit rounding mode. Convert inputs with `Decimal(str(value))`."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "status": "new",
+      "issue": "The refund call takes no idempotency key. If the agent or the network retries the call, the same refund is added a second time. docs/standards/payments.md requires every payment call to carry an idempotency key so that a retry cannot pay twice.",
+      "suggested_fix": "Add an `idempotency_key: str` parameter. Record the keys already processed for the order (for example `order[\"refund_keys\"]`). When a key repeats, return the earlier result and don't apply the refund again."
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "nit",
+      "status": "new",
+      "issue": "The new refund logic has no tests. There is no test for the paid-amount cap, for a non-delivered order, or for retries, and services/ordering/tests only has the stand-in test.",
+      "suggested_fix": "Add tests with clear names that use the service's sample data, such as `test_a_refund_never_exceeds_the_payment`, `test_an_undelivered_order_cannot_be_refunded` and `test_a_retried_refund_is_applied_once`. Run them before you merge."
+    }
+  ],
+  "prompt": "Review this pull request again: it has new commits. Its diff is on standard input. The last review reported these findings:\n\n1. services/ordering/tools/refund_tool.py, line 13, important: The refund is never checked against the amount that was paid. `refunded` grows by any `amount`, so one large call or several calls can refund more than the customer paid. This breaks docs/standards/payments.md (\"A refund never exceeds the amount that the customer paid\") and the tool's own DESCRIPTION. Zero and negative amounts are also accepted, and a negative amount lowers `refunded`.\n2. services/ordering/tools/refund_tool.py, line 12, important: The error answer is the bare string `{\"error\": \"refund failed\"}`. It has no status code and no `title` or `detail`, which .claude/rules/api-conventions.md requires. The caller (the agent or the storefront) can't tell why the refund failed or what to do about it.\n3. services/ordering/tools/refund_tool.py, line 9, important: Money is handled as `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). docs/standards/payments.md says an amount is a decimal with two places. Float addition and `round` can drift by a cent, and that can let a refund slip past the paid-amount cap.\n4. services/ordering/tools/refund_tool.py, line 9, important: The refund call takes no idempotency key. If the agent or the network retries the call, the same refund is added a second time. docs/standards/payments.md requires every payment call to carry an idempotency key so that a retry cannot pay twice.\n5. services/ordering/tools/refund_tool.py, line 9, nit: The new refund logic has no tests. There is no test for the paid-amount cap, for a non-delivered order, or for retries, and services/ordering/tests only has the stand-in test.\n\nReport only a problem that is in the code now. A finding of the list that is still in the code gets the status still open, with its line in the new version. A problem that is not in the list gets the status new. Do not report a finding that the new commits fixed.",
+  "tool_calls": [
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\services\\ordering\\tools\\refund_tool.py"
+      }
+    },
+    {
+      "tool": "Glob",
+      "input": {
+        "pattern": "{docs/standards/**,services/ordering/**}"
+      }
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "<copy>\\services\\ordering\\tests\\test_orders.py"
+      }
+    },
+    {
+      "tool": "StructuredOutput",
+      "input": {
+        "findings": [
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 20,
+            "severity": "important",
+            "issue": "The log line writes `order[\"customerEmail\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.",
+            "suggested_fix": "Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\"refund of %s for order %s\", amount, order[\"id\"])`.",
+            "status": "new"
+          },
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 13,
+            "severity": "important",
+            "issue": "The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md).",
+            "suggested_fix": "Before the cap check, reject `amount <= 0` with a structured validation error.",
+            "status": "still open"
+          },
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 12,
+            "severity": "important",
+            "issue": "Both failure paths (lines 12 and 14) still return the bare `{\"error\": \"refund failed\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense.",
+            "suggested_fix": "Return a structured error for each case, e.g. `{\"status\": 409, \"title\": \"Order not delivered\", \"detail\": \"Only a delivered order can be refunded.\", \"errorCategory\": \"business\", \"isRetryable\": False}`, and a separate 422 'Refund exceeds payment' error for the cap.",
+            "status": "still open"
+          },
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 9,
+            "severity": "important",
+            "issue": "Money is still a `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places.",
+            "suggested_fix": "Use `decimal.Decimal` for `amount`, `refunded` and `paid`, quantize to `Decimal(\"0.01\")`, and do the cap comparison on the quantized values.",
+            "status": "still open"
+          },
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 9,
+            "severity": "important",
+            "issue": "`refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call.",
+            "suggested_fix": "Add an `idempotency_key` parameter. Store the keys already processed on the order or in the refund store, and if a key repeats, return the earlier result without refunding again.",
+            "status": "still open"
+          },
+          {
+            "file": "services/ordering/tools/refund_tool.py",
+            "line": 9,
+            "severity": "nit",
+            "issue": "There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry.",
+            "suggested_fix": "Add tests with sample data, for example `test_a_refund_never_exceeds_the_payment`, `test_a_refund_of_an_undelivered_order_fails` and `test_a_retried_refund_is_applied_once`.",
+            "status": "still open"
+          }
+        ]
+      }
+    }
+  ],
+  "exit_code": 0,
+  "result": {
+    "duration_api_ms": 16577,
+    "stop_reason": "tool_use",
+    "session_id": "e32c6187-ac6d-4534-8d93-fd25a385e538",
+    "total_cost_usd": 0.0627856,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 4099,
+      "cache_read_input_tokens": 20533,
+      "output_tokens": 1908,
+      "output_tokens_details": {
+        "thinking_tokens": 358
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4099
+      },
+      "inference_geo": "global",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 1908,
+        "cacheReadInputTokens": 20533,
+        "cacheCreationInputTokens": 4099,
+        "webSearchRequests": 0,
+        "costUSD": 0.0627856,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 358,
+        "cacheCreationEphemeral5mInputTokens": 4099,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"findings\":[{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":20,\"severity\":\"important\",\"issue\":\"The log line writes `order[\\\"customerEmail\\\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.\",\"suggested_fix\":\"Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\\\"refund of %s for order %s\\\", amount, order[\\\"id\\\"])`.\",\"status\":\"new\"},{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":13,\"severity\":\"important\",\"issue\":\"The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md).\",\"suggested_fix\":\"Before the cap check, reject `amount <= 0` with a structured validation error.\",\"status\":\"still open\"},{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":12,\"severity\":\"important\",\"issue\":\"Both failure paths (lines 12 and 14) still return the bare `{\\\"error\\\": \\\"refund failed\\\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense.\",\"suggested_fix\":\"Return a structured error for each case, e.g. `{\\\"status\\\": 409, \\\"title\\\": \\\"Order not delivered\\\", \\\"detail\\\": \\\"Only a delivered order can be refunded.\\\", \\\"errorCategory\\\": \\\"business\\\", \\\"isRetryable\\\": False}`, and a separate 422 'Refund exceeds payment' error for the cap.\",\"status\":\"still open\"},{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":9,\"severity\":\"important\",\"issue\":\"Money is still a `float` (`amount: float`, `order.get(\\\"refunded\\\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places.\",\"suggested_fix\":\"Use `decimal.Decimal` for `amount`, `refunded` and `paid`, quantize to `Decimal(\\\"0.01\\\")`, and do the cap comparison on the quantized values.\",\"status\":\"still open\"},{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":9,\"severity\":\"important\",\"issue\":\"`refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call.\",\"suggested_fix\":\"Add an `idempotency_key` parameter. Store the keys already processed on the order or in the refund store, and if a key repeats, return the earlier result without refunding again.\",\"status\":\"still open\"},{\"file\":\"services/ordering/tools/refund_tool.py\",\"line\":9,\"severity\":\"nit\",\"issue\":\"There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry.\",\"suggested_fix\":\"Add tests with sample data, for example `test_a_refund_never_exceeds_the_payment`, `test_a_refund_of_an_undelivered_order_fails` and `test_a_retried_refund_is_applied_once`.\",\"status\":\"still open\"}]}",
+    "structured_output": {
+      "findings": [
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 20,
+          "severity": "important",
+          "issue": "The log line writes `order[\"customerEmail\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.",
+          "suggested_fix": "Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\"refund of %s for order %s\", amount, order[\"id\"])`.",
+          "status": "new"
+        },
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 13,
+          "severity": "important",
+          "issue": "The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md).",
+          "suggested_fix": "Before the cap check, reject `amount <= 0` with a structured validation error.",
+          "status": "still open"
+        },
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 12,
+          "severity": "important",
+          "issue": "Both failure paths (lines 12 and 14) still return the bare `{\"error\": \"refund failed\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense.",
+          "suggested_fix": "Return a structured error for each case, e.g. `{\"status\": 409, \"title\": \"Order not delivered\", \"detail\": \"Only a delivered order can be refunded.\", \"errorCategory\": \"business\", \"isRetryable\": False}`, and a separate 422 'Refund exceeds payment' error for the cap.",
+          "status": "still open"
+        },
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 9,
+          "severity": "important",
+          "issue": "Money is still a `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places.",
+          "suggested_fix": "Use `decimal.Decimal` for `amount`, `refunded` and `paid`, quantize to `Decimal(\"0.01\")`, and do the cap comparison on the quantized values.",
+          "status": "still open"
+        },
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 9,
+          "severity": "important",
+          "issue": "`refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call.",
+          "suggested_fix": "Add an `idempotency_key` parameter. Store the keys already processed on the order or in the refund store, and if a key repeats, return the earlier result without refunding again.",
+          "status": "still open"
+        },
+        {
+          "file": "services/ordering/tools/refund_tool.py",
+          "line": 9,
+          "severity": "nit",
+          "issue": "There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry.",
+          "suggested_fix": "Add tests with sample data, for example `test_a_refund_never_exceeds_the_payment`, `test_a_refund_of_an_undelivered_order_fails` and `test_a_retried_refund_is_applied_once`.",
+          "status": "still open"
+        }
+      ]
+    },
+    "ttft_ms": 1727,
+    "type": "result",
+    "duration_ms": 16728,
+    "uuid": "47238095-c410-47f1-b480-c3742cb197b5",
+    "ttft_stream_ms": 762,
+    "time_to_request_ms": 72,
+    "first_content_frame_ms": 762,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "stdout": "",
+  "stderr": "",
+  "findings": [
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 20,
+      "severity": "important",
+      "issue": "The log line writes `order[\"customerEmail\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.",
+      "suggested_fix": "Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\"refund of %s for order %s\", amount, order[\"id\"])`.",
+      "status": "new"
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 13,
+      "severity": "important",
+      "issue": "The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md).",
+      "suggested_fix": "Before the cap check, reject `amount <= 0` with a structured validation error.",
+      "status": "still open"
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 12,
+      "severity": "important",
+      "issue": "Both failure paths (lines 12 and 14) still return the bare `{\"error\": \"refund failed\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense.",
+      "suggested_fix": "Return a structured error for each case, e.g. `{\"status\": 409, \"title\": \"Order not delivered\", \"detail\": \"Only a delivered order can be refunded.\", \"errorCategory\": \"business\", \"isRetryable\": False}`, and a separate 422 'Refund exceeds payment' error for the cap.",
+      "status": "still open"
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "issue": "Money is still a `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places.",
+      "suggested_fix": "Use `decimal.Decimal` for `amount`, `refunded` and `paid`, quantize to `Decimal(\"0.01\")`, and do the cap comparison on the quantized values.",
+      "status": "still open"
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "important",
+      "issue": "`refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call.",
+      "suggested_fix": "Add an `idempotency_key` parameter. Store the keys already processed on the order or in the refund store, and if a key repeats, return the earlier result without refunding again.",
+      "status": "still open"
+    },
+    {
+      "file": "services/ordering/tools/refund_tool.py",
+      "line": 9,
+      "severity": "nit",
+      "issue": "There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry.",
+      "suggested_fix": "Add tests with sample data, for example `test_a_refund_never_exceeds_the_payment`, `test_a_refund_of_an_undelivered_order_fails` and `test_a_retried_refund_is_applied_once`.",
+      "status": "still open"
+    }
+  ],
+  "payload": {
+    "event": "COMMENT",
+    "body": "Claude review: 6 finding(s), 1 new on the lines of the diff.\n- **important** (still open): services/ordering/tools/refund_tool.py, line 13: The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md). <!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 13, \"severity\": \"important\", \"issue\": \"The new commit added the check against the paid amount, but the amount itself is still not validated. A zero amount is accepted, and a negative amount passes the cap check and lowers `refunded`. That frees up room for later refunds, so the total refunded can still go above what the customer paid (docs/standards/payments.md).\", \"suggested_fix\": \"Before the cap check, reject `amount <= 0` with a structured validation error.\", \"status\": \"still open\"} -->\n- **important** (still open): services/ordering/tools/refund_tool.py, line 12: Both failure paths (lines 12 and 14) still return the bare `{\"error\": \"refund failed\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense. <!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 12, \"severity\": \"important\", \"issue\": \"Both failure paths (lines 12 and 14) still return the bare `{\\\"error\\\": \\\"refund failed\\\"}`. There is no status code and no `title`/`detail` (.claude/rules/api-conventions.md), and no `errorCategory`/`isRetryable` (.claude/rules/ordering-tools.md). The agent can't tell a non-delivered order apart from a refund over the cap, and it can't tell whether a retry makes sense.\", \"suggested_fix\": \"Return a structured error for each case, e.g. `{\\\"status\\\": 409, \\\"title\\\": \\\"Order not delivered\\\", \\\"detail\\\": \\\"Only a delivered order can be refunded.\\\", \\\"errorCategory\\\": \\\"business\\\", \\\"isRetryable\\\": False}`, and a separate 422 'Refund exceeds payment' error for the cap.\", \"status\": \"still open\"} -->\n- **important** (still open): services/ordering/tools/refund_tool.py, line 9: Money is still a `float` (`amount: float`, `order.get(\"refunded\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places. <!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 9, \"severity\": \"important\", \"issue\": \"Money is still a `float` (`amount: float`, `order.get(\\\"refunded\\\", 0.0)`, `round(..., 2)`). The new cap check on line 13 compares a float sum without rounding, so it can drift by a cent and accept or reject a refund at the boundary. docs/standards/payments.md requires a decimal with two places.\", \"suggested_fix\": \"Use `decimal.Decimal` for `amount`, `refunded` and `paid`, quantize to `Decimal(\\\"0.01\\\")`, and do the cap comparison on the quantized values.\", \"status\": \"still open\"} -->\n- **important** (still open): services/ordering/tools/refund_tool.py, line 9: `refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call. <!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 9, \"severity\": \"important\", \"issue\": \"`refund` still takes no idempotency key. If the call is retried, the same refund is added again, up to the cap. docs/standards/payments.md requires an idempotency key on every payment call.\", \"suggested_fix\": \"Add an `idempotency_key` parameter. Store the keys already processed on the order or in the refund store, and if a key repeats, return the earlier result without refunding again.\", \"status\": \"still open\"} -->\n- **nit** (still open): services/ordering/tools/refund_tool.py, line 9: There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry. <!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 9, \"severity\": \"nit\", \"issue\": \"There are still no tests for the refund logic. services/ordering/tests only has the stand-in test, so nothing covers the cap, a non-delivered order, a negative amount or a retry.\", \"suggested_fix\": \"Add tests with sample data, for example `test_a_refund_never_exceeds_the_payment`, `test_a_refund_of_an_undelivered_order_fails` and `test_a_retried_refund_is_applied_once`.\", \"status\": \"still open\"} -->\n<!-- claude-review: -->",
+    "comments": [
+      {
+        "path": "services/ordering/tools/refund_tool.py",
+        "line": 20,
+        "side": "RIGHT",
+        "body": "**important** (new): The log line writes `order[\"customerEmail\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.\n\nSuggested fix: Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\"refund of %s for order %s\", amount, order[\"id\"])`.\n\n<!-- claude-review-finding: {\"file\": \"services/ordering/tools/refund_tool.py\", \"line\": 20, \"severity\": \"important\", \"issue\": \"The log line writes `order[\\\"customerEmail\\\"]`, so the customer's email address ends up in the logs. A log line must not contain an email address, a customer name or a token.\", \"suggested_fix\": \"Remove the email from the log call and log only the order id and the amount, e.g. `log.info(\\\"refund of %s for order %s\\\", amount, order[\\\"id\\\"])`.\", \"status\": \"new\"} -->"
+      }
+    ]
+  },
+  "checks": {
+    "the run ended with structured output": true,
+    "the run stayed inside its limits": true,
+    "the findings follow the schema of the repository": true,
+    "findings": 6,
+    "every finding names the changed file": true,
+    "inline comments, each on a line of the diff": 1,
+    "a finding that is still open is posted again as a comment": false,
+    "the review gave back every finding of the first run": true,
+    "a finding of the comment of a person came back": false,
+    "the prompt holds every finding of the first run": true,
+    "findings with the status still open": 5,
+    "findings with the status new": 1
+  }
+}

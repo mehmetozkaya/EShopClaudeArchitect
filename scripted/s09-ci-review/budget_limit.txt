@@ -1,0 +1,19 @@
+Scripted run of 2026-12-22T06:25:25Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s09_ci_review.scripted_run
+Run: budget_limit
+Watch: The script reads the changed file again and again. The stand-in reports 400000 input tokens for each answer, so the cost of the run grows fast.
+Folder of the run: a copy of team-setup as a git repository, with the first commit of the pull request on a branch
+The command of the job: git diff main...HEAD | claude -p <prompt> --output-format json --json-schema <schema> --append-system-prompt-file REVIEW.md --tools "Read,Grep,Glob" --strict-mcp-config --max-turns 10 --max-budget-usd 2.00
+Prompt: Review this pull request. Its diff is on standard input. Report each problem that the change brings in as one finding: the file, the line in the new version of the file, the severity, the issue and a suggested fix. Every finding has the status new.
+Script, tool call: Read {"file_path": "services/ordering/tools/refund_tool.py"}
+Script, tool call: Read {"file_path": "services/ordering/tools/refund_tool.py"}
+Script: the same tool call again, 20 in all, then a text
+Claude Code, first request: the tools DeferredToolPlaceholder, Glob, Grep, Read, StructuredOutput
+Claude Code, requests to the model: 2
+Result: subtype=error_max_budget_usd, is_error=True, num_turns=2, total_cost_usd=3.20, exit code 1
+Result, errors: ['Reached maximum budget ($2)']
+Check: Claude Code stopped the run at its budget: yes
+Check: the cost of the run passed the budget: yes
+Check: the result holds structured_output: no
+Check: the run failed: yes

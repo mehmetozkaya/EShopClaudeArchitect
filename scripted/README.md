@@ -15,6 +15,7 @@ Compare:
 | `s08-team-config/` | Section 8: the instruction and settings files of a team, six runs | `python -m eshopclaude.s08_team_config.scripted_run` |
 | `s08-skill/` | Section 8: a project skill, two runs | `python -m eshopclaude.s08_skill.scripted_run` |
 | `s08-path-rules/` | Section 8: rule files with paths, two runs | `python -m eshopclaude.s08_path_rules.scripted_run` |
+| `s09-ci-review/` | Section 9: the command of the review job, three runs | `python -m eshopclaude.s09_ci_review.scripted_run` |
 
 ## How to read a kept run
 

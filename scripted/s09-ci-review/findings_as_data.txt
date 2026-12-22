@@ -1,0 +1,25 @@
+Scripted run of 2026-12-22T06:25:22Z: Claude Code 2.1.353 inside claude-agent-sdk 0.2.200
+Claude Code is real. No model is called.
+Command: python -m eshopclaude.s09_ci_review.scripted_run
+Run: findings_as_data
+Watch: The script answers with the tool of the schema twice. Its first finding has no status, so it breaks the schema. Its second finding is complete.
+Folder of the run: a copy of team-setup as a git repository, with the first commit of the pull request on a branch
+The command of the job: git diff main...HEAD | claude -p <prompt> --output-format json --json-schema <schema> --append-system-prompt-file REVIEW.md --tools "Read,Grep,Glob" --strict-mcp-config --max-turns 10 --max-budget-usd 2.00
+Prompt: Review this pull request. Its diff is on standard input. Report each problem that the change brings in as one finding: the file, the line in the new version of the file, the severity, the issue and a suggested fix. Every finding has the status new.
+Script, tool call: StructuredOutput {"findings": [{"file": "services/ordering/tools/refund_tool.py", "line": 13, "severity": "important", "issue": "The refund is not checked against the amount that was paid.", "suggested_fix": "Return an error when the refund exceeds the payment."}]}
+Script, tool call: StructuredOutput {"findings": [{"file": "services/ordering/tools/refund_tool.py", "line": 13, "severity": "important", "issue": "The refund is not checked against the amount that was paid.", "suggested_fix": "Return an error when the refund exceeds the payment.", "status": "new"}]}
+Script, text: done
+Claude Code, first request: the tools DeferredToolPlaceholder, Glob, Grep, Read, StructuredOutput
+Claude Code, request 2, error result: Output does not match required schema: /findings/0: must have required property 'status'
+Claude Code, requests to the model: 2
+Result: subtype=success, is_error=False, num_turns=3, total_cost_usd=0.00, exit code 0
+Result, structured_output: {"findings": [{"file": "services/ordering/tools/refund_tool.py", "line": 13, "severity": "important", "issue": "The refund is not checked against the amount that was paid.", "suggested_fix": "Return an error when the refund exceeds the payment.", "status": "new"}]}
+Check: the request holds a tool that writes or runs a command: no
+Check: the request holds an MCP tool: no
+Check: the request holds the tool of the schema: yes
+Check: REVIEW.md reached the model: yes
+Check: the CLAUDE.md of the team reached the model: yes
+Check: the first finding broke the schema, and came back as an error: yes
+Check: the result holds structured_output: yes
+Check: the findings follow the schema of the repository: yes
+Check: the run failed: no

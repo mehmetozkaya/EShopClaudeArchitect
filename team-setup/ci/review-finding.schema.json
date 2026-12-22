@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {"type": "string"},
+          "line": {"type": "integer"},
+          "severity": {"type": "string", "enum": ["important", "nit"]},
+          "issue": {"type": "string"},
+          "suggested_fix": {"type": "string"},
+          "status": {"type": "string", "enum": ["new", "still open"]}
+        },
+        "required": [
+          "file", "line", "severity", "issue", "suggested_fix", "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["findings"],
+  "additionalProperties": false
+}

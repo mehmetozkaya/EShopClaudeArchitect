@@ -1,0 +1,65 @@
+# The review job of the team: Claude Code reviews every push to a pull
+# request, headless, and posts its findings as one review.
+name: Claude review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Take the rules of the review from the base branch
+        run: |
+          for path in CLAUDE.md REVIEW.md .claude ci; do
+            rm -rf "$path"
+            git checkout "origin/${{ github.base_ref }}" -- "$path"
+          done
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@latest
+
+      - name: Read the findings of the last review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews?per_page=100" > reviews.json
+          gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments?per_page=100" > comments.json
+          python3 ci/review_job.py earlier reviews.json comments.json > earlier.json
+
+      - name: Review the pull request
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" > pr.diff
+          test -s pr.diff || { echo "The diff is empty: nothing to review."; exit 1; }
+          python3 ci/review_job.py prompt earlier.json > prompt.txt
+          claude -p "$(cat prompt.txt)" \
+            --output-format json \
+            --json-schema "$(cat ci/review-finding.schema.json)" \
+            --append-system-prompt-file REVIEW.md \
+            --tools "Read,Grep,Glob" \
+            --strict-mcp-config \
+            --max-turns 10 \
+            --max-budget-usd 2.00 \
+            < pr.diff > review.json
+
+      - name: Post the review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 ci/review_job.py payload review.json pr.diff > review-payload.json
+          gh api --method POST "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews" --input review-payload.json

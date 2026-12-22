@@ -1,0 +1,34 @@
+Date: 2026-12-22 09:36:14 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.200
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('mcp'))"
+2.4.0
+exit code: 0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 61%]
+........................................................................ [ 71%]
+........................................................................ [ 81%]
+........................................................................ [ 91%]
+..........................................................               [100%]
+706 passed in 8.07s
+exit code: 0
+
+> python team-setup/ci/review_job.py prompt
+Review this pull request. Its diff is on standard input. Report each problem that the change brings in as one finding: the file, the line in the new version of the file, the severity, the issue and a suggested fix. Every finding has the status new.
+exit code: 0
