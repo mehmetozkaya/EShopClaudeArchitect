@@ -32,5 +32,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `26_s11-invoice-schema.md` | `s11-invoice-schema` | Section 11: the extraction tool for supplier invoices, its schema, two settings of the request and three kept live runs, with their tests |
 | `27_s11-validation-retry.md` | `s11-validation-retry` | Section 11: three more fields for the checks, the validation with Pydantic, and the retry loop with prepared answers, with their tests |
 | `28_s11-batch-plan.md` | `s11-batch-plan` | Section 11: the plan of a batch, its requests, the match by `custom_id`, and what goes out again, with their tests |
+| `29_ce08-ce09-ce10.md` | none | Three coding exercises: CE08, The invoice schema check, CE09, The validation and retry loop, and CE10, The batch window: for each one the file of the student, the solution and the evaluation file |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."
