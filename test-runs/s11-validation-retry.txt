@@ -1,0 +1,68 @@
+Date: 2026-12-24 16:10:19 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('pydantic'))"
+2.14.4
+exit code: 0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest tests/s11_structured_output -q -p no:cacheprovider --basetemp "<scratch folder>"
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.42s
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 37%]
+........................................................................ [ 44%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 74%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+........................................................................ [ 96%]
+...............................                                          [100%]
+967 passed in 20.71s
+exit code: 0
+
+> python -m eshopclaude.s11_structured_output.retry_demo
+The model is a script. The validation and the loop are real.
+
+alder-0417
+  answer 1: due_date: 2026-04-12 is before the invoice_date 2026-11-20
+  answer 2: no error
+  ACCEPTED, retries: 1
+
+harbor-2231
+  answer 1: no error
+  TO A PERSON, retries: 0
+    supplier_number is null, and accounting needs it
+
+harbor-2260
+  answer 1: stated_total: the lines add up to 2760.00, and stated_total is 2622.00
+  answer 2: no error
+  ACCEPTED, retries: 1
+
+lotus-1188
+  answer 1: no error
+  TO A PERSON, retries: 0
+    document_kind is other: proforma invoice
+
+lotus-1203
+  answer 1: no error
+  TO A PERSON, retries: 0
+    the document contradicts itself: The lines add up to 17,390.00, and the document prints 17,930.00.
+
+5 documents: 2 accepted, 3 to a person
+2 retries solved 2 errors
+exit code: 0

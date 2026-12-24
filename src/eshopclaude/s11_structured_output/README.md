@@ -11,6 +11,10 @@ The suppliers of the EShopClaude shop send invoices as tables, as e-mails and as
 | `expected_records.json` | Our own reading of each document. The model does not get this file |
 | `live_run.py` | Sends the three documents to a real model |
 | `compare_runs.py` | Puts the records of the two kept runs beside our own reading |
+| `checked_tool.py`, `prompts/checks.md` | The same tool with three more fields, `calculated_total`, `conflict_detected` and `conflict_note`, and the rules for them |
+| `invoice_model.py` | The validation with Pydantic: what a schema cannot check |
+| `retry_loop.py` | Reads a document, validates the record, and tries again only when a retry can help |
+| `retry_demo.py`, `prepared_answers.json` | Five documents through the loop, with prepared answers |
 
 ## Run it yourself
 
@@ -25,6 +29,15 @@ python -m eshopclaude.s11_structured_output.compare_runs
 ```
 
 None of these commands needs an API key.
+
+The next step of the example, the validation and the retry loop, has its own tag:
+
+```text
+git checkout s11-validation-retry
+python -m pip install -e ".[dev]"
+python -m pytest tests/s11_structured_output -q
+python -m eshopclaude.s11_structured_output.retry_demo
+```
 
 ## The fields
 
@@ -115,9 +128,56 @@ lotus-1188        our reading     forced_tool     auto_strict
 
 **What the runs do not show.** The exam guide warns that a model invents a value for a required field. Our schema allows null from the start, so we did not see this mistake. The runs compare no models and no settings either, because both changed at the same time. And three documents, read one time, are no measurement.
 
+## What a retry can fix
+
+`retry_demo` sends five documents through the loop. The model is a script here: we wrote its answers ourselves, and two of them have a wrong value.
+
+```text
+The model is a script. The validation and the loop are real.
+
+alder-0417
+  answer 1: due_date: 2026-04-12 is before the invoice_date 2026-11-20
+  answer 2: no error
+  ACCEPTED, retries: 1
+
+harbor-2231
+  answer 1: no error
+  TO A PERSON, retries: 0
+    supplier_number is null, and accounting needs it
+
+harbor-2260
+  answer 1: stated_total: the lines add up to 2760.00, and stated_total is 2622.00
+  answer 2: no error
+  ACCEPTED, retries: 1
+
+lotus-1188
+  answer 1: no error
+  TO A PERSON, retries: 0
+    document_kind is other: proforma invoice
+
+lotus-1203
+  answer 1: no error
+  TO A PERSON, retries: 0
+    the document contradicts itself: The lines add up to 17,390.00, and the document prints 17,930.00.
+
+5 documents: 2 accepted, 3 to a person
+2 retries solved 2 errors
+```
+
+- **A retry helps when the document holds the right value.** `04/12/2026` was read with the month first. Both readings are real dates, so the schema accepts both. The validation finds the wrong one, because nobody pays before the invoice is written. In `harbor-2260` the first record left out the line with the discount.
+- **A retry cannot help when the value is not in the document.** The number of a supplier stands in the supplier list of the shop, and this e-mail does not print it. Another request would only ask the model to invent it. So the record goes to a person at once.
+- **Not every null matters.** Null can also mean that the model did not see a value: the person who fills it in looks into the document too. `harbor-2231` has no due date either, and accounting can work without it. `NEEDED` in `retry_loop.py` names the fields that somebody must fill in.
+- **A document can be wrong itself.** The lines of `lotus-1203` do not add up to its printed total. The record keeps both numbers, `calculated_total` and `stated_total`, with `conflict_detected`, and a person asks the supplier. The flag switches off the check of the printed total. So every record with this flag goes to a person: a model cannot use it to hide a wrong reading.
+- **The retry is a new, complete request:** the document, the failed record, and the exact errors. An error such as "invalid record" would not tell the model what to look at.
+- **An answer without a record gets the same request once more.** The model answered in text, or the API could not keep the form of the schema. That is an error of the form, and a retry can help. It counts toward the same limit. An answer that was cut off or refused goes to a person at once: the same request would end in the same way.
+- **The loop has an end:** no error is left, the same errors came back, or two retries are used up. The limit of two is our own number: the exam guide names none.
+- **`solved` names the fields that a retry corrected.** A field that was wrong three times, each time with another value, is not solved.
+
+
 ## What this example does not do
 
-- **A schema checks the form, and not the values.** A wrong total, the invoice number in the field for the order number, and a date that was read with the month first all follow this schema. One test shows it. The validation of the values is the next step of this section.
+- **A schema checks the form, and not the values.** A wrong total, the invoice number in the field for the order number, and a date that was read with the month first all follow this schema. One test shows it. The validation finds these three. It does not find every wrong value: when the date of the invoice itself was read with the month first, the record can pass both checks.
+- **The prepared answers prove the loop, and not the model.** They do not say how often a real model makes such a mistake, or how often a retry solves it.
 - **The model reads text here.** A scanned invoice first needs an image or PDF input, or a program that reads the text.
 - **The schema expects documents with a number, a date and a total.** A document without them, such as a letter, does not fit. Before you send such documents, allow null in these fields, or sort them out first.
 - Three documents are no measurement. Before many documents go out, a team tries the prompt and the schema on a sample with known answers.
