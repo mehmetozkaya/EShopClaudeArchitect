@@ -1,0 +1,18 @@
+ALDER PERIPHERALS GMBH
+Hamburg, Germany
+
+INVOICE AP-2026-0452                                       08/12/2026
+
+Customer no.: 40218                         Your order: 7752, Purchasing
+Our number in your system: S-1043
+
+Pos  Item                               Qty   List price   Net price      Amount
+1    AP-Dock 8, USB-C docking station   120        41.00       36.90    4,428.00
+2    AP-Stand 2, laptop stand            60        19.00       17.10    1,026.00
+
+Goods                                                                   5,454.00
+Freight                                                                    85.00
+VAT 19 %                                                                1,052.41
+TOTAL EUR                                                               6,591.41
+
+Payment: 30 days net.

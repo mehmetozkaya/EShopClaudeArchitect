@@ -1,4 +1,4 @@
-"""The tables "Build it yourself" of the two labs.
+"""The tables "Build it yourself" of the labs.
 
 A row says what the student takes out, and how many tests fail then.
 Here a script takes it out in a copy of the repository, and counts.
@@ -81,8 +81,18 @@ TAKE_OUT = {
     ("lab2", 2): lambda text: "".join(text.splitlines(True)[4:]),
     ("lab2", 3): without_fields,
     ("lab2", 4): no_variables,
+    ("lab3", 1): lambda text: body_out(
+        text, "lab_schema", "return CHECKED_SCHEMA"
+    ),
+    ("lab3", 2): lambda text: body_out(text, "read_text", RAISE),
+    ("lab3", 3): lambda text: "",
+    ("lab3", 4): lambda text: body_out(text, "finish", RAISE),
 }
-BASE = {"lab1": "src/eshopclaude", "lab2": "team-setup"}
+BASE = {
+    "lab1": "src/eshopclaude",
+    "lab2": "team-setup",
+    "lab3": "src/eshopclaude",
+}
 
 
 @pytest.fixture(scope="module")
@@ -123,7 +133,7 @@ def count(folder: Path, tests: str) -> tuple[int, int]:
 
 def test_each_lab_has_a_row_for_each_step_with_code():
     assert sorted(TAKE_OUT) == [
-        (lab, step) for lab in ("lab1", "lab2") for step in sorted(rows(lab))
+        (lab, step) for lab in BASE for step in sorted(rows(lab))
     ]
 
 

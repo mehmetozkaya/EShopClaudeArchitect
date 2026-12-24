@@ -1,0 +1,41 @@
+Lab 3, step 3: the same documents, with two examples in the prompt
+Live run of 2026-12-24T17:27:40Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.lab3_invoice_pipeline.live_run step3
+Answers: 9, tokens: 28,996 in, 6,327 out
+
+first answers                     no examples     two examples
+  without an error                3 of 8          7 of 8
+  values as we read them          76 of 80        80 of 80
+
+alder-0452
+  no examples: order_number: 7752 is not a number of our shop: ours are PO- and four digits
+  two examples: no error
+harbor-2274
+  no examples: order_number: 7758 is not a number of our shop: ours are PO- and four digits
+  two examples: no error
+harbor-2290
+  no examples: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+  two examples: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+lotus-1226
+  no examples: order_number: PO-7731/2 is not a number of our shop: ours are PO- and four digits
+  two examples: no error
+nordlicht-3381
+  no examples: order_number: PO7761 is not a number of our shop: ours are PO- and four digits
+  two examples: no error
+
+document        supplier_number  order_number  due_date      currency  other fields
+alder-0452      S-1043           PO-7752       null          EUR       the same
+alder-0466      S-1043           PO-7769       2027-01-14    null      the same
+alder-m0460     null             PO-7714       null          USD       the same
+harbor-2274     S-1050           PO-7758       null          USD       the same
+harbor-2290     S-1050           PO-7766       2027-01-13    USD       the same
+harbor-c0107    S-1050           PO-7740       null          USD       the same
+lotus-1226      S-1061           PO-7731       null          USD       the same
+nordlicht-3381  null             PO-7761       2027-01-09    EUR       the same
+
+The way of each document that needed a retry
+harbor-2290
+  answer 1: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+  answer 2: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+    changed: conflict_note: "The HD-11 Pro line prints 1,115.00, but 25 units at 46.00 are 1,150.00; the printed total of 1,400.00 matches the printed line amounts." -> "The HD-11 Pro line prints an amount of 1,115.00, but 25 units at 46.00 are 1,150.00; the printed total of 1,400.00 matches the printed line amounts."
+  TO A PERSON: a retry changed nothing

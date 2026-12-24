@@ -21,8 +21,9 @@ def to_message(data: dict[str, Any]) -> SimpleNamespace:
                 )
             )
         else:
+            # a real answer can also hold thinking, which has no text
             content.append(
-                SimpleNamespace(type=block["type"], text=block["text"])
+                SimpleNamespace(type=block["type"], text=block.get("text", ""))
             )
     return SimpleNamespace(
         id=data["id"],

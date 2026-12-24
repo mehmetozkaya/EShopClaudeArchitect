@@ -1,0 +1,98 @@
+{
+  "alder-0452": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1043",
+    "invoice_number": "AP-2026-0452",
+    "order_number": "PO-7752",
+    "invoice_date": "2026-12-08",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [[120, 36.9, 4428.0], [60, 17.1, 1026.0], [85.0], [1052.41]],
+    "stated_total": 6591.41,
+    "conflict_detected": false
+  },
+  "alder-0466": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1043",
+    "invoice_number": "AP-2026-0466",
+    "order_number": "PO-7769",
+    "invoice_date": "2026-12-15",
+    "due_date": "2027-01-14",
+    "currency": null,
+    "lines": [[12, 109.5, 1314.0], [12, 1.1, 13.2]],
+    "stated_total": 1327.2,
+    "conflict_detected": false
+  },
+  "alder-m0460": {
+    "document_kind": "other",
+    "supplier_number": null,
+    "invoice_number": "M-0460",
+    "order_number": "PO-7714",
+    "invoice_date": "2026-12-22",
+    "due_date": null,
+    "currency": "USD",
+    "lines": [[8420.0]],
+    "stated_total": 8420.0,
+    "conflict_detected": false
+  },
+  "harbor-2274": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1050",
+    "invoice_number": "HD/2026/2274",
+    "order_number": "PO-7758",
+    "invoice_date": "2026-12-09",
+    "due_date": null,
+    "currency": "USD",
+    "lines": [[36, 28.5, 1026.0], [64.0], [45.0]],
+    "stated_total": 1135.0,
+    "conflict_detected": false
+  },
+  "harbor-2290": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1050",
+    "invoice_number": "HD/2026/2290",
+    "order_number": "PO-7766",
+    "invoice_date": "2026-12-14",
+    "due_date": "2027-01-13",
+    "currency": "USD",
+    "lines": [[25, 46.0, 1115.0], [10, 28.5, 285.0]],
+    "stated_total": 1400.0,
+    "conflict_detected": true
+  },
+  "harbor-c0107": {
+    "document_kind": "credit_note",
+    "supplier_number": "S-1050",
+    "invoice_number": "HD/2026/C-0107",
+    "order_number": "PO-7740",
+    "invoice_date": "2026-12-11",
+    "due_date": null,
+    "currency": "USD",
+    "lines": [[4, 43.7, 174.8]],
+    "stated_total": 174.8,
+    "conflict_detected": false
+  },
+  "lotus-1226": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1061",
+    "invoice_number": "LP-CI-1226",
+    "order_number": "PO-7731",
+    "invoice_date": "2026-12-16",
+    "due_date": null,
+    "currency": "USD",
+    "lines": [[120, 33.5, 4020.0], [250, 7.85, 1962.5], [180, 12.4, 2232.0], [900, 0.95, 855.0], [1200, 1.15, 1380.0], [640, 1.45, 928.0], [310, 6.35, 1968.5], [75, 18.9, 1417.5], [75, 19.25, 1443.75], [140, 9.6, 1344.0], [95, 21.3, 2023.5], [260, 11.75, 3055.0], [110, 17.45, 1919.5], [1180.0]],
+    "stated_total": 25729.25,
+    "conflict_detected": false
+  },
+  "nordlicht-3381": {
+    "document_kind": "invoice",
+    "supplier_number": null,
+    "invoice_number": "2026-3381",
+    "order_number": "PO-7761",
+    "invoice_date": "2026-12-10",
+    "due_date": "2027-01-09",
+    "currency": "EUR",
+    "lines": [[1500, 2.4, 3600.0], [200, 3.15, 630.0], [-84.6], [787.63]],
+    "stated_total": 4933.03,
+    "conflict_detected": false
+  }
+}

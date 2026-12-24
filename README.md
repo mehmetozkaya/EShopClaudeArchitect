@@ -14,6 +14,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **The course also adds two support tools:** `process_refund` and `escalate_to_human` work on the sample data. No money moves, and no person is called.
 - **The course also adds one customer without orders,** Lena Novak (`buyer-1006`), for the empty result of Section 6.
 - **The course also adds supplier invoices** in `data/invoices/`. The suppliers, the invoices and their numbers are invented.
+- **Lab 3 adds eight harder documents** in `labs/lab3/documents/`, and a program that writes 100 more. They are invented too.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -69,7 +70,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1062 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1222 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -122,6 +123,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s11-invoice-schema` | Section 11: an extraction tool with a JSON schema for supplier invoices, with two settings and three kept live runs |
 | `s11-validation-retry` | Section 11: the validation of a record with Pydantic, and a retry loop that knows when a retry cannot help |
 | `s11-batch-plan` | Section 11: the plan of a batch, the match of its results by `custom_id`, and the documents that go out again |
+| `lab3-extraction` | Lab 3: a data extraction pipeline on harder supplier documents, as four written steps: a schema with null, a retry loop, two examples and one real batch of 100 documents, with five kept live runs |
 
 ## Folders
 
@@ -144,11 +146,12 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, the validation with its retry loop, and the batch plan. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
+| `src/eshopclaude/lab3_invoice_pipeline/` | Lab 3: the schema, the loop, the examples and the batch of the pipeline, the 100 documents of the batch, and the script of the live runs |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
-| `labs/` | The labs of the course: written steps, the recorded output of every step, and a table that lets you build each step yourself. Lab 1 is the support agent with escalation, and lab 2 the team setup of Claude Code |
+| `labs/` | The labs of the course: written steps, the recorded output of every step, and a table that lets you build each step yourself. Lab 1 is the support agent with escalation, lab 2 the team setup of Claude Code, and lab 3 a pipeline that reads supplier invoices |
 | `live/` | The kept output of every live run, with its date, its model and its command |
 | `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
 | `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |

@@ -12,3 +12,4 @@ venv/
 .claude/settings.local.json
 team-setup/.claude/settings.local.json
 CLAUDE.local.md
+labs/lab3/batch_sent.json

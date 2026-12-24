@@ -230,7 +230,7 @@ The archive of 1,500 invoices is not in this repository: the demo makes a stand-
 - **The prepared answers prove the loop, and not the model.** They do not say how often a real model makes such a mistake, or how often a retry solves it.
 - **The model reads text here.** A scanned invoice first needs an image or PDF input, or a program that reads the text.
 - **The schema expects documents with a number, a date and a total.** A document without them, such as a letter, does not fit. Before you send such documents, allow null in these fields, or sort them out first.
-- **No batch is sent.** The page [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) shows the calls: create the batch, ask for its `processing_status` until it is `ended`, and then read the results.
+- **No batch is sent.** Lab 3 sends a real one: `labs/lab3/`. The page [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) shows the calls: create the batch, ask for its `processing_status` until it is `ended`, and then read the results.
 - Three documents are no measurement. Before many documents go out, a team tries the prompt and the schema on a sample with known answers.
 
 ## Make the live runs yourself

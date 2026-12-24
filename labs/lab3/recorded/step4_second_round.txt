@@ -1,0 +1,40 @@
+Lab 3, step 4: only the failed documents go out again
+Live run of 2026-12-24T17:30:44Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.lab3_invoice_pipeline.live_run step4
+Answers: 3, tokens: 10,615 in, 2,578 out
+
+table-014
+  what we changed: the errors go along
+  answer 1, of the batch: lines.0.amount: 12 x 109.5 is 1314.00, and the amount is 1404.00
+  answer 2: lines.0.amount: 12 x 109.5 is 1314.00, and the amount is 1404.00
+  TO A PERSON: a retry changed nothing
+table-041
+  what we changed: only the page with the invoice
+  answer 1: no error
+  ACCEPTED
+mail-023
+  what we changed: the errors go along
+  answer 1, of the batch: lines.0.amount: 92 x 28.5 is 2622.00, and the amount is 2712.00
+  answer 2: lines.0.amount: 92 x 28.5 is 2622.00, and the amount is 2712.00
+  TO A PERSON: a retry changed nothing
+
+The promise: a record 30 hours after its document
+  waiting for the batch, at most: 4:00
+  the batch: 0:01, and it can take 24:00
+  until we read its results: 0:00
+  a second batch was not sure: 25:59 hours were left, and it needs 26:00
+  the second round, on the synchronous API: 0:00
+  together: 4:01
+
+at the end    documents  accepted  to a person  values as we wrote them
+table         41         32        9            410 of 410
+mail          30         24        6            300 of 300
+german        19         15        4            190 of 190
+credit        10         9         1            100 of 100
+all           100        80        20           1000 of 1000
+
+Accepted, with a value that is wrong:
+  none
+
+On the wrong way:
+  none

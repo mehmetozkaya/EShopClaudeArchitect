@@ -1,0 +1,35 @@
+LOTUS PORT ELECTRONICS LTD
+Shenzhen, China
+
+COMMERCIAL INVOICE                             No. LP-CI-1226
+Date: 2026-12-16
+Buyer's order: PO-7731/2 (second delivery)
+Supplier no. at the buyer: S-1061
+
+| Item                          | Quantity | Unit price |     Amount |
+| LP-D10, docking station       |      120 |      33.50 |   4,020.00 |
+| LP-H04, USB-C hub, 4 ports    |      250 |       7.85 |   1,962.50 |
+| LP-H07, USB-C hub, 7 ports    |      180 |      12.40 |   2,232.00 |
+| LP-C05, USB-C cable, 0.5 m    |      900 |       0.95 |     855.00 |
+| LP-C10, USB-C cable, 1 m      |    1,200 |       1.15 |   1,380.00 |
+| LP-C20, USB-C cable, 2 m      |      640 |       1.45 |     928.00 |
+| LP-M02, wireless mouse        |      310 |       6.35 |   1,968.50 |
+| LP-K01, keyboard, US layout   |       75 |      18.90 |   1,417.50 |
+
+Carried forward to page 2: 14,763.50
+
+LP-CI-1226, page 2 of 2
+
+Brought forward from page 1: 14,763.50
+
+| Item                          | Quantity | Unit price |     Amount |
+| LP-K02, keyboard, DE layout   |       75 |      19.25 |   1,443.75 |
+| LP-S03, laptop stand          |      140 |       9.60 |   1,344.00 |
+| LP-W01, webcam, 1080p         |       95 |      21.30 |   2,023.50 |
+| LP-A65, charger, 65 W         |      260 |      11.75 |   3,055.00 |
+| LP-A99, charger, 100 W        |      110 |      17.45 |   1,919.50 |
+| Sea freight to Rotterdam      |          |            |   1,180.00 |
+
+Total: 25,729.25 USD
+
+Payment: as in our supply contract.

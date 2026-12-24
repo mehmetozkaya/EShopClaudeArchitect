@@ -1,0 +1,104 @@
+Date: 2026-12-24 20:39:59 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('anthropic'))"
+2.24.0
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('jsonschema'))"
+4.26.0
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('pydantic'))"
+2.14.4
+exit code: 0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest tests/lab3_invoice_pipeline -q --basetemp "<scratch folder>"
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+...........                                                              [100%]
+155 passed in 7.02s
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+......................................................................   [100%]
+1222 passed in 30.78s
+exit code: 0
+
+> python -m eshopclaude.lab3_invoice_pipeline.report step2
+Lab 3, step 2: the records of step 1 in the retry loop
+Live run of 2026-12-24T17:26:06Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.lab3_invoice_pipeline.live_run step2
+Answers: 5, tokens: 13,804 in, 4,713 out
+
+alder-0452
+  answer 1, of step 1: order_number: 7752 is not a number of our shop: ours are PO- and four digits
+  answer 2: no error
+    changed: order_number: "7752" -> null
+  ACCEPTED
+
+alder-0466
+  answer 1, of step 1: no error
+  TO A PERSON: currency is null, and accounting needs it
+
+alder-m0460
+  answer 1, of step 1: no error
+  TO A PERSON: document_kind is other: payment reminder for invoice AP-2026-0417
+
+harbor-2274
+  answer 1, of step 1: order_number: 7758 is not a number of our shop: ours are PO- and four digits
+  answer 2: no error
+    changed: order_number: "7758" -> "PO-7758"
+  ACCEPTED
+
+harbor-2290
+  answer 1, of step 1: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+  answer 2: lines.0.amount: 25 x 46.0 is 1150.00, and the amount is 1115.00
+  TO A PERSON: a retry changed nothing
+
+harbor-c0107
+  answer 1, of step 1: no error
+  ACCEPTED
+
+lotus-1226
+  answer 1, of step 1: order_number: PO-7731/2 is not a number of our shop: ours are PO- and four digits
+  answer 2: no error
+    changed: order_number: "PO-7731/2" -> "PO-7731"
+  ACCEPTED
+
+nordlicht-3381
+  answer 1, of step 1: order_number: PO7761 is not a number of our shop: ours are PO- and four digits
+  answer 2: no error
+    changed: order_number: "PO7761" -> "PO-7761"
+  TO A PERSON: supplier_number is null, and accounting needs it
+
+Solved by a retry: harbor-2274 order_number, lotus-1226 order_number, nordlicht-3381 order_number
+No error any more, but not what we read: alder-0452 order_number
+Not solved: harbor-2290 lines.0.amount
+To a person without a retry:
+  alder-0466: currency is null, and accounting needs it
+  alder-m0460: document_kind is other: payment reminder for invoice AP-2026-0417
+
+exit code: 0

@@ -1,0 +1,14 @@
+Lab 3, step 4: one batch of 100 documents
+Live run of 2026-12-24T17:30:44Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.lab3_invoice_pipeline.live_run step4
+Answers: 99, tokens: 308,996 in, 62,476 out
+
+Sent 2026-12-24T17:29:43Z, ended 2026-12-24T17:30:43Z: 0:01 hours
+Results: 99 succeeded, 1 errored
+Price: 1.24 US dollars, at half of the list price of that day
+
+Every other document has a record without an error.
+custom_id     result     what the API or our checks say
+table-014     succeeded  lines.0.amount: 12 x 109.5 is 1314.00, and the amount is 1404.00
+table-041     errored    invalid_request_error: prompt is too long: 3783266 tokens > 1000000 maximum
+mail-023      succeeded  lines.0.amount: 92 x 28.5 is 2622.00, and the amount is 2712.00

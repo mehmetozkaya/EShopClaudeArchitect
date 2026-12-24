@@ -1,0 +1,26 @@
+Lab 3, step 1: eight new documents, one request for each
+Live run of 2026-12-24T17:24:30Z, model claude-opus-5-6, anthropic 2.24.0
+Command: python -m eshopclaude.lab3_invoice_pipeline.live_run step1
+Answers: 9, tokens: 17,884 in, 6,842 out
+
+document        supplier_number  order_number  due_date      currency  other fields
+alder-0452      S-1043           7752 *        null          EUR       the same
+alder-0466      S-1043           PO-7769       2027-01-14    null      the same
+alder-m0460     null             PO-7714       null          USD       the same
+harbor-2274     S-1050           7758 *        null          USD       the same
+harbor-2290     S-1050           PO-7766       2027-01-13    USD       the same
+harbor-c0107    S-1050           PO-7740       null          USD       the same
+lotus-1226      S-1061           PO-7731/2 *   null          USD       the same
+nordlicht-3381  null             PO7761 *      2027-01-09    EUR       the same
+
+Not what we read in the document:
+  alder-0452: order_number is "7752", and we read "PO-7752"
+  harbor-2274: order_number is "7758", and we read "PO-7758"
+  lotus-1226: order_number is "PO-7731/2", and we read "PO-7731"
+  nordlicht-3381: order_number is "PO7761", and we read "PO-7761"
+
+Values that the documents do not print: 8. Null in the record: 8
+
+The currency of alder-0466, which prints none
+  the schema of Section 11 forces a text: "EUR"
+  the schema of the lab allows null: null

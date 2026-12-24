@@ -1,0 +1,19 @@
+From: billing@harbordock.example
+To: purchasing@eshopclaude.example
+Date: Wed, 9 Dec 2026 16:20:11 +0100
+Subject: HD/2026/2274
+
+Dear all,
+
+the monitor arms have left our warehouse this morning, all 36 of them
+(HD-A2, 28.50 USD a piece, so 1,026.00 USD), together with a box of
+screws and brackets for 64.00 USD. The truck costs 45.00 USD this time.
+That is 1,135.00 USD in all, for your purchase order 7758. This mail is
+the invoice, and its number is in the subject line. You know us as
+supplier S-1050.
+
+It would be good to have the money by the middle of January.
+
+Best regards
+Mirjam de Boer
+Harbor Dock Supply B.V., Rotterdam

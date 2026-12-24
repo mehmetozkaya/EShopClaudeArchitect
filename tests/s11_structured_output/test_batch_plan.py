@@ -194,6 +194,13 @@ def test_each_result_has_its_next_step(result, document, action):
     assert next_step(result, document).action == action
 
 
+def test_a_real_answer_can_also_hold_thinking():
+    result = message({})
+    thinking = {"type": "thinking", "thinking": "", "signature": "x"}
+    result["message"]["content"].insert(0, thinking)
+    assert next_step(result, "INVOICE 1").action == "accept"
+
+
 def test_succeeded_does_not_mean_right(documents, results):
     matched = match(batch_requests(documents), results)
     assert matched["harbor-2260"]["type"] == "succeeded"
