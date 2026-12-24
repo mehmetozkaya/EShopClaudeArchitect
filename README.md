@@ -69,7 +69,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `967 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1010 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -121,6 +121,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s10-review-prompt` | Section 10: a review prompt before and after: two prompts on one change with two kept live runs, a label for every finding, and a count of the dismissed findings per category |
 | `s11-invoice-schema` | Section 11: an extraction tool with a JSON schema for supplier invoices, with two settings and three kept live runs |
 | `s11-validation-retry` | Section 11: the validation of a record with Pydantic, and a retry loop that knows when a retry cannot help |
+| `s11-batch-plan` | Section 11: the plan of a batch, the match of its results by `custom_id`, and the documents that go out again |
 
 ## Folders
 
@@ -140,7 +141,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s08_path_rules/` | Section 8: rule files that load by path. Its own README says how to run it |
 | `src/eshopclaude/s09_ci_review/` | Section 9: the review job of a pull request, headless, with a schema and limits. Its own README says how to run it |
 | `src/eshopclaude/s10_prompt_precision/` | Section 10: a vague and a precise review prompt, and the count of the dismissed findings. Its own README says how to run it |
-| `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, and the validation with its retry loop. Its own README says how to run it |
+| `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, the validation with its retry loop, and the batch plan. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `tests/` | The tests. Every test runs without an API key |

@@ -15,6 +15,8 @@ The suppliers of the EShopClaude shop send invoices as tables, as e-mails and as
 | `invoice_model.py` | The validation with Pydantic: what a schema cannot check |
 | `retry_loop.py` | Reads a document, validates the record, and tries again only when a retry can help |
 | `retry_demo.py`, `prepared_answers.json` | Five documents through the loop, with prepared answers |
+| `batch_plan.py` | The plan of a batch, its requests, the match by `custom_id`, and what goes out again |
+| `batch_demo.py`, `prepared_batch_results.jsonl` | One batch of six documents, with prepared results in the shape of the API |
 
 ## Run it yourself
 
@@ -37,6 +39,15 @@ git checkout s11-validation-retry
 python -m pip install -e ".[dev]"
 python -m pytest tests/s11_structured_output -q
 python -m eshopclaude.s11_structured_output.retry_demo
+```
+
+The last step is the batch plan:
+
+```text
+git checkout s11-batch-plan
+python -m pip install -e ".[dev]"
+python -m pytest tests/s11_structured_output -q
+python -m eshopclaude.s11_structured_output.batch_demo
 ```
 
 ## The fields
@@ -173,6 +184,45 @@ lotus-1203
 - **The loop has an end:** no error is left, the same errors came back, or two retries are used up. The limit of two is our own number: the exam guide names none.
 - **`solved` names the fields that a retry corrected.** A field that was wrong three times, each time with another value, is not solved.
 
+## One batch, and what goes out again
+
+The Message Batches API costs half the price, and a batch can take up to 24 hours. `batch_demo` plans the batches for a promise of 30 hours, and it reads the results of one batch. We wrote these results ourselves, in the shape of the API.
+
+```text
+The results are prepared. The plan and the match are real.
+
+The promise: a record 30 hours after its document
+  a batch every 4 hours: 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
+  the worst case: 4 + 24 = 28 hours, and 2 to spare
+
+custom_id            result     what happens next
+alder-0417           succeeded  accepted
+harbor-2231          succeeded  to a person
+                                  supplier_number is null, and accounting needs it
+harbor-2260          succeeded  to the retry loop
+                                  stated_total: the lines add up to 2760.00, and stated_total is 2622.00
+lotus-1188           succeeded  to a person
+                                  document_kind is other: proforma invoice
+lotus-1203           expired    send again, unchanged
+                                  it was not processed
+harbor-2026-archive  errored    send again, split
+                                  prompt is too long
+
+Only the failed documents go out again
+  now, to the synchronous API: lotus-1203
+    2 hours can be left of its promise: too few for a batch
+  in the next batch: harbor-2026-archive_0001 to harbor-2026-archive_1500
+    1500 requests, and nobody waits for an archive
+```
+
+- **The plan starts from the promise.** 30 hours minus 24 hours of processing leaves 6. We keep 2 to spare, so a batch goes out every 4 hours. The windows of 4 hours are the example of the exam guide. The 2 hours to spare are our reading of it.
+- **The `custom_id` is our own name of the document,** and not the invoice number. The model has not read this number yet when the request goes out. And the API accepts only letters, digits, `-` and `_` in a `custom_id`, 64 at most: `HD/2026/2231` would be refused.
+- **The order of the results says nothing.** `match` puts each result to its request by the `custom_id`, and it stops when the results do not belong to the requests.
+- **`succeeded` says that an answer came, and not that the record is right.** So every record goes through the same validation as before. The record of `harbor-2260` goes to the retry loop: its next request is the retry message of `retry_loop.py`.
+- **Only the failed documents go out again.** `lotus-1203` goes out as it was, because nothing was wrong with it. The archive was too long, so it is split at its page breaks. This fits our archive, where every invoice has one page. An invoice with two pages would lose its total: split such a file where an invoice ends.
+- **A second batch can take 24 hours again.** `lotus-1203` expired, so its 24 hours are over, and it can have waited 4 hours before. Then 2 of the 30 hours are left. It goes to the synchronous API now, at the full price. Nobody waits for the archive, so its parts go into the next batch.
+
+The archive of 1,500 invoices is not in this repository: the demo makes a stand-in for it with the same number of pages. The API refused no real file here.
 
 ## What this example does not do
 
@@ -180,6 +230,7 @@ lotus-1203
 - **The prepared answers prove the loop, and not the model.** They do not say how often a real model makes such a mistake, or how often a retry solves it.
 - **The model reads text here.** A scanned invoice first needs an image or PDF input, or a program that reads the text.
 - **The schema expects documents with a number, a date and a total.** A document without them, such as a letter, does not fit. Before you send such documents, allow null in these fields, or sort them out first.
+- **No batch is sent.** The page [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) shows the calls: create the batch, ask for its `processing_status` until it is `ended`, and then read the results.
 - Three documents are no measurement. Before many documents go out, a team tries the prompt and the schema on a sample with known answers.
 
 ## Make the live runs yourself

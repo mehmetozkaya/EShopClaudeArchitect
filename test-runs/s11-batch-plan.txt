@@ -1,0 +1,61 @@
+Date: 2026-12-24 16:12:58 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest tests/s11_structured_output -q -p no:cacheprovider --basetemp "<scratch folder>"
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+152 passed in 0.76s
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 49%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+1010 passed in 21.07s
+exit code: 0
+
+> python -m eshopclaude.s11_structured_output.batch_demo
+The results are prepared. The plan and the match are real.
+
+The promise: a record 30 hours after its document
+  a batch every 4 hours: 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
+  the worst case: 4 + 24 = 28 hours, and 2 to spare
+
+custom_id            result     what happens next
+alder-0417           succeeded  accepted
+harbor-2231          succeeded  to a person
+                                  supplier_number is null, and accounting needs it
+harbor-2260          succeeded  to the retry loop
+                                  stated_total: the lines add up to 2760.00, and stated_total is 2622.00
+lotus-1188           succeeded  to a person
+                                  document_kind is other: proforma invoice
+lotus-1203           expired    send again, unchanged
+                                  it was not processed
+harbor-2026-archive  errored    send again, split
+                                  prompt is too long
+
+Only the failed documents go out again
+  now, to the synchronous API: lotus-1203
+    2 hours can be left of its promise: too few for a batch
+  in the next batch: harbor-2026-archive_0001 to harbor-2026-archive_1500
+    1500 requests, and nobody waits for an archive
+exit code: 0
