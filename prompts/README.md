@@ -27,5 +27,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `21_main-exercises.md` | none | On `main`: the five coding exercises leave the decision to the student, and every message of a failed test fits its fault |
 | `22_main-own-loop.md` | none | On `main`: one file names the model, and one kept live run of our own loop on the Messages API |
 | `23_main-readme-and-labs.md` | none | On `main`: the set-up in the root README, the tables "Build it yourself" of the two labs with their test, and repairs in the other README files |
+| `24_s10-review-prompt.md` | `s10-review-prompt` | Section 10: two review prompts, the change that they review, two kept live runs with their labels, and the count of the dismissed findings, with their tests |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

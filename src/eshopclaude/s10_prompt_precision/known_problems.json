@@ -1,0 +1,6 @@
+[
+  {"id": "last_day_refused", "file": "services/basket/vouchers.py", "lines": [34, 35], "severity": "important", "problem": "The last day of a voucher does not count, and the comment says that it does."},
+  {"id": "second_voucher", "file": "services/basket/vouchers.py", "lines": [43, 47, 48], "severity": "important", "problem": "A second voucher takes money off again, and the docstring says one only."},
+  {"id": "email_in_log", "file": "services/basket/vouchers.py", "lines": [49], "severity": "important", "problem": "The log line holds the email address of the customer."},
+  {"id": "no_test_for_minimum", "file": "services/basket/vouchers.py", "lines": [37, 38], "severity": "nit", "problem": "No test runs the branch for a total under the minimum."}
+]

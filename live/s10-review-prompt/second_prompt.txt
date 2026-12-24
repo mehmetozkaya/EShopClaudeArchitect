@@ -1,0 +1,29 @@
+Live run of 2026-12-24T06:18:03Z, model claude-opus-5-6, anthropic 2.24.0
+A real model reviewed the change. Kept as it came.
+Command: python -m eshopclaude.s10_prompt_precision.live_run
+Run: second_prompt, system prompt: prompts/second_review.md
+Answer:
+  services/basket/vouchers.py:35
+  Category: behavior
+  Severity: important
+  Issue: The comment in line 34 says that a voucher still counts on its last day, but `>=` refuses it on that day. A customer who uses WELCOME10 on 2030-12-31 gets no discount.
+  Suggested fix: Use `if today > v["last_day"]:` and add a test with the last day itself as `today`.
+
+  services/basket/vouchers.py:37
+  Category: tests
+  Severity: nit
+  Issue: No test runs the branch for a total below the minimum. All tests with a valid code use WELCOME10, whose minimum is 0.00. A later change can break this branch, and every test still passes.
+  Suggested fix: Add a test that uses DESK25 with a total below 100.00 and expects `Decimal("0.00")`.
+
+  services/basket/vouchers.py:48
+  Category: behavior
+  Severity: important
+  Issue: The docstring says that a basket takes one voucher only, but nothing checks whether the basket already has one. A second call, even with the same code, takes a further discount off the reduced total. With WELCOME10 twice, 80.00 becomes 72.00 and then 64.80.
+  Suggested fix: Return the basket unchanged at the start of `apply_voucher` when `basket.get("voucher")` is set, and add a test that applies a voucher twice.
+
+  services/basket/vouchers.py:49
+  Category: customer data
+  Severity: important
+  Issue: The log line contains the customer's email address, so each voucher that is used writes customer data to the log.
+  Suggested fix: Leave the email address out, for example `log.info("%s used", basket["voucher"])`, or log a basket id that says nothing about the customer.
+Result: stop_reason=end_turn, input_tokens=2399, output_tokens=858

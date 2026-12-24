@@ -1,0 +1,9 @@
+[
+  {"run": "first_prompt", "finding": 1, "label": "accepted", "problem": "last_day_refused", "reason": "The comment and the code do not agree, and a customer pays the full price on the last day."},
+  {"run": "first_prompt", "finding": 2, "label": "accepted", "problem": "second_voucher", "reason": "A second call takes money off again, against the docstring."},
+  {"run": "first_prompt", "finding": 3, "label": "accepted", "problem": "email_in_log", "reason": "The email address of a customer does not belong in a log line."},
+  {"run": "second_prompt", "finding": 1, "label": "accepted", "problem": "last_day_refused", "reason": "The comment and the code do not agree, and a customer pays the full price on the last day."},
+  {"run": "second_prompt", "finding": 2, "label": "accepted", "problem": "no_test_for_minimum", "reason": "A later change can break this branch, and no test of the change would fail."},
+  {"run": "second_prompt", "finding": 3, "label": "accepted", "problem": "second_voucher", "reason": "A second call takes money off again, against the docstring."},
+  {"run": "second_prompt", "finding": 4, "label": "accepted", "problem": "email_in_log", "reason": "The email address of a customer does not belong in a log line."}
+]

@@ -1,0 +1,11 @@
+Live run of 2026-12-24T06:17:57Z, model claude-opus-5-6, anthropic 2.24.0
+A real model reviewed the change. Kept as it came.
+Command: python -m eshopclaude.s10_prompt_precision.live_run
+Run: first_prompt, system prompt: prompts/first_review.md
+Answer:
+  services/basket/vouchers.py:35: The voucher is refused on its last day. The comment on line 34 says it still counts on that day, but `today >= v["last_day"]` returns `ZERO` when the dates are equal. For example, `WELCOME10` gives nothing on 2030-12-31. Use `today > v["last_day"]`, and add a test where `today` equals `last_day`. The current expiry test only uses a date two weeks later, so it doesn't catch this.
+
+  services/basket/vouchers.py:48: The "one voucher only" rule in the docstring (line 43) is not enforced. Nothing checks whether the basket already has a voucher, so each further call takes another discount off the already reduced total and overwrites `basket["voucher"]`. Applying `WELCOME10` twice to 80.00 gives 72.00, then 64.80, so a repeated request or a customer retrying the code gets extra money off. Either refuse the call when `basket.get("voucher")` is set, or keep the undiscounted total and recalculate from it if replacing a voucher should be allowed. Add a test that applies a voucher twice.
+
+  services/basket/vouchers.py:49: The customer's email address is written to the log in plain text at info level each time a voucher is used. This puts personal data in the logs, where access and retention are usually looser than in the main data store. Log a non-personal identifier such as a basket or customer ID instead, or leave the customer out.
+Result: stop_reason=end_turn, input_tokens=1409, output_tokens=630
