@@ -13,6 +13,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **The course also adds the research case:** three supplier documents in `data/suppliers/`, and six findings from them in `data/research_findings.json`. The suppliers are invented for this course.
 - **The course also adds two support tools:** `process_refund` and `escalate_to_human` work on the sample data. No money moves, and no person is called.
 - **The course also adds one customer without orders,** Lena Novak (`buyer-1006`), for the empty result of Section 6.
+- **The course also adds supplier invoices** in `data/invoices/`. The suppliers, the invoices and their numbers are invented.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -68,7 +69,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `858 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `922 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -118,6 +119,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s09-ci-review` | Section 9: a headless review job of the team: the pipeline file, its helper, the schema of a finding, `REVIEW.md`, three kept scripted runs and two kept live runs |
 | `lab2-team-setup` | Lab 2: Claude Code for the team, as five written steps: four with the kept scripted runs of Sections 7 and 8, and plan mode against direct execution on a small shop, with four kept live runs |
 | `s10-review-prompt` | Section 10: a review prompt before and after: two prompts on one change with two kept live runs, a label for every finding, and a count of the dismissed findings per category |
+| `s11-invoice-schema` | Section 11: an extraction tool with a JSON schema for supplier invoices, with two settings and three kept live runs |
 
 ## Folders
 
@@ -137,6 +139,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s08_path_rules/` | Section 8: rule files that load by path. Its own README says how to run it |
 | `src/eshopclaude/s09_ci_review/` | Section 9: the review job of a pull request, headless, with a schema and limits. Its own README says how to run it |
 | `src/eshopclaude/s10_prompt_precision/` | Section 10: a vague and a precise review prompt, and the count of the dismissed findings. Its own README says how to run it |
+| `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `tests/` | The tests. Every test runs without an API key |

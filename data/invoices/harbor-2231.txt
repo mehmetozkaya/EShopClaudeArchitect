@@ -1,0 +1,18 @@
+From: billing@harbordock.example
+To: purchasing@eshopclaude.example
+Subject: Invoice HD/2026/2231 for your order PO-7729
+
+Hello,
+
+this e-mail is our invoice HD/2026/2231, dated 25 November 2026, for
+your order PO-7729.
+
+We sent you 40 docking stations HD-11 Pro at 46.00 USD each, which
+makes 1,840.00 USD. We also put about two dozen patch cables into the
+box, for 48.00 USD all together.
+
+The total is 1,888.00 USD. Payment as agreed in our supply terms.
+
+Best regards
+Mirjam de Boer
+Harbor Dock Supply B.V., Rotterdam

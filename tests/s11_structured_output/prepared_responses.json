@@ -1,0 +1,147 @@
+[
+  {
+    "id": "msg_prepared_1",
+    "type": "message",
+    "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_prepared_1",
+        "name": "extract_invoice",
+        "input": {
+          "document_kind": "invoice",
+          "document_kind_detail": null,
+          "supplier_name": "Alder Peripherals GmbH",
+          "supplier_number": "S-1043",
+          "invoice_number": "AP-2026-0417",
+          "order_number": "PO-7714",
+          "invoice_date": "2026-11-20",
+          "due_date": "2026-12-04",
+          "currency": "USD",
+          "lines": [
+            {
+              "description": "AP-Dock 8, USB-C docking station",
+              "quantity": 200,
+              "quantity_words": null,
+              "unit_price": 41.0,
+              "amount": 8200.0
+            },
+            {
+              "description": "Power cable, EU, 1.5 m",
+              "quantity": 200,
+              "quantity_words": null,
+              "unit_price": 1.1,
+              "amount": 220.0
+            }
+          ],
+          "stated_total": 8420.0
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 1500,
+      "output_tokens": 300
+    }
+  },
+  {
+    "id": "msg_prepared_2",
+    "type": "message",
+    "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {
+        "type": "text",
+        "text": "I record this document."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_prepared_2",
+        "name": "extract_invoice",
+        "input": {
+          "document_kind": "invoice",
+          "document_kind_detail": null,
+          "supplier_name": "Harbor Dock Supply B.V.",
+          "supplier_number": null,
+          "invoice_number": "HD/2026/2231",
+          "order_number": "PO-7729",
+          "invoice_date": "2026-11-25",
+          "due_date": null,
+          "currency": "USD",
+          "lines": [
+            {
+              "description": "Docking station HD-11 Pro",
+              "quantity": 40,
+              "quantity_words": null,
+              "unit_price": 46.0,
+              "amount": 1840.0
+            },
+            {
+              "description": "Patch cables",
+              "quantity": null,
+              "quantity_words": "about two dozen",
+              "unit_price": null,
+              "amount": 48.0
+            }
+          ],
+          "stated_total": 1888.0
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 1500,
+      "output_tokens": 300
+    }
+  },
+  {
+    "id": "msg_prepared_3",
+    "type": "message",
+    "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_prepared_3",
+        "name": "extract_invoice",
+        "input": {
+          "document_kind": "other",
+          "document_kind_detail": "proforma invoice",
+          "supplier_name": "Lotus Port Electronics Ltd",
+          "supplier_number": null,
+          "invoice_number": "LP-PF-1188",
+          "order_number": "PO-7731",
+          "invoice_date": "2026-11-27",
+          "due_date": null,
+          "currency": "USD",
+          "lines": [
+            {
+              "description": "LP-D10, docking station",
+              "quantity": 500,
+              "quantity_words": null,
+              "unit_price": 33.5,
+              "amount": 16750.0
+            },
+            {
+              "description": "Sea freight to Rotterdam",
+              "quantity": 1,
+              "quantity_words": null,
+              "unit_price": 640.0,
+              "amount": 640.0
+            }
+          ],
+          "stated_total": 17390.0
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 1500,
+      "output_tokens": 300
+    }
+  }
+]

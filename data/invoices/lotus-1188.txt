@@ -1,0 +1,15 @@
+LOTUS PORT ELECTRONICS LTD
+Shenzhen, China
+
+PROFORMA INVOICE                              No. LP-PF-1188
+Date: 2026-11-27
+Buyer's order: PO-7731
+
+| Item                       | Quantity | Unit price | Amount        |
+| LP-D10, docking station    | 500      | 33.50 USD  | 16,750.00 USD |
+| Sea freight to Rotterdam   | 1        | 640.00 USD | 640.00 USD    |
+
+Total: 17,390.00 USD
+
+This proforma invoice is for the customs office. It is not a request
+for payment. The invoice follows with the goods.

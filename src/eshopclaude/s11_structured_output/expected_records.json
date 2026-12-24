@@ -1,0 +1,35 @@
+{
+  "alder-0417": {
+    "document_kind": "invoice",
+    "supplier_number": "S-1043",
+    "invoice_number": "AP-2026-0417",
+    "order_number": "PO-7714",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-12-04",
+    "currency": "USD",
+    "stated_total": 8420.0,
+    "lines": [[200, 41.0, 8200.0], [200, 1.1, 220.0]]
+  },
+  "harbor-2231": {
+    "document_kind": "invoice",
+    "supplier_number": null,
+    "invoice_number": "HD/2026/2231",
+    "order_number": "PO-7729",
+    "invoice_date": "2026-11-25",
+    "due_date": null,
+    "currency": "USD",
+    "stated_total": 1888.0,
+    "lines": [[40, 46.0, 1840.0], [null, null, 48.0]]
+  },
+  "lotus-1188": {
+    "document_kind": "other",
+    "supplier_number": null,
+    "invoice_number": "LP-PF-1188",
+    "order_number": "PO-7731",
+    "invoice_date": "2026-11-27",
+    "due_date": null,
+    "currency": "USD",
+    "stated_total": 17390.0,
+    "lines": [[500, 33.5, 16750.0], [1, 640.0, 640.0]]
+  }
+}

@@ -66,7 +66,7 @@ The first prompt says "check that the comments are accurate" and "be conservativ
 
 The examples use code of other services, and none of them is a line of the change.
 
-**For the review job of Section 9,** the parts "Report", "Skip" and "Severity" go into `team-setup/REVIEW.md`, beside the rules that stand there. The part on the form stays out: there, the schema gives a finding its form. To count per category, that schema first needs a field for the category.
+**For the review job of Section 9,** the parts "Report", "Skip" and "Severity" go into `team-setup/REVIEW.md`, beside the rules that stand there. There, the skip list takes the place of the sentence "Style and naming are a nit at most". The limit of three nits in one review stays, so in the job a fourth nit is left out. The part on the form stays out: there, the schema gives a finding its form. To count per category, that schema first needs a field for the category.
 
 ## What the two kept runs show
 
@@ -94,6 +94,7 @@ What we take from it: a vague prompt can work well on one change. But it does no
 
 - The comparison is not neutral. We wrote the change ourselves, with one problem for each of the four categories of the second prompt. So read the two runs as an example of what criteria do, and not as proof of how much better they are.
 - One run of each prompt is no measurement. The same prompt can give another answer tomorrow. A team tries a new prompt on many labeled changes before it switches a category on again.
+- The second example of the second prompt is close to our change: it is an untested branch too, and the finding of the kept run repeats a sentence of it.
 - The four known problems are ours. A model can find another real problem, and the labels say so.
 - The labels of the two runs are our decision. Another team can accept what we dismiss: that is why its own patterns belong in the prompt.
 - The prompt asks, and it does not guarantee. A rule that must always hold needs code.
