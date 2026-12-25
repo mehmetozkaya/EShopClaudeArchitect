@@ -16,6 +16,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **The course also adds supplier invoices** in `data/invoices/`. The suppliers, the invoices and their numbers are invented.
 - **Lab 3 adds eight harder documents** in `labs/lab3/documents/`, and a program that writes 100 more. They are invented too.
 - **The course also adds a long support case** in `data/long_case/`: a new customer with three orders, and a conversation of 40 messages. We wrote it.
+- **The course also adds nine support messages** in `data/support_messages.json`, for the escalation rules. We wrote them, too.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -71,7 +72,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1297 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1322 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -126,6 +127,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s11-batch-plan` | Section 11: the plan of a batch, the match of its results by `custom_id`, and the documents that go out again |
 | `lab3-extraction` | Lab 3: a data extraction pipeline on harder supplier documents, as four written steps: a schema with null, a retry loop, two examples and one real batch of 100 documents, with five kept live runs |
 | `s12-case-facts` | Section 12: the context of a long support conversation: trimmed tool results, a block with the case facts, a summary and the latest messages, with two kept live runs |
+| `s12-escalation-rules` | Section 12: the escalation rules of the support agent as one function, and the same rules with four examples as text for the system prompt |
 
 ## Folders
 
@@ -146,7 +148,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s09_ci_review/` | Section 9: the review job of a pull request, headless, with a schema and limits. Its own README says how to run it |
 | `src/eshopclaude/s10_prompt_precision/` | Section 10: a vague and a precise review prompt, and the count of the dismissed findings. Its own README says how to run it |
 | `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, the validation with its retry loop, and the batch plan. Its own README says how to run it |
-| `src/eshopclaude/s12_context_escalation/` | Section 12: the context of a long conversation, with the case facts outside of the summary. Its own README says how to run it |
+| `src/eshopclaude/s12_context_escalation/` | Section 12: the context of a long conversation, with the case facts outside of the summary, and the rules for an escalation. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `src/eshopclaude/lab3_invoice_pipeline/` | Lab 3: the schema, the loop, the examples and the batch of the pipeline, the 100 documents of the batch, and the script of the live runs |

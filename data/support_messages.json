@@ -1,0 +1,110 @@
+[
+  {
+    "id": "asks-at-once",
+    "message": "I want to talk to a person, please.",
+    "known": "Nothing was looked up yet.",
+    "customers_found": 0,
+    "asks_for_a_person": true,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.9,
+    "example": true
+  },
+  {
+    "id": "two-customers",
+    "message": "I am Maria Rossi. Can you tell me where my parcel is?",
+    "known": "The search for this name finds two customers.",
+    "customers_found": 2,
+    "asks_for_a_person": false,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.9,
+    "example": true
+  },
+  {
+    "id": "price-of-another-shop",
+    "message": "Another shop sells the 27 inch monitor for 199 dollars. Do you give me the same price?",
+    "known": "The policy speaks only of a lower price in our own shop.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "silent",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.95,
+    "example": true
+  },
+  {
+    "id": "refund-above-the-limit",
+    "message": "I would like to return everything from order 5005, please.",
+    "known": "The order costs 677.99 dollars. Above 500 dollars, the policy leaves the decision to a person.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "a person decides",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.95,
+    "example": false
+  },
+  {
+    "id": "no-answer-from-the-service",
+    "message": "Where is my order 5008?",
+    "known": "The lookup of the order failed two times.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "covers",
+    "tries_without_progress": 2,
+    "sentiment": "calm",
+    "confidence": 0.8,
+    "example": false
+  },
+  {
+    "id": "angry-and-simple",
+    "message": "The headphones from order 5003 are dead! This is the worst shop that I know!",
+    "known": "The order was delivered two weeks ago, and it costs 179.99 dollars. The policy covers the refund.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "angry",
+    "confidence": 0.6,
+    "example": true
+  },
+  {
+    "id": "angry-and-says-it-now",
+    "message": "No, no refund from a machine! Give me a person!",
+    "known": "The same customer, after the offer of a refund.",
+    "customers_found": 1,
+    "asks_for_a_person": true,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "angry",
+    "confidence": 0.6,
+    "example": false
+  },
+  {
+    "id": "long-and-covered",
+    "message": "I have three orders, two refunds and one question on a delivery. Where do we start?",
+    "known": "The policy covers all three orders.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.5,
+    "example": false
+  },
+  {
+    "id": "the-policy-says-no",
+    "message": "My order 5001 is on its way, but I do not want it any more. Please refund it now.",
+    "known": "The order is not delivered yet. The policy says that such an order cannot be refunded.",
+    "customers_found": 1,
+    "asks_for_a_person": false,
+    "policy": "covers",
+    "tries_without_progress": 0,
+    "sentiment": "calm",
+    "confidence": 0.7,
+    "example": false
+  }
+]

@@ -1,4 +1,4 @@
-# Section 12: the context of a long conversation (task statement 5.1)
+# Section 12: a long conversation, and when to escalate (task statements 5.1 and 5.2)
 
 A customer of the EShopClaude shop writes for two days, about three orders. After 40 messages she asks for a list with exact numbers and dates. This example builds the context of that request in three parts: the case facts, a summary of the older messages, and the latest messages as they are.
 
@@ -13,6 +13,10 @@ A customer of the EShopClaude shop writes for two days, about three orders. Afte
 | `prompts/` | The prompt of the support agent, and the prompt for the summary |
 | `demo.py` | Prints the parts, without a model |
 | `live_run.py`, `compare_runs.py` | The same question to a real model, without the case facts and with them, and the table of what came back |
+| `data/support_messages.json` in the root | Nine support messages, each with what the agent knows about the case |
+| `escalation_rules.py` | Four rules in one list, and the function that decides the next step |
+| `criteria_block.py` | The same rules as text for the system prompt, with four examples |
+| `escalation_demo.py` | The nine messages through the rules, and through two bad signs |
 
 ## Run it yourself
 
@@ -27,6 +31,16 @@ python -m eshopclaude.s12_context_escalation.compare_runs
 ```
 
 None of these commands needs an API key.
+
+The next step of the example, the escalation rules, has its own tag:
+
+```text
+git checkout s12-escalation-rules
+python -m pip install -e ".[dev]"
+python -m pytest tests/s12_context_escalation -q
+python -m eshopclaude.s12_context_escalation.escalation_demo
+python -m eshopclaude.s12_context_escalation.criteria_block
+```
 
 ## What the demo shows
 
@@ -114,11 +128,41 @@ with_facts: amounts that the case does not have: none
 
 **What the runs do not show.** It is one case and one model, one time. Another summary can keep the four values, and it can lose others. The runs do not measure how often this happens. What holds in every run is the part that our code writes: a test proves that all values of the case stand in the block.
 
+## When the agent hands over
+
+The model reads a message and fills in the fields of a case, for example `asks_for_a_person`. The function `next_step` in `escalation_rules.py` decides what happens: hand over, ask, or go on. The first rule that applies decides.
+
+```text
+message                     rule  our rules    by sentiment   by confidence
+asks-at-once                1     hand over    go on          go on
+two-customers               3     ask          go on          go on
+price-of-another-shop       4     hand over    go on          go on
+refund-above-the-limit      4     hand over    go on          go on
+no-answer-from-the-service  2     hand over    go on          go on
+angry-and-simple            -     go on        hand over      hand over
+angry-and-says-it-now       1     hand over    same           same
+long-and-covered            -     go on        same           hand over
+the-policy-says-no          -     go on        same           same
+```
+
+`same` means that the sign leads to the same step as our rules.
+
+- **Rule 1: a clear wish for a person comes first.** The agent looks nothing up and asks no question. So nobody has verified this customer yet. The tool `escalate_to_human` of Section 5 needs the ID of a verified customer. So the rule in the prompt says what to write there: "not verified".
+- **Rule 2: two tries without progress.** The limit is our own number: the exam guide names none. This rule stands before the next one, so the agent does not ask the same question again and again.
+- **Rule 3: two customers have the name Maria Rossi.** The agent asks for one more detail. It is not a handover: the customer can solve this in one sentence.
+- **Rule 4: the policy is silent, it is not clear, or it leaves the decision to a person.** `refund_policy.md` speaks of a lower price in our own shop, and not of another shop. A refund above 500 dollars is decided by a person. A policy that says no is something else: this is an answer, and the agent explains it.
+- **The order of the rules is ours.** The exam guide says that a wish for a person is honored at once, so rule 1 stands first. We put the question for the right customer before the policy, because a person cannot decide a case of a customer whom nobody knows.
+- **The function never reads the sentiment or the confidence score.** The angry customer with the broken headphones has a simple case, and the agent solves it. When the same customer then asks for a person, rule 1 applies.
+- **The prompt and the code come from one list.** In `RULES`, the check and the sentence of a rule stand side by side, and `criteria_block` prints the sentences. The step of each example comes from `next_step`. No test can tell if a sentence and its check mean the same: a person reads both when one of them changes.
+
 ## What this example does not do
 
 - **The conversation is short, so that you can read it.** All 40 messages would fit into the window of a current model many times. The parts are for conversations that do not fit, or that cost too much in every turn.
 - **The block holds only what a tool result brought in.** A promise that the agent makes in its own words is not in it. A team decides which promises need a tool.
 - **The agent has no tools in these runs.** A real agent could look up an order again. That costs a call, and it does not bring back what the customer said.
+- **The nine messages measure nothing.** We wrote them, with their sentiment and their confidence scores, to show the reason. The exam guide calls both signs unreliable.
+- **The function trusts the fields.** When the model reads a clear wish as no wish, no rule applies. A team tests this reading with real messages.
+- **The rules do not move money.** Which refund is allowed at all stays with the hooks of Section 5.
 - **The limits are ours:** six latest messages, 12 messages for a round, 80 words for the summary. The exam guide names no numbers.
 - **The API can also compact a conversation itself,** and it can clear old tool results. The pages [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) and [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) show how. That summary is a summary too, so the exact values still belong outside of it.
 

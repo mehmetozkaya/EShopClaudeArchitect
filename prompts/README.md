@@ -35,5 +35,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `29_ce08-ce09-ce10.md` | none | Three coding exercises: CE08, The invoice schema check, CE09, The validation and retry loop, and CE10, The batch window: for each one the file of the student, the solution and the evaluation file |
 | `30_lab3-extraction.md` | `lab3-extraction` | Lab 3: eight harder supplier documents, the pipeline in four written steps, a program that writes the 100 documents of a batch, the script of the live runs, five kept live runs and their tests |
 | `31_s12-case-facts.md` | `s12-case-facts` | Section 12: a long support case as data, the trim of an order, the case facts, the builder of the context and two kept live runs, with their tests |
+| `32_s12-escalation-rules.md` | `s12-escalation-rules` | Section 12: nine support messages, four escalation rules in one list, the text for the system prompt and a table with two bad signs, with their tests |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."
