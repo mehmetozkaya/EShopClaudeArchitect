@@ -72,7 +72,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1322 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1361 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
