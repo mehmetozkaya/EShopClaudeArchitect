@@ -1,0 +1,215 @@
+[
+  {
+    "id": 5011,
+    "buyerId": "buyer-1007",
+    "createdAt": "2026-11-22T10:05:00Z",
+    "updatedAt": "2026-11-27T13:40:00Z",
+    "status": "Delivered",
+    "shippedAt": "2026-11-24T08:15:00Z",
+    "deliveredAt": "2026-11-27T13:40:00Z",
+    "channel": "storefront",
+    "storefrontVersion": "4.12.0",
+    "locale": "en-SE",
+    "subtotal": 69.9,
+    "shippingCost": 0.0,
+    "discountCode": null,
+    "discountAmount": 0.0,
+    "total": 69.9,
+    "lines": [
+      {
+        "id": 21,
+        "orderId": 5011,
+        "productId": 6,
+        "productName": "Laptop Stand",
+        "sku": "LS-0006",
+        "unitPrice": 34.95,
+        "quantity": 2,
+        "weightGrams": 1180,
+        "warehouse": "RTM-2"
+      }
+    ],
+    "shippingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "billingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "payment": {
+      "method": "card",
+      "processor": "sample-pay",
+      "authorizationId": "A-90311",
+      "capturedAt": "2026-11-22T10:05:00Z"
+    },
+    "shipment": {
+      "carrier": "sample-post",
+      "service": "standard",
+      "trackingNumber": "SP-88120417",
+      "labelId": "L-44017",
+      "parcels": 1
+    },
+    "riskCheck": {
+      "score": 0.03,
+      "result": "passed",
+      "checkedAt": "2026-11-22T10:05:00Z"
+    },
+    "marketing": {
+      "source": "newsletter",
+      "campaign": "autumn-desk"
+    },
+    "audit": {
+      "createdBy": "storefront",
+      "version": 3,
+      "correlationId": "c-5f1e02"
+    }
+  },
+  {
+    "id": 5012,
+    "buyerId": "buyer-1007",
+    "createdAt": "2026-11-28T19:22:00Z",
+    "updatedAt": "2026-12-03T09:55:00Z",
+    "status": "Delivered",
+    "shippedAt": "2026-11-30T07:50:00Z",
+    "deliveredAt": "2026-12-03T09:55:00Z",
+    "channel": "storefront",
+    "storefrontVersion": "4.12.0",
+    "locale": "en-SE",
+    "subtotal": 249.0,
+    "shippingCost": 0.0,
+    "discountCode": null,
+    "discountAmount": 0.0,
+    "total": 249.0,
+    "lines": [
+      {
+        "id": 22,
+        "orderId": 5012,
+        "productId": 4,
+        "productName": "27\" Monitor",
+        "sku": "MO-0004",
+        "unitPrice": 249.0,
+        "quantity": 1,
+        "weightGrams": 5400,
+        "warehouse": "RTM-2"
+      }
+    ],
+    "shippingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "billingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "payment": {
+      "method": "card",
+      "processor": "sample-pay",
+      "authorizationId": "A-90877",
+      "capturedAt": "2026-11-28T19:22:00Z"
+    },
+    "shipment": {
+      "carrier": "sample-post",
+      "service": "standard",
+      "trackingNumber": "SP-88131902",
+      "labelId": "L-44390",
+      "parcels": 1
+    },
+    "riskCheck": {
+      "score": 0.05,
+      "result": "passed",
+      "checkedAt": "2026-11-28T19:22:00Z"
+    },
+    "marketing": {
+      "source": "newsletter",
+      "campaign": "black-friday"
+    },
+    "audit": {
+      "createdBy": "storefront",
+      "version": 3,
+      "correlationId": "c-71ab9c"
+    }
+  },
+  {
+    "id": 5013,
+    "buyerId": "buyer-1007",
+    "createdAt": "2026-12-06T08:47:00Z",
+    "updatedAt": "2026-12-06T08:47:00Z",
+    "status": "Processing",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "channel": "storefront",
+    "storefrontVersion": "4.12.0",
+    "locale": "en-SE",
+    "subtotal": 179.99,
+    "shippingCost": 0.0,
+    "discountCode": null,
+    "discountAmount": 0.0,
+    "total": 179.99,
+    "lines": [
+      {
+        "id": 23,
+        "orderId": 5013,
+        "productId": 5,
+        "productName": "Noise-Cancelling Headphones",
+        "sku": "HP-0005",
+        "unitPrice": 179.99,
+        "quantity": 1,
+        "weightGrams": 410,
+        "warehouse": "RTM-2"
+      }
+    ],
+    "shippingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "billingAddress": {
+      "name": "Sofia Lindgren",
+      "street": "Exempelgatan 12",
+      "postalCode": "111 22",
+      "city": "Stockholm",
+      "country": "SE"
+    },
+    "payment": {
+      "method": "card",
+      "processor": "sample-pay",
+      "authorizationId": "A-91240",
+      "capturedAt": "2026-12-06T08:47:00Z"
+    },
+    "shipment": {
+      "carrier": "sample-post",
+      "service": "standard",
+      "trackingNumber": null,
+      "labelId": null,
+      "parcels": 0
+    },
+    "riskCheck": {
+      "score": 0.02,
+      "result": "passed",
+      "checkedAt": "2026-12-06T08:47:00Z"
+    },
+    "marketing": {
+      "source": "newsletter",
+      "campaign": "december-gifts"
+    },
+    "audit": {
+      "createdBy": "storefront",
+      "version": 1,
+      "correlationId": "c-9d03e7"
+    }
+  }
+]

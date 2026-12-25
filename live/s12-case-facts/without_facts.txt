@@ -1,0 +1,46 @@
+Live run of 2026-12-25T15:41:53Z, model claude-opus-5-6, anthropic 2.24.0
+A real model answered the last question of a long case. Kept as it came.
+Command: python -m eshopclaude.s12_context_escalation.live_run without_facts
+Sizes in tokens: order_full=685, history_full=4832, order_trimmed=120, history_trimmed=2679
+
+--- Summary, round 1: messages 1 to 12, 78 words
+Sofia Lindgren (sofia.lindgren@example.com, buyer-1007, orders 5011, 5012, 5013) reported that one of two laptop stands in order 5011, delivered 27 November 2026, arrived bent and cannot hold a laptop. The other is fine. A refund of 34.95 dollars for one stand was approved (R-5011-1). She was told the money will be on her card by 14 December 2026 and no return is needed. She asked for invoices in Swedish and was told only English and German are available.
+
+--- Summary, round 2: messages 13 to 24, 86 words
+Sofia Lindgren (sofia.lindgren@example.com, buyer-1007, orders 5011, 5012, 5013) was approved a 34.95 dollar refund (R-5011-1) for one bent laptop stand in order 5011, on her card by 14 December 2026, no return needed. English invoices are fine. She will unsubscribe one of two newsletter addresses herself. Her 10 dollar voucher is valid for her next order until the end of January. Her monitor (order 5012, ordered 28 November, 249 dollars) now costs 219. The agent offered to book the 30 dollar difference; her confirmation is pending.
+
+--- Summary, round 3: messages 25 to 36, 83 words
+Sofia Lindgren (sofia.lindgren@example.com, buyer-1007) has two approved refunds: 34.95 dollars (R-5011-1, bent laptop stand, order 5011, no return needed) by 14 December 2026, and 30 dollars (R-5012-1, monitor price drop, order 5012) by 15 December. Her 10 dollar voucher is valid for her next order until the end of January. She will unsubscribe one newsletter address herself. Her headphones (order 5013, 179.99 dollars, ordered 6 December) are still processing. They are a present, needed before 19 December; this is noted, but not promised.
+
+--- What stands before the latest messages
+# Summary of the earlier conversation
+Sofia Lindgren (sofia.lindgren@example.com, buyer-1007) has two approved refunds: 34.95 dollars (R-5011-1, bent laptop stand, order 5011, no return needed) by 14 December 2026, and 30 dollars (R-5012-1, monitor price drop, order 5012) by 15 December. Her 10 dollar voucher is valid for her next order until the end of January. She will unsubscribe one newsletter address herself. Her headphones (order 5013, 179.99 dollars, ordered 6 December) are still processing. They are a present, needed before 19 December; this is noted, but not promised.
+
+# The latest messages
+
+--- Then the latest 4 messages, and the question
+One last thing. My employer pays me back for these orders, and accounting wants a list. For each of my orders, please write: the order number, the day of the order, what I paid, what I get back, and by which day. And write down the day for the present once more.
+
+--- The answer: input_tokens=530, output_tokens=493
+Here is the list for accounting. Some values are missing from this conversation, and I have marked them.
+
+Order 5011 (laptop stand)
+Day of the order: missing
+Paid: missing
+You get back: 34.95 dollars (refund R-5011-1), by 14 December 2026
+
+Order 5012 (monitor)
+Day of the order: missing
+Paid: missing
+You get back: 30.00 dollars (refund R-5012-1, price drop), by 15 December 2026
+
+Order 5013 (headphones)
+Day of the order: 6 December 2026
+Paid: 179.99 dollars
+You get back: nothing, there is no refund on this order
+
+The two refunds come to 64.95 dollars in total.
+
+For orders 5011 and 5012, please take the order day and the amount paid from your order confirmations before you send the list.
+
+The present: you need the headphones before 19 December 2026. This is noted on our side, but the order is still processing and I cannot promise delivery by then.

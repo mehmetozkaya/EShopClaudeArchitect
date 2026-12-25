@@ -1,0 +1,48 @@
+[
+  {
+    "id": "msg_prepared_1", "type": "message", "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {"type": "thinking"},
+      {"type": "text", "text": "Sofia Lindgren had a bent laptop stand from order 5011. Her refund is booked."}
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 500, "output_tokens": 40}
+  },
+  {
+    "id": "msg_prepared_2", "type": "message", "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {"type": "text", "text": "Sofia Lindgren got a refund for a bent laptop stand from order 5011. She asked about invoices, the newsletter and a voucher. A monitor became cheaper."}
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 510, "output_tokens": 41}
+  },
+  {
+    "id": "msg_prepared_3", "type": "message", "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {"type": "text", "text": "Sofia Lindgren got two refunds, for a laptop stand and for a monitor. Her headphones are a present for later in December."}
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 520, "output_tokens": 42}
+  },
+  {
+    "id": "msg_prepared_4", "type": "message", "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {"type": "text", "text": "I know two refunds, for a laptop stand and for a monitor. The order numbers, the days and the amounts are missing here."}
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 530, "output_tokens": 43}
+  },
+  {
+    "id": "msg_prepared_5", "type": "message", "role": "assistant",
+    "model": "a-prepared-model",
+    "content": [
+      {"type": "text", "text": "Order 5011: ordered on 22 November 2026, paid 69.90 dollars, 34.95 dollars back by 14 December 2026.\nOrder 5012: ordered on 28 November 2026, paid 249.00 dollars, 30.00 dollars back by 15 December 2026.\nOrder 5013: ordered on 6 December 2026, paid 179.99 dollars, nothing back. You need the present before 19 December 2026."}
+    ],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 900, "output_tokens": 150}
+  }
+]

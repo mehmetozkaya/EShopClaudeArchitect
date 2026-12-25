@@ -1,0 +1,47 @@
+{
+  "kind": "live run",
+  "date": "2026-12-25T15:41:53Z",
+  "command": "python -m eshopclaude.s12_context_escalation.live_run without_facts",
+  "python": "3.14.11",
+  "sdk": "2.24.0",
+  "asked_model": "claude-opus-5-6",
+  "model": "claude-opus-5-6",
+  "summaries": [
+    {
+      "messages": "1 to 12",
+      "words": 78,
+      "model": "claude-opus-5-6",
+      "text": "Sofia Lindgren (sofia.lindgren@example.com, buyer-1007, orders 5011, 5012, 5013) reported that one of two laptop stands in order 5011, delivered 27 November 2026, arrived bent and cannot hold a laptop. The other is fine. A refund of 34.95 dollars for one stand was approved (R-5011-1). She was told the money will be on her card by 14 December 2026 and no return is needed. She asked for invoices in Swedish and was told only English and German are available.",
+      "input_tokens": 703,
+      "output_tokens": 171
+    },
+    {
+      "messages": "13 to 24",
+      "words": 86,
+      "model": "claude-opus-5-6",
+      "text": "Sofia Lindgren (sofia.lindgren@example.com, buyer-1007, orders 5011, 5012, 5013) was approved a 34.95 dollar refund (R-5011-1) for one bent laptop stand in order 5011, on her card by 14 December 2026, no return needed. English invoices are fine. She will unsubscribe one of two newsletter addresses herself. Her 10 dollar voucher is valid for her next order until the end of January. Her monitor (order 5012, ordered 28 November, 249 dollars) now costs 219. The agent offered to book the 30 dollar difference; her confirmation is pending.",
+      "input_tokens": 767,
+      "output_tokens": 211
+    },
+    {
+      "messages": "25 to 36",
+      "words": 83,
+      "model": "claude-opus-5-6",
+      "text": "Sofia Lindgren (sofia.lindgren@example.com, buyer-1007) has two approved refunds: 34.95 dollars (R-5011-1, bent laptop stand, order 5011, no return needed) by 14 December 2026, and 30 dollars (R-5012-1, monitor price drop, order 5012) by 15 December. Her 10 dollar voucher is valid for her next order until the end of January. She will unsubscribe one newsletter address herself. Her headphones (order 5013, 179.99 dollars, ordered 6 December) are still processing. They are a present, needed before 19 December; this is noted, but not promised.",
+      "input_tokens": 840,
+      "output_tokens": 213
+    }
+  ],
+  "context": "# Summary of the earlier conversation\nSofia Lindgren (sofia.lindgren@example.com, buyer-1007) has two approved refunds: 34.95 dollars (R-5011-1, bent laptop stand, order 5011, no return needed) by 14 December 2026, and 30 dollars (R-5012-1, monitor price drop, order 5012) by 15 December. Her 10 dollar voucher is valid for her next order until the end of January. She will unsubscribe one newsletter address herself. Her headphones (order 5013, 179.99 dollars, ordered 6 December) are still processing. They are a present, needed before 19 December; this is noted, but not promised.\n\n# The latest messages",
+  "latest_messages": 4,
+  "question": "One last thing. My employer pays me back for these orders, and accounting wants a list. For each of my orders, please write: the order number, the day of the order, what I paid, what I get back, and by which day. And write down the day for the present once more.",
+  "answer": "Here is the list for accounting. Some values are missing from this conversation, and I have marked them.\n\nOrder 5011 (laptop stand)\nDay of the order: missing\nPaid: missing\nYou get back: 34.95 dollars (refund R-5011-1), by 14 December 2026\n\nOrder 5012 (monitor)\nDay of the order: missing\nPaid: missing\nYou get back: 30.00 dollars (refund R-5012-1, price drop), by 15 December 2026\n\nOrder 5013 (headphones)\nDay of the order: 6 December 2026\nPaid: 179.99 dollars\nYou get back: nothing, there is no refund on this order\n\nThe two refunds come to 64.95 dollars in total.\n\nFor orders 5011 and 5012, please take the order day and the amount paid from your order confirmations before you send the list.\n\nThe present: you need the headphones before 19 December 2026. This is noted on our side, but the order is still processing and I cannot promise delivery by then.",
+  "input_tokens": 530,
+  "output_tokens": 493,
+  "sizes": {
+    "order_full": 685,
+    "history_full": 4832,
+    "order_trimmed": 120,
+    "history_trimmed": 2679
+  }
+}

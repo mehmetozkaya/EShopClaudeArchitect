@@ -14,6 +14,7 @@ Compare: the tests of this repository use prepared responses, in `tests/`. A pre
 | `s09-ci-review/` | Section 9: the review job, the first review and the review after a second commit | `python -m eshopclaude.s09_ci_review.live_run` |
 | `s10-review-prompt/` | Section 10: one change, reviewed with a vague prompt and with a precise one | `python -m eshopclaude.s10_prompt_precision.live_run` |
 | `s11-invoice-schema/` | Section 11: three supplier documents with a forced tool and with a strict tool, and the error of a model that refuses a forced tool | `python -m eshopclaude.s11_structured_output.live_run` |
+| `s12-case-facts/` | Section 12: the last question of a long support conversation, without the case facts and with them | `python -m eshopclaude.s12_context_escalation.live_run` |
 | `../labs/lab1/recorded/` | Lab 1: the support agent with escalation, eight runs | `python -m eshopclaude.lab1_support_agent.live_run` |
 | `../labs/lab2/recorded/` | Lab 2: step 5, plan mode or direct execution, four runs | `python -m eshopclaude.lab2_team_setup.live_run` |
 | `../labs/lab3/recorded/` | Lab 3: eight supplier documents in three steps, and one real batch of 100 documents | `python -m eshopclaude.lab3_invoice_pipeline.live_run` |
