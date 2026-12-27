@@ -72,7 +72,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1361 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1444 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -96,7 +96,7 @@ Open a new terminal, and check it with `claude --version`: you should see a vers
 
 ## Live runs (optional)
 
-You can make every live run yourself, with an API key: `live/README.md` says how. To use another model, set `ANTHROPIC_MODEL`.
+You do not need one, and you do not need to pay anything to follow the course: every live run is kept. If you want to, you can make each one yourself, with an API key. It is billed to that key: `live/README.md` says how, and what each of our runs cost. To use another model, set `ANTHROPIC_MODEL`.
 
 ## Checkpoints
 
@@ -128,6 +128,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `lab3-extraction` | Lab 3: a data extraction pipeline on harder supplier documents, as four written steps: a schema with null, a retry loop, two examples and one real batch of 100 documents, with five kept live runs |
 | `s12-case-facts` | Section 12: the context of a long support conversation: trimmed tool results, a block with the case facts, a summary and the latest messages, with two kept live runs |
 | `s12-escalation-rules` | Section 12: the escalation rules of the support agent as one function, and the same rules with four examples as text for the system prompt |
+| `s13-confidence-routing` | Section 13: 90 supplier documents read with a confidence for each value, the accuracy by kind and field, a limit for each cell, the way of every value, and one kept live run |
 
 ## Folders
 
@@ -149,6 +150,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s10_prompt_precision/` | Section 10: a vague and a precise review prompt, and the count of the dismissed findings. Its own README says how to run it |
 | `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, the validation with its retry loop, and the batch plan. Its own README says how to run it |
 | `src/eshopclaude/s12_context_escalation/` | Section 12: the context of a long conversation, with the case facts outside of the summary, and the rules for an escalation. Its own README says how to run it |
+| `src/eshopclaude/s13_reliability/` | Section 13: which extracted values a person checks. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `src/eshopclaude/lab3_invoice_pipeline/` | Lab 3: the schema, the loop, the examples and the batch of the pipeline, the 100 documents of the batch, and the script of the live runs |

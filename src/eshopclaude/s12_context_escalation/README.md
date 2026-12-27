@@ -130,7 +130,7 @@ with_facts: amounts that the case does not have: none
 
 ## When the agent hands over
 
-The model reads a message and fills in the fields of a case, for example `asks_for_a_person`. The function `next_step` in `escalation_rules.py` decides what happens: hand over, ask, or go on. The first rule that applies decides.
+The model reads the message: does the customer ask for a person, and what does the policy say? The search gives the number of customers, and our code counts the tries. The function `next_step` in `escalation_rules.py` decides what happens: hand over, ask, or go on. The first rule that applies decides.
 
 ```text
 message                     rule  our rules    by sentiment   by confidence

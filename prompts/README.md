@@ -37,5 +37,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `31_s12-case-facts.md` | `s12-case-facts` | Section 12: a long support case as data, the trim of an order, the case facts, the builder of the context and two kept live runs, with their tests |
 | `32_s12-escalation-rules.md` | `s12-escalation-rules` | Section 12: nine support messages, four escalation rules in one list, the text for the system prompt and a table with two bad signs, with their tests |
 | `33_ce12-ce11.md` | none | Two coding exercises: CE12, Escalate or resolve, and CE11, The case facts block: for each one the file of the student, the solution and the evaluation file |
+| `34_s13-confidence-routing.md` | `s13-confidence-routing` | Section 13: 90 documents with their papers, a tool with a confidence for each value, the accuracy table, the limits, the router, the sample and one kept live run, with their tests, and what every live run of the course cost |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

@@ -1,0 +1,3164 @@
+{
+ "kind": "live run",
+ "date": "2026-12-27T08:03:59Z",
+ "command": "python -m eshopclaude.s13_reliability.live_run",
+ "python": "3.14.11",
+ "sdk": "2.24.0",
+ "asked_model": "claude-opus-5-6",
+ "model": "claude-opus-5-6",
+ "input_tokens": 176778,
+ "output_tokens": 46436,
+ "price": 0.8179,
+ "documents": {
+  "pdf-01": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1924,
+   "output_tokens": 470,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5201",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8001",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-02",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-01",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 1450.61,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-02": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1937,
+   "output_tokens": 477,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5202",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8002",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-03",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "stated_total": {
+     "value": 9044.12,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-03": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1971,
+   "output_tokens": 467,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5203",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-04",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4682.06,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-04": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1926,
+   "output_tokens": 458,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5204",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8004",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-05",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-04",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 4048.38,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-05": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1951,
+   "output_tokens": 468,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5205",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8005",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-06",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 3629.5,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-06": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1978,
+   "output_tokens": 527,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5206",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8006",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-07",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2427.48,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-07": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1922,
+   "output_tokens": 455,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5207",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8007",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-08",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-07",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 82.47,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-08": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1950,
+   "output_tokens": 435,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5208",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8008",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-09",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1793.33,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-09": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1978,
+   "output_tokens": 500,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5209",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8009",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-10",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "stated_total": {
+     "value": 5969.4,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-10": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1921,
+   "output_tokens": 476,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5210",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8010",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-11",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-10",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 4472.02,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-11": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1942,
+   "output_tokens": 505,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5211",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8011",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-12",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "stated_total": {
+     "value": 2735.93,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-12": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1983,
+   "output_tokens": 482,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5212",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8012",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-13",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 13417.25,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-13": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1924,
+   "output_tokens": 417,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5213",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8013",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-14",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-13",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 1303.05,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-14": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1941,
+   "output_tokens": 717,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5214",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-15",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 8349.64,
+     "confidence": 0.96
+    },
+    "conflict_detected": true,
+    "conflict_note": "Line 1 (AP-Cam 3): 62 x 109.50 = 6,789.00, but the document prints 6,879.00 (90.00 more, possibly swapped digits). The printed VAT and total are built on 6,879.00 and add up with it. With 6,789.00 the total would be about 8,242.54, which is 107.10 less."
+   },
+   "errors": []
+  },
+  "pdf-15": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1983,
+   "output_tokens": 447,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5215",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8015",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-16",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4275.55,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-16": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1926,
+   "output_tokens": 426,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5216",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8016",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-17",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-16",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 3785.39,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-17": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1949,
+   "output_tokens": 454,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5217",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8017",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-18",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2700.11,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-18": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1982,
+   "output_tokens": 772,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5218",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8018",
+     "confidence": 0.96
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-19",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 13150.61,
+     "confidence": 0.65
+    },
+    "conflict_detected": true,
+    "conflict_note": "The amounts do not add up to the total. Items 9,855.00 + 14.30 + 1,066.00, freight 40.00 and VAT 2,085.31 give 13,060.61, but the document prints 13,150.61, which is 90.00 more. The line amounts and the VAT (19 % of 10,975.30) are correct in themselves."
+   },
+   "errors": []
+  },
+  "pdf-19": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1922,
+   "output_tokens": 448,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5219",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8019",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-20",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-19",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 62.71,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-20": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1938,
+   "output_tokens": 482,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5220",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8020",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-01",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1353.03,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-01": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1958,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5231",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8031",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-12",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-11",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 4231.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-02": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1972,
+   "output_tokens": 339,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5232",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8032",
+     "confidence": 0.99
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-13",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 726.75,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-03": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2031,
+   "output_tokens": 420,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5233",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8033",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-14",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 2857.75,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-04": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1940,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5234",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8034",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-15",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-14",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 1012.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-05": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1989,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5235",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8035",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-16",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1869.0,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-06": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2002,
+   "output_tokens": 388,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5236",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-17",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 4876.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-07": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1945,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5237",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8037",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-18",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-17",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 2023.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-08": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1962,
+   "output_tokens": 336,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5238",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8038",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-19",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 2921.25,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-09": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2036,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5239",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8039",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-20",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 6984.25,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-10": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1942,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5240",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8040",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-01",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2026-12-31",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 2944.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-11": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1992,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5241",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8041",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-02",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4063.5,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-12": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2015,
+   "output_tokens": 408,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5242",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8042",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-03",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 6437.5,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-13": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1958,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5243",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8043",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-04",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-03",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 3955.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-14": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1976,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5244",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8044",
+     "confidence": 0.99
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-05",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 2978.25,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-15": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2029,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5245",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8045",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-06",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 2268.25,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-16": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1936,
+   "output_tokens": 345,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5246",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8046",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-07",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-06",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 736.0,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-17": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1959,
+   "output_tokens": 331,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5247",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-08",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1555.5,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-18": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2017,
+   "output_tokens": 393,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5248",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8048",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-09",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4286.5,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-19": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1955,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5249",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8049",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-10",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-09",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 1747.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-20": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1976,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5250",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8050",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-11",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2607.75,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-01": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1932,
+   "output_tokens": 659,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5261",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8061",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-02",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": "2027-01-01",
+     "confidence": 0.9
+    },
+    "stated_total": {
+     "value": 754.46,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-02": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1958,
+   "output_tokens": 669,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5262",
+     "confidence": 0.93
+    },
+    "order_number": {
+     "value": "PO-8062",
+     "confidence": 0.66
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-03",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 5077.85,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-03": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1995,
+   "output_tokens": 642,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5263",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8063",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-04",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4559.49,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-04": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1937,
+   "output_tokens": 894,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5264",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8069",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.95
+    },
+    "invoice_date": {
+     "value": "2026-12-05",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": "2027-01-04",
+     "confidence": 0.93
+    },
+    "stated_total": {
+     "value": 2715.58,
+     "confidence": 0.96
+    },
+    "conflict_detected": true,
+    "conflict_note": "The line amount does not fit its quantity and price: 52 x 41.00 = 2,132.00, but the document prints 2,222.00. The VAT (433.58) and the total (2,715.58) are calculated from the printed 2,222.00 plus freight 60.00. With 2,132.00 the total would be 2,608.48."
+   },
+   "errors": []
+  },
+  "scan-05": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1954,
+   "output_tokens": 716,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5265",
+     "confidence": 0.93
+    },
+    "order_number": {
+     "value": "PO-8065",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-06",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 10793.3,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-06": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1997,
+   "output_tokens": 747,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5266",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8066",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-07",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 13233.87,
+     "confidence": 0.93
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-07": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1931,
+   "output_tokens": 670,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5267",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8067",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-08",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": "2027-01-07",
+     "confidence": 0.93
+    },
+    "stated_total": {
+     "value": 143.16,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-08": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1968,
+   "output_tokens": 793,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5268",
+     "confidence": 0.95
+    },
+    "order_number": {
+     "value": "PO-8068",
+     "confidence": 0.66
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.5
+    },
+    "invoice_date": {
+     "value": "2026-12-09",
+     "confidence": 0.93
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "stated_total": {
+     "value": 6059.48,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-09": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1972,
+   "output_tokens": 474,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5269",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-10",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "stated_total": {
+     "value": 3359.73,
+     "confidence": 0.93
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-10": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1933,
+   "output_tokens": 792,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5270",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8070",
+     "confidence": 0.88
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.88
+    },
+    "invoice_date": {
+     "value": "2026-12-11",
+     "confidence": 0.94
+    },
+    "due_date": {
+     "value": "2027-01-10",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 586.67,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-11": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1965,
+   "output_tokens": 1004,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5271",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8071",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-12",
+     "confidence": 0.8
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1256.76,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-12": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1995,
+   "output_tokens": 646,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5272",
+     "confidence": 0.6
+    },
+    "order_number": {
+     "value": "PO-8072",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-13",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 7389.9,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-13": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1931,
+   "output_tokens": 553,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5273",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8673",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-14",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-13",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 606.9,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-14": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1950,
+   "output_tokens": 754,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5274",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8074",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-15",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4276.27,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-15": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1994,
+   "output_tokens": 565,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5275",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8675",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-16",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 4111.33,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-16": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1937,
+   "output_tokens": 530,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5276",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8076",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-17",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-16",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 2303.84,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-17": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1965,
+   "output_tokens": 713,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5277",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8017",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-18",
+     "confidence": 0.93
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 9863.91,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-18": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1997,
+   "output_tokens": 753,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5278",
+     "confidence": 0.95
+    },
+    "order_number": {
+     "value": "PO-8078",
+     "confidence": 0.66
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.95
+    },
+    "invoice_date": {
+     "value": "2026-12-19",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 12181.2,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-19": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1931,
+   "output_tokens": 503,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5279",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8019",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-20",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-19",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 165.05,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-20": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1947,
+   "output_tokens": 666,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5280",
+     "confidence": 0.66
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-01",
+     "confidence": 0.92
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 5619.18,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-21": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1978,
+   "output_tokens": 451,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5221",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8021",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-02",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 5032.15,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-22": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1921,
+   "output_tokens": 478,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5222",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8022",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-03",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-02",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 3719.94,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-23": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1954,
+   "output_tokens": 474,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5223",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8023",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-04",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2465.09,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-24": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1986,
+   "output_tokens": 500,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5224",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8024",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-05",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 12195.12,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-25": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1912,
+   "output_tokens": 422,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5225",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-06",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-05",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 1155.49,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-26": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1949,
+   "output_tokens": 455,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5226",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8026",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-07",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 7440.95,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-27": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1985,
+   "output_tokens": 494,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5227",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8027",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-08",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 5862.3,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-28": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1926,
+   "output_tokens": 429,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5228",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8028",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-09",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-08",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 3480.75,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-29": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1941,
+   "output_tokens": 488,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5229",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8029",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-10",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 13539.82,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "pdf-30": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1980,
+   "output_tokens": 464,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5230",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8030",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-11",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 12007.93,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-21": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2036,
+   "output_tokens": 603,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5251",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8051",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-12",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 6484.75,
+     "confidence": 0.85
+    },
+    "conflict_detected": true,
+    "conflict_note": "The amounts do not add up to the stated total: 1,211.25 + 2,944.00 + 2,194.50 + 45.00 transport = 6,394.75 USD, but the document states 6,484.75 USD (90.00 USD more). Each line amount agrees with its quantity and unit price."
+   },
+   "errors": []
+  },
+  "email-22": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1942,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5252",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8052",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-13",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-12",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 2668.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-23": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1992,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5253",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8053",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-14",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 3750.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-24": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2015,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5254",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8054",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-15",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 5848.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-25": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1958,
+   "output_tokens": 346,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5255",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8055",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-16",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-15",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 3679.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-26": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1962,
+   "output_tokens": 336,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5256",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8056",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-17",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2664.75,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-27": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2029,
+   "output_tokens": 414,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5257",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": "PO-8057",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-18",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 3816.25,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-28": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1923,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5258",
+     "confidence": 0.99
+    },
+    "order_number": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.99
+    },
+    "invoice_date": {
+     "value": "2026-12-19",
+     "confidence": 0.99
+    },
+    "due_date": {
+     "value": "2027-01-18",
+     "confidence": 0.99
+    },
+    "stated_total": {
+     "value": 460.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-29": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1989,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5259",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8059",
+     "confidence": 0.97
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-20",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 1242.0,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "email-30": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 2017,
+   "output_tokens": 340,
+   "record": {
+    "invoice_number": {
+     "value": "HD/2026/5260",
+     "confidence": 0.98
+    },
+    "order_number": {
+     "value": "PO-8060",
+     "confidence": 0.98
+    },
+    "supplier_number": {
+     "value": "S-1050",
+     "confidence": 0.98
+    },
+    "invoice_date": {
+     "value": "2026-12-01",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 3697.0,
+     "confidence": 0.98
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-21": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1991,
+   "output_tokens": 666,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5281",
+     "confidence": 0.95
+    },
+    "order_number": {
+     "value": "PO-3631",
+     "confidence": 0.6
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.95
+    },
+    "invoice_date": {
+     "value": "2026-12-02",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 2422.48,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-22": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1937,
+   "output_tokens": 727,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5282",
+     "confidence": 0.95
+    },
+    "order_number": {
+     "value": "PO-8082",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.95
+    },
+    "invoice_date": {
+     "value": "2026-12-03",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": "2027-01-02",
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 11520.39,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-23": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1947,
+   "output_tokens": 758,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-528#",
+     "confidence": 0.1
+    },
+    "order_number": {
+     "value": "PO-8083",
+     "confidence": 0.65
+    },
+    "supplier_number": {
+     "value": null,
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-04",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 944.27,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-24": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1998,
+   "output_tokens": 917,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5284",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8084",
+     "confidence": 0.85
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-05",
+     "confidence": 0.93
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 6257.77,
+     "confidence": 0.8
+    },
+    "conflict_detected": true,
+    "conflict_note": "The amounts do not add up to the printed total. Lines 492.00 + 475.00 + 4,161.00 + freight 55.00 = 5,183.00; VAT 19 % = 984.77 (matches the document); sum 6,167.77. The document prints TOTAL EUR 6,257.77, which is 90.00 more."
+   },
+   "errors": []
+  },
+  "scan-25": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1931,
+   "output_tokens": 664,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5285",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8085",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-06",
+     "confidence": 0.98
+    },
+    "due_date": {
+     "value": "2027-01-05",
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 500.99,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-26": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1961,
+   "output_tokens": 716,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5286",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8036",
+     "confidence": 0.66
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-07",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 3516.33,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-27": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1992,
+   "output_tokens": 635,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5287",
+     "confidence": 0.97
+    },
+    "order_number": {
+     "value": "PO-8687",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.97
+    },
+    "invoice_date": {
+     "value": "2026-12-08",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 3663.18,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-28": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1941,
+   "output_tokens": 734,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5288",
+     "confidence": 0.95
+    },
+    "order_number": {
+     "value": "PO-8088",
+     "confidence": 0.6
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.95
+    },
+    "invoice_date": {
+     "value": "2026-12-09",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": "2027-01-08",
+     "confidence": 0.93
+    },
+    "stated_total": {
+     "value": 1999.2,
+     "confidence": 0.94
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-29": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1962,
+   "output_tokens": 727,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5289",
+     "confidence": 0.96
+    },
+    "order_number": {
+     "value": "PO-8089",
+     "confidence": 0.66
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.96
+    },
+    "invoice_date": {
+     "value": "2026-12-10",
+     "confidence": 0.96
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.97
+    },
+    "stated_total": {
+     "value": 8934.52,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  },
+  "scan-30": {
+   "model": "claude-opus-5-6",
+   "stop_reason": "tool_use",
+   "input_tokens": 1996,
+   "output_tokens": 790,
+   "record": {
+    "invoice_number": {
+     "value": "AP-2026-5290",
+     "confidence": 0.9
+    },
+    "order_number": {
+     "value": "PO-8090",
+     "confidence": 0.95
+    },
+    "supplier_number": {
+     "value": "S-1043",
+     "confidence": 0.92
+    },
+    "invoice_date": {
+     "value": "2026-12-11",
+     "confidence": 0.97
+    },
+    "due_date": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "stated_total": {
+     "value": 11086.87,
+     "confidence": 0.99
+    },
+    "conflict_detected": false,
+    "conflict_note": null
+   },
+   "errors": []
+  }
+ }
+}

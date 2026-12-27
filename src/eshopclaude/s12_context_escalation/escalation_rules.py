@@ -1,7 +1,8 @@
 """When the support agent hands over, when it asks, when it goes on.
 
-The model reads the message of the customer, and it fills the fields of
-a case, for example asks_for_a_person. Our code decides the next step.
+The model reads the message: does the customer ask for a person, and
+what does the policy say? The search gives the number of customers,
+and our code counts the tries. Then our code decides the next step.
 The rules stand in one list. Each rule has a check for the code and a
 text for the system prompt, side by side. No program can tell if the
 two mean the same: whoever changes one of them reads the other one.

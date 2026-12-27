@@ -15,7 +15,7 @@ You can do the lab in two ways:
 | 2 | `step2_retry.md` | A retry loop that knows which errors a retry can solve | `recorded/step2_retry.txt` |
 | 3 | `step3_examples.md` | Two examples in the prompt, for a table and for running text | `recorded/step3_examples.txt` |
 | 4 | `step4_batch.md` | One real batch of 100 documents, and a second round for the failed ones | `recorded/step4_batch.txt`, `step4_second_round.txt` |
-| 5 | comes with Section 13 | Routing by confidence: which records does a person look at? | |
+| 5 | the README in `src/eshopclaude/s13_reliability/` | Routing by confidence: which values does a person look at? | `live/s13-confidence-routing/readings.txt` |
 
 Every kept live run has a second file with the same name and the ending `.json`: the full records, the errors, and the tokens of every answer.
 

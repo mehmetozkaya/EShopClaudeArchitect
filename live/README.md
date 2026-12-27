@@ -15,9 +15,39 @@ Compare: the tests of this repository use prepared responses, in `tests/`. A pre
 | `s10-review-prompt/` | Section 10: one change, reviewed with a vague prompt and with a precise one | `python -m eshopclaude.s10_prompt_precision.live_run` |
 | `s11-invoice-schema/` | Section 11: three supplier documents with a forced tool and with a strict tool, and the error of a model that refuses a forced tool | `python -m eshopclaude.s11_structured_output.live_run` |
 | `s12-case-facts/` | Section 12: the last question of a long support conversation, without the case facts and with them | `python -m eshopclaude.s12_context_escalation.live_run` |
+| `s13-confidence-routing/` | Section 13: 90 supplier documents in one batch, six values of each one, with a confidence for each value | `python -m eshopclaude.s13_reliability.live_run` |
 | `../labs/lab1/recorded/` | Lab 1: the support agent with escalation, eight runs | `python -m eshopclaude.lab1_support_agent.live_run` |
 | `../labs/lab2/recorded/` | Lab 2: step 5, plan mode or direct execution, four runs | `python -m eshopclaude.lab2_team_setup.live_run` |
 | `../labs/lab3/recorded/` | Lab 3: eight supplier documents in three steps, and one real batch of 100 documents | `python -m eshopclaude.lab3_invoice_pipeline.live_run` |
+
+## What a live run costs
+
+**You do not need to pay anything to follow the course.** The tests, the demos and the coding exercises call no model. Every live run of the course is kept, so you can read its output without an API key. The scripted runs in `scripted/` call no model either.
+
+If you make a live run yourself, it is billed to your API key. This is what our runs cost:
+
+| Kept run | US dollars |
+| --- | --- |
+| `s03-own-loop/` | 0.02 |
+| `s03-sdk-agent/` | 0.02 |
+| `s04-coordinator/` | 0.16 |
+| `s04-context-passing/` | 0.04 |
+| `s05-hooks/` | 0.07 |
+| `s09-ci-review/` | 0.18 |
+| `s10-review-prompt/` | 0.04 |
+| `s11-invoice-schema/` | 0.05 |
+| `s12-case-facts/` | 0.04 |
+| `s13-confidence-routing/` | 0.82 |
+| `../labs/lab1/recorded/` | 0.14 |
+| `../labs/lab2/recorded/` | 0.54 |
+| `../labs/lab3/recorded/` | 1.94 |
+| All together | 4.06 |
+
+- **These are the prices at the time of our runs.** The [list of the models](https://platform.claude.com/docs/en/about-claude/models/overview) has the prices of today. For the runs of the Agent SDK and of Claude Code, the amount is their own estimate. For the other runs we counted the tokens.
+- **Your run can cost more or less than ours.** The model decides how much it writes, and an agent decides how many turns it takes.
+- **The two big runs say their price before they send anything.** Section 13 and lab 3 send a batch. Their command with the word `plan` needs no key and costs nothing.
+- **A paid Claude plan does not cover the API.** The API is [billed separately](https://support.claude.com/en/articles/9876003), through an account in the Claude Console. Some plans include a monthly credit for it.
+- **Set a limit before you start.** In the Claude Console, on the page [Spend limits](https://platform.claude.com/spending/spend-limits), you can set the most that your account may spend in a month.
 
 ## Make a live run yourself
 

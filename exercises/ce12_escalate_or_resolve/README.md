@@ -18,7 +18,7 @@ A coding exercise of the course, for the Udemy coding exercise tool. It follows 
 
 The support agent of the EShopClaude shop should solve most cases itself, and it should hand over the right ones. Today it hands over simple cases, because the customer sounds angry, and it keeps cases that only a person can decide.
 
-The model reads the message and fills in a case with six fields. Your code decides the next step.
+The model reads the message: does the customer ask for a person, and what does the policy say? The search gives the number of customers, and our code counts the tries. Together with the sentiment and a confidence score, these are the six fields of a case. Your code decides the next step.
 
 Complete the function `next_step(case)`. It returns one of three words:
 
