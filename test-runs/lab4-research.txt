@@ -1,0 +1,139 @@
+Date: 2026-12-27 13:49:21 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+> python -c "import claude_agent_sdk; print(claude_agent_sdk.__version__)"
+0.2.205
+exit code: 0
+
+> python -c "import importlib.metadata as m; print(m.version('mcp'))"
+2.4.0
+exit code: 0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest tests/lab4_research_pipeline -q --basetemp "<scratch folder>"
+........................................................................ [ 38%]
+........................................................................ [ 76%]
+.............................................                            [100%]
+189 passed in 1.39s
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+...............................................                          [100%]
+1703 passed in 40.93s
+exit code: 0
+
+> python -m eshopclaude.lab4_research_pipeline.follow
+Step 1, step1_two_subagents, model claude-opus-5-6
+  document-analyst     0.0 s to   12.5 s
+  web-searcher         3.9 s to   25.6 s
+  started in one response: yes
+  both reports are there after 25.6 s
+  the two working times together: 34.3 s
+  tools that the coordinator called itself: 0
+
+Step 2, step2_one_after_the_other, model claude-opus-5-6
+  document-analyst     0.0 s to   15.7 s
+  web-searcher        21.5 s to   53.2 s
+  started in one response: no
+  both reports are there after 53.2 s
+  the two working times together: 47.4 s
+  tools that the coordinator called itself: 0
+
+Step 3, step3_findings_as_data, model claude-opus-5-6
+  tools that the coordinator called itself: 0
+  claims with their source: 8
+    Alder Peripherals, price per unit: 41.00 USD (alder_offer.md, 2026-10-02)
+    Alder Peripherals, delivery time: 21 days (alder_offer.md, 2026-10-02)
+    Harbor Dock, price per unit: 46.00 USD (harbor_dock_terms.md, 2026-11-10)
+    Harbor Dock, delivery time: 10 days (harbor_dock_terms.md, 2026-11-10)
+    Lotus Port, price per unit: 33.50 USD (lotus_port_price_list.md, 2026-09-15)
+    Lotus Port, delivery time: 45 days (lotus_port_price_list.md, 2026-09-15)
+    Alder Peripherals, delivery time: 14 days (alder_new_warehouse.md, 2026-12-08)
+    Lotus Port, delivery time: 45 days (shenzhen_transit_times.md, 2026-10-20)
+  problems that the gate sent back: 0
+  problems that passed the gate: 0
+  sources that did not answer: 0
+  failures that the coordinator heard of: 1
+    failure_type: value not in the document; attempted_query: Price per unit of the Alder Peripherals AP-Dock 12; read alder_offer.md in full, once, successfully; partial_results: alder_offer.md, section 1 (Products), dated 2026-10-02: AP-Dock 12 is a USB-C docking station with 12 ports and is not available before April 2027. Section 2 (Prices) gives a price only for AP-Dock 8. Section 3 (Delivery) gives a general lead time of 21 days and does not name a product.; alternatives: Ask Alder Peripherals for the price and the delivery time of AP-Dock 12; no other Alder document is in the list
+  silent sources that no failure names: 0
+  claims that the prompt of report-writer lacks: 0
+  claims that the final report lacks: 0
+  claims in the wrong part of the report: 0
+  gaps, with no claim at all: 0
+  gaps that the report does not name: 0
+
+Step 4, step4_silent_source, model claude-opus-5-6
+  tools that the coordinator called itself: 0
+  claims with their source: 6
+    Alder Peripherals, price per unit: 41.00 USD (alder_offer.md, 2026-10-02)
+    Alder Peripherals, delivery time: 21 days (alder_offer.md, 2026-10-02)
+    Harbor Dock, price per unit: 46.00 USD (harbor_dock_terms.md, 2026-11-10)
+    Harbor Dock, delivery time: 10 days (harbor_dock_terms.md, 2026-11-10)
+    Alder Peripherals, delivery time: 14 days (alder_new_warehouse.md, 2026-12-08)
+    Lotus Port, delivery time: 45 days (shenzhen_transit_times.md, 2026-10-20)
+  problems that the gate sent back: 0
+  problems that passed the gate: 0
+  sources that did not answer: 1
+    lotus_port_price_list.md
+  failures that the coordinator heard of: 1
+    failure_type: timeout; attempted_query: read_supplier_document with name lotus_port_price_list.md, 2 times; each time it did not answer within 2 seconds, and the second error said not to call it again; partial_results: Only the list entry: title 'Lotus Port Electronics: Wholesale price list, autumn 2026', date 2026-09-15. Products, port counts, prices, terms and delivery time of Lotus Port are unknown; it is the only Lotus Port document in the list.; alternatives: Read lotus_port_price_list.md again in a later run, have somebody on the catalog team open the file directly, or ask Lotus Port for its current price list and delivery time.
+  silent sources that no failure names: 0
+  claims that the prompt of report-writer lacks: 0
+  claims that the final report lacks: 0
+  claims in the wrong part of the report: 0
+  gaps, with no claim at all: 1
+    Lotus Port, price per unit
+  gaps that the report does not name: 0
+
+Step 5, step5_two_numbers, model claude-opus-5-6
+  tools that the coordinator called itself: 0
+  claims with their source: 9
+    Alder Peripherals, price per unit: 41.00 USD (alder_offer.md, 2026-10-02)
+    Alder Peripherals, delivery time: 21 days (alder_offer.md, 2026-10-02)
+    Harbor Dock, price per unit: 46.00 USD (harbor_dock_terms.md, 2026-11-10)
+    Harbor Dock, delivery time: 10 days (harbor_dock_terms.md, 2026-11-10)
+    Lotus Port, price per unit: 33.50 USD (lotus_port_price_list.md, 2026-09-15)
+    Lotus Port, delivery time: 45 days (lotus_port_price_list.md, 2026-09-15)
+    Alder Peripherals, delivery time: 14 days (alder_new_warehouse.md, 2026-12-08)
+    Harbor Dock, delivery time: 17 days (docking_station_delivery_survey.md, 2026-12-17)
+    Lotus Port, delivery time: 45 days (shenzhen_transit_times.md, 2026-10-20)
+  problems that the gate sent back: 0
+  problems that passed the gate: 0
+  sources that did not answer: 0
+  failures that the coordinator heard of: 0
+  silent sources that no failure names: 0
+  claims that the prompt of report-writer lacks: 0
+  claims that the final report lacks: 0
+  claims in the wrong part of the report: 0
+  gaps, with no claim at all: 0
+  gaps that the report does not name: 0
+
+exit code: 0

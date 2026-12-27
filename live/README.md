@@ -19,6 +19,7 @@ Compare: the tests of this repository use prepared responses, in `tests/`. A pre
 | `../labs/lab1/recorded/` | Lab 1: the support agent with escalation, eight runs | `python -m eshopclaude.lab1_support_agent.live_run` |
 | `../labs/lab2/recorded/` | Lab 2: step 5, plan mode or direct execution, four runs | `python -m eshopclaude.lab2_team_setup.live_run` |
 | `../labs/lab3/recorded/` | Lab 3: eight supplier documents in three steps, and one real batch of 100 documents | `python -m eshopclaude.lab3_invoice_pipeline.live_run` |
+| `../labs/lab4/recorded/` | Lab 4: a research pipeline with two subagents, and from step 3 on with a third one, five runs | `python -m eshopclaude.lab4_research_pipeline.live_run` |
 
 ## What a live run costs
 
@@ -41,11 +42,12 @@ If you make a live run yourself, it is billed to your API key. This is what our 
 | `../labs/lab1/recorded/` | 0.14 |
 | `../labs/lab2/recorded/` | 0.54 |
 | `../labs/lab3/recorded/` | 1.94 |
-| All together | 4.06 |
+| `../labs/lab4/recorded/` | 1.46 |
+| All together | 5.52 |
 
 - **These are the prices at the time of our runs.** The [list of the models](https://platform.claude.com/docs/en/about-claude/models/overview) has the prices of today. For the runs of the Agent SDK and of Claude Code, the amount is their own estimate. For the other runs we counted the tokens.
 - **Your run can cost more or less than ours.** The model decides how much it writes, and an agent decides how many turns it takes.
-- **The two big runs say their price before they send anything.** Section 13 and lab 3 send a batch. Their command with the word `plan` needs no key and costs nothing.
+- **The three big ones say first what they can cost.** Section 13 and lab 3 send a batch, and lab 4 starts several agents. Their command with the word `plan` needs no key and costs nothing. Each of the five runs of lab 4 also stops when it has spent 0.60 US dollars.
 - **A paid Claude plan does not cover the API.** The API is [billed separately](https://support.claude.com/en/articles/9876003), through an account in the Claude Console. Some plans include a monthly credit for it.
 - **Set a limit before you start.** In the Claude Console, on the page [Spend limits](https://platform.claude.com/spending/spend-limits), you can set the most that your account may spend in a month.
 

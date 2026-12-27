@@ -40,5 +40,6 @@ This repository was built with Claude Code, one checkpoint at a time. Each file 
 | `34_s13-confidence-routing.md` | `s13-confidence-routing` | Section 13: 90 documents with their papers, a tool with a confidence for each value, the accuracy table, the limits, the router, the sample and one kept live run, with their tests, and what every live run of the course cost |
 | `35_s13-claims-merge.md` | `s13-claims-merge` | Section 13: three web pages, the claims of two subagents, the merge that never picks a value, and the report in four parts, with their tests |
 | `36_ce13-ce14.md` | none | Two coding exercises: CE13, Route by confidence, and CE14, Merge the claims: for each one the file of the student, the solution and the evaluation file |
+| `37_lab4-research.md` | `lab4-research` | Lab 4: a research pipeline in five written steps, with two subagents that report data, a gate for a claim without its source, a time limit for each source, a subagent that writes the report, the script of the live runs, five kept live runs and their tests |
 
 How a prompt was used: Claude Code was opened in the root of the repository, and was told: "Read prompts/<file> and follow it step by step."

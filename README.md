@@ -73,7 +73,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1508 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1703 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -131,6 +131,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s12-escalation-rules` | Section 12: the escalation rules of the support agent as one function, and the same rules with four examples as text for the system prompt |
 | `s13-confidence-routing` | Section 13: 90 supplier documents read with a confidence for each value, the accuracy by kind and field, a limit for each cell, the way of every value, and one kept live run |
 | `s13-claims-merge` | Section 13: claims as data, each with its source and its date, and a merge that keeps every source and both sides of a conflict |
+| `lab4-research` | Lab 4: a multi-agent research pipeline, as five written steps: a coordinator with two subagents, two calls in one response, findings as data with a gate, a source that does not answer, and two sources with different numbers, with five kept live runs |
 
 ## Folders
 
@@ -156,11 +157,12 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `src/eshopclaude/lab3_invoice_pipeline/` | Lab 3: the schema, the loop, the examples and the batch of the pipeline, the 100 documents of the batch, and the script of the live runs |
+| `src/eshopclaude/lab4_research_pipeline/` | Lab 4: the coordinator and its subagents, the sources with their time limit, the format of a report with its gate, the checks that follow each claim, and the script of the live runs |
 | `tests/` | The tests. Every test runs without an API key |
 | `prompts/` | The prompts with which this repository was built with Claude Code |
 | `test-runs/` | The output of the build command and the test command, one file per checkpoint |
 | `exercises/` | The coding exercises of the course. Each folder holds the file of the student, the solution and the evaluation file |
-| `labs/` | The labs of the course: written steps, the recorded output of every step, and a table that lets you build each step yourself. Lab 1 is the support agent with escalation, lab 2 the team setup of Claude Code, and lab 3 a pipeline that reads supplier invoices |
+| `labs/` | The labs of the course: written steps, the recorded output of every step, and a table that lets you build each step yourself. Lab 1 is the support agent with escalation, lab 2 the team setup of Claude Code, lab 3 a pipeline that reads supplier invoices, and lab 4 a research pipeline with several agents |
 | `live/` | The kept output of every live run, with its date, its model and its command |
 | `scripted/` | The kept output of every scripted run: the real Claude Code, with a script in the place of the model |
 | `.claude/` | Files that Claude Code reads in this repository: two subagents in agents/, and one hook script in hooks/ |

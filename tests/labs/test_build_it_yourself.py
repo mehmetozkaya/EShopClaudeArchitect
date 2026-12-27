@@ -87,11 +87,17 @@ TAKE_OUT = {
     ("lab3", 2): lambda text: body_out(text, "read_text", RAISE),
     ("lab3", 3): lambda text: "",
     ("lab3", 4): lambda text: body_out(text, "finish", RAISE),
+    ("lab4", 1): lambda text: body_out(text, "build_options", RAISE),
+    ("lab4", 2): lambda text: body_out(text, "times", RAISE),
+    ("lab4", 3): lambda text: body_out(text, "problems", RAISE),
+    ("lab4", 4): lambda text: body_out(text, "read_source", RAISE),
+    ("lab4", 5): lambda text: body_out(text, "wrong_places", RAISE),
 }
 BASE = {
     "lab1": "src/eshopclaude",
     "lab2": "team-setup",
     "lab3": "src/eshopclaude",
+    "lab4": "src/eshopclaude",
 }
 
 
