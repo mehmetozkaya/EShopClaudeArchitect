@@ -1,0 +1,146 @@
+{
+  "document-analyst": [
+    {
+      "supplier": "Alder Peripherals",
+      "topic": "delivery time",
+      "value": 21,
+      "unit": "days",
+      "excerpt": "Lead time: 21 days after the order, from our warehouse in Hamburg.",
+      "source": {
+        "document": "alder_offer.md",
+        "address": "data/suppliers/alder_offer.md",
+        "publisher": "Alder Peripherals GmbH",
+        "date": "2026-10-02",
+        "basis": "an offer of the supplier"
+      }
+    },
+    {
+      "supplier": "Alder Peripherals",
+      "topic": "price per unit",
+      "value": 41.0,
+      "unit": "USD",
+      "excerpt": "AP-Dock 8: 41.00 USD per unit, for an order of 200 units or more.",
+      "source": {
+        "document": "alder_offer.md",
+        "address": "data/suppliers/alder_offer.md",
+        "publisher": "Alder Peripherals GmbH",
+        "date": "2026-10-02",
+        "basis": "an offer of the supplier"
+      }
+    },
+    {
+      "supplier": "Harbor Dock",
+      "topic": "delivery time",
+      "value": 10,
+      "unit": "days",
+      "excerpt": "Lead time: 10 days after the order.",
+      "source": {
+        "document": "harbor_dock_terms.md",
+        "address": "data/suppliers/harbor_dock_terms.md",
+        "publisher": "Harbor Dock Supply B.V.",
+        "date": "2026-11-10",
+        "basis": "supply terms of the supplier"
+      }
+    },
+    {
+      "supplier": "Harbor Dock",
+      "topic": "price per unit",
+      "value": 46.0,
+      "unit": "USD",
+      "excerpt": "HD-11 Pro: a USB-C docking station with 11 ports. 46.00 USD per unit.",
+      "source": {
+        "document": "harbor_dock_terms.md",
+        "address": "data/suppliers/harbor_dock_terms.md",
+        "publisher": "Harbor Dock Supply B.V.",
+        "date": "2026-11-10",
+        "basis": "supply terms of the supplier"
+      }
+    },
+    {
+      "supplier": "Lotus Port",
+      "topic": "delivery time",
+      "value": 45,
+      "unit": "days",
+      "excerpt": "Lead time: 45 days by sea freight to a port in the European Union.",
+      "source": {
+        "document": "lotus_port_price_list.md",
+        "address": "data/suppliers/lotus_port_price_list.md",
+        "publisher": "Lotus Port Electronics Ltd",
+        "date": "2026-09-15",
+        "basis": "a price list of the supplier"
+      }
+    },
+    {
+      "supplier": "Lotus Port",
+      "topic": "price per unit",
+      "value": 33.5,
+      "unit": "USD",
+      "excerpt": "| LP-D10 | 10 | 33.50 USD | 500 units |",
+      "source": {
+        "document": "lotus_port_price_list.md",
+        "address": "data/suppliers/lotus_port_price_list.md",
+        "publisher": "Lotus Port Electronics Ltd",
+        "date": "2026-09-15",
+        "basis": "a price list of the supplier"
+      }
+    }
+  ],
+  "web-searcher": [
+    {
+      "supplier": "Harbor Dock",
+      "topic": "delivery time",
+      "value": 17,
+      "unit": "days",
+      "excerpt": "Harbor Dock: 17 days on average, from the answers of 23 shops.",
+      "source": {
+        "document": "docking_station_delivery_survey.md",
+        "address": "https://retail-tech-weekly.example/docking-station-delivery-survey",
+        "publisher": "Retail Tech Weekly",
+        "date": "2026-12-17",
+        "basis": "a survey, an average of 23 shops"
+      }
+    },
+    {
+      "supplier": "Alder Peripherals",
+      "topic": "delivery time",
+      "value": 14,
+      "unit": "days",
+      "excerpt": "Since 1 December 2026, docking stations arrive 14 days after the order.",
+      "source": {
+        "document": "alder_new_warehouse.md",
+        "address": "https://alder-peripherals.example/news/second-warehouse",
+        "publisher": "Alder Peripherals GmbH",
+        "date": "2026-12-08",
+        "basis": "news of the supplier, valid since 1 December"
+      }
+    },
+    {
+      "supplier": "Lotus Port",
+      "topic": "delivery time",
+      "value": 45,
+      "unit": "days",
+      "excerpt": "Lotus Port Electronics to Rotterdam: 45 days, measured with 28 containers.",
+      "source": {
+        "document": "shenzhen_transit_times.md",
+        "address": "https://north-sea-freight.example/transit-times/shenzhen",
+        "publisher": "North Sea Freight",
+        "date": "2026-10-20",
+        "basis": "measured by the publisher, 28 containers"
+      }
+    },
+    {
+      "supplier": "Harbor Dock",
+      "topic": "delivery time",
+      "value": 12,
+      "unit": "days",
+      "excerpt": "Most dealers say that Harbor Dock needs about 12 days.",
+      "source": {
+        "document": "",
+        "address": "",
+        "publisher": "",
+        "date": "",
+        "basis": "a forum, without a name"
+      }
+    }
+  ]
+}

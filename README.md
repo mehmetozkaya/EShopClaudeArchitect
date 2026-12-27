@@ -17,6 +17,7 @@ Each example shows one design decision of the exam guide (version 1.2) as code, 
 - **Lab 3 adds eight harder documents** in `labs/lab3/documents/`, and a program that writes 100 more. They are invented too.
 - **The course also adds a long support case** in `data/long_case/`: a new customer with three orders, and a conversation of 40 messages. We wrote it.
 - **The course also adds nine support messages** in `data/support_messages.json`, for the escalation rules. We wrote them, too.
+- **The course also adds three web pages about suppliers** in `data/web_pages/`, and the claims of two subagents in `data/supplier_claims.json`. The pages and their publishers are invented.
 - **The agents are examples.** In the tests the model is a script: prepared responses in the shape of the API. So the tests need no API key and no network.
 
 ## Set-up, once
@@ -72,7 +73,7 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Rem
 python -m pytest -q
 ```
 
-The last line says `1444 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
+The last line says `1473 passed`. In a later state of the repository the number is higher, and at a checkpoint it is lower: the folder `test-runs/` holds the output of this command for every checkpoint, and for `main` in `main.txt`.
 
 If you solve an exercise in the folder `exercises/`, some tests of the repository fail, because they expect the unsolved file. The README of the exercise says how to check your own answer.
 
@@ -129,6 +130,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `s12-case-facts` | Section 12: the context of a long support conversation: trimmed tool results, a block with the case facts, a summary and the latest messages, with two kept live runs |
 | `s12-escalation-rules` | Section 12: the escalation rules of the support agent as one function, and the same rules with four examples as text for the system prompt |
 | `s13-confidence-routing` | Section 13: 90 supplier documents read with a confidence for each value, the accuracy by kind and field, a limit for each cell, the way of every value, and one kept live run |
+| `s13-claims-merge` | Section 13: claims as data, each with its source and its date, and a merge that keeps every source and both sides of a conflict |
 
 ## Folders
 
@@ -150,7 +152,7 @@ At a checkpoint the README files are older too. When a step there does not work,
 | `src/eshopclaude/s10_prompt_precision/` | Section 10: a vague and a precise review prompt, and the count of the dismissed findings. Its own README says how to run it |
 | `src/eshopclaude/s11_structured_output/` | Section 11: data from supplier invoices: the extraction tool with its schema, the validation with its retry loop, and the batch plan. Its own README says how to run it |
 | `src/eshopclaude/s12_context_escalation/` | Section 12: the context of a long conversation, with the case facts outside of the summary, and the rules for an escalation. Its own README says how to run it |
-| `src/eshopclaude/s13_reliability/` | Section 13: which extracted values a person checks. Its own README says how to run it |
+| `src/eshopclaude/s13_reliability/` | Section 13: which extracted values a person checks, and a report in which every claim keeps its source. Its own README says how to run it |
 | `src/eshopclaude/lab1_support_agent/` | Lab 1: the messages of its runs and the script of its live runs |
 | `src/eshopclaude/lab2_team_setup/` | Lab 2: the script of the live runs of step 5 |
 | `src/eshopclaude/lab3_invoice_pipeline/` | Lab 3: the schema, the loop, the examples and the batch of the pipeline, the 100 documents of the batch, and the script of the live runs |

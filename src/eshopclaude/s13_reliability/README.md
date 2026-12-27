@@ -1,4 +1,4 @@
-# Section 13: which values does a person check? (task statement 5.5)
+# Section 13: which values does a person check, and who says so? (task statements 5.5 and 5.6)
 
 A model reads the invoices of the suppliers of the EShopClaude shop, and nearly all of its values are right. So the finance team wants to stop checking. This example shows why one good number is not enough, and how a labeled set decides which values a person still sees.
 
@@ -10,6 +10,11 @@ A model reads the invoices of the suppliers of the EShopClaude shop, and nearly 
 | `routing.py` | The limits, the way of every value, the queue for a person, and the sample |
 | `routing_demo.py` | Prints the tables from the kept live run |
 | `live_run.py` | One batch with a real model: it reads all 90 documents |
+| `data/web_pages/` in the root | Three web pages about suppliers: a survey, a piece of news, and the times of a freight company. They are invented for this course |
+| `data/supplier_claims.json` in the root | What two subagents reported about three suppliers. We took the claims from the documents by hand |
+| `claims.py` | A claim as data: a value, the words of the document, and apart from them the source with its date |
+| `merge.py` | Brings the claims together. Every value keeps every source |
+| `merge_demo.py` | The report in four parts, and the check for a lost claim |
 
 ## Run it yourself
 
@@ -24,6 +29,15 @@ python -m eshopclaude.s13_reliability.documents scan-17
 ```
 
 None of these commands needs an API key. The last one prints one scan, and under it the values that stand on its paper.
+
+The next step of the example, the merge of the claims, has its own tag:
+
+```text
+git checkout s13-claims-merge
+python -m pip install -e ".[dev]"
+python -m pytest tests/s13_reliability -q
+python -m eshopclaude.s13_reliability.merge_demo
+```
 
 ## The documents
 
@@ -115,6 +129,49 @@ alder-0452: order_number was 7752, and it is null after the retry.
 
 **What the run does not show.** It is one model, one prompt and one batch. No wrong value among 154 automatic ones is a good result and no proof: a real error rate of nearly 2 percent is still possible (with a certainty of 95 percent). And our program decides how often the scanner misses. In a real team, the scanner and the handwriting decide this, so every team needs a labeled set of its own.
 
+## Every claim keeps its source
+
+Two subagents have read about three suppliers of docking stations: one read the documents of the suppliers, and one read web pages. `merge_demo` brings their claims together:
+
+```text
+document-analyst: 6 claims
+web-searcher: 3 claims
+  back to the subagent: 'Most dealers say that Harbor Dock needs about 12 days.'
+  missing: source.document, source.address, source.publisher, source.date
+
+WELL ESTABLISHED
+  Lotus Port, delivery time: 45 days
+    45 days: lotus_port_price_list.md, 2026-09-15, a price list of the supplier
+    45 days: shenzhen_transit_times.md, 2026-10-20, measured by the publisher, 28 containers
+
+CONTESTED
+  Harbor Dock, delivery time: 10 days or 17 days
+    10 days: harbor_dock_terms.md, 2026-11-10, supply terms of the supplier
+    17 days: docking_station_delivery_survey.md, 2026-12-17, a survey, an average of 23 shops
+
+CHANGED OVER TIME
+  Alder Peripherals, delivery time: 21 days, and later 14 days
+    21 days: alder_offer.md, 2026-10-02, an offer of the supplier
+    14 days: alder_new_warehouse.md, 2026-12-08, news of the supplier, valid since 1 December
+
+ONE SOURCE ONLY
+  Alder Peripherals, price per unit: 41.00 USD
+    41.00 USD: alder_offer.md, 2026-10-02, an offer of the supplier
+  Harbor Dock, price per unit: 46.00 USD
+    46.00 USD: harbor_dock_terms.md, 2026-11-10, supply terms of the supplier
+  Lotus Port, price per unit: 33.50 USD
+    33.50 USD: lotus_port_price_list.md, 2026-09-15, a price list of the supplier
+
+Claims that got lost on the way into the report: 0
+```
+
+- **The content stands apart from the source.** A claim has a value and the words of its document. Its source has the document, the address, the publisher, the date, and what the source says about itself: an offer, a survey, a measurement.
+- **A claim without a source goes back to its subagent.** `missing_parts` names what is missing. The claim of 12 days could be true. But nobody can check it, so it does not enter the report.
+- **The merge never picks a value.** Harbor Dock promises 10 days, and shops waited 17 days on average. Both can be true. The entry says "contested", and the coordinator decides what happens next: ask the supplier, plan with the longer time, or show both numbers.
+- **A newer date does not settle a conflict between two publishers.** It settles something else: when one publisher gives a new value later, the old one is out of date. Alder Peripherals had 21 days in October, and 14 days since December. Without the dates, this would look like a contradiction.
+- **Two documents of one publisher are one source.** A value is well established only when two publishers say the same.
+- **`lost_claims` checks the text of a report:** each claim must stand there with its value, its document and its date in one line. A model that writes the report can drop the 10 days and keep the 17, and the text still reads well. So code looks for it.
+
 ## What this example does not do
 
 - **20 values in a cell are few.** When all 20 are right, a real error rate of 14 percent is still possible. A limit can even rest on ten values, and then 26 percent are possible (both with a certainty of 95 percent). A team starts with such a set, and the sample makes it larger every week.
@@ -122,6 +179,8 @@ alder-0452: order_number was 7752, and it is null after the retry.
 - **A confidence can change with the model or with the prompt.** After a change, the limits are old. Read the labeled set again, and calculate them new.
 - **A program wrote the documents,** in two forms. A real mailbox has more forms, and a new one has no limit until somebody has checked it. The router sends it to a person.
 - **The program plays the person here:** it knows every paper. So the demo can also print how many automatic values are wrong. A real team never sees this number.
+- **`merge.py` compares numbers with the same unit.** When one claim says 3 weeks and another one 21 days, it stops. And it cannot see that two topics with different names are the same: the subagents get a fixed list of topics.
+- **"Changed over time" follows a simple rule:** the same publisher, and every new value is later than the old one. **Two publishers with two values are always "contested" here,** also when one number describes last year and the other one this year. Then the difference can be time and no conflict. The code cannot know this, so both dates stand in the report, and the coordinator or a person reads them.
 
 ## Make the live run yourself
 

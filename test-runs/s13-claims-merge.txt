@@ -1,0 +1,73 @@
+Date: 2026-12-27 11:26:40 +03:00
+
+> python --version
+Python 3.14.11
+exit code: 0
+
+Package anthropic: 2.24.0
+
+> python -m compileall -q src
+exit code: 0
+
+> python -m pytest tests/s13_reliability -q --basetemp "<scratch folder>"
+........................................................................ [ 75%]
+........................                                                 [100%]
+96 passed in 0.91s
+exit code: 0
+
+> python -m pytest -q --basetemp "<scratch folder>"
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+.................................                                        [100%]
+1473 passed in 33.46s
+exit code: 0
+
+> python -m eshopclaude.s13_reliability.merge_demo
+document-analyst: 6 claims
+web-searcher: 3 claims
+  back to the subagent: 'Most dealers say that Harbor Dock needs about 12 days.'
+  missing: source.document, source.address, source.publisher, source.date
+
+WELL ESTABLISHED
+  Lotus Port, delivery time: 45 days
+    45 days: lotus_port_price_list.md, 2026-09-15, a price list of the supplier
+    45 days: shenzhen_transit_times.md, 2026-10-20, measured by the publisher, 28 containers
+
+CONTESTED
+  Harbor Dock, delivery time: 10 days or 17 days
+    10 days: harbor_dock_terms.md, 2026-11-10, supply terms of the supplier
+    17 days: docking_station_delivery_survey.md, 2026-12-17, a survey, an average of 23 shops
+
+CHANGED OVER TIME
+  Alder Peripherals, delivery time: 21 days, and later 14 days
+    21 days: alder_offer.md, 2026-10-02, an offer of the supplier
+    14 days: alder_new_warehouse.md, 2026-12-08, news of the supplier, valid since 1 December
+
+ONE SOURCE ONLY
+  Alder Peripherals, price per unit: 41.00 USD
+    41.00 USD: alder_offer.md, 2026-10-02, an offer of the supplier
+  Harbor Dock, price per unit: 46.00 USD
+    46.00 USD: harbor_dock_terms.md, 2026-11-10, supply terms of the supplier
+  Lotus Port, price per unit: 33.50 USD
+    33.50 USD: lotus_port_price_list.md, 2026-09-15, a price list of the supplier
+
+Claims that got lost on the way into the report: 0
+exit code: 0
